@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1735005059994434696@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261217T163000Z
+DTEND:20261217T183000Z
+SUMMARY:Presentazione del libro: Il tempo che avanza
+LOCATION:Biblioteca Civica Simpliciana\, Olbia
+DESCRIPTION:Fabrizio Filigheddu presenta il suo libro. Dialoga con l’Au
+ tore: Gianni Mutzu: Tecnologia\, intelligenza artificiale e il nuovo val
+ ore del tempo. Il 17 dicembre ore 17.30 presso la Biblioteca Civica Simp
+ liciana di Olbia.\n\nhttps://www.galluraoggi.it/eventi-gallura/olbia-fab
+ rizio-filigheddu-libro-il-tempo-che-avanza-16-novembre-2026/\n\nDa Kairo
+ s: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Presentazione del libro: Il tempo che avanza
+END:VALARM
+END:VEVENT
+END:VCALENDAR

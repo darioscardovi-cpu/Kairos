@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5102630877240039067@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261205T223000Z
+DTEND:20261206T003000Z
+SUMMARY:Biunno
+LOCATION:Pineta\, Viale Rudalza 1\, Porto Rotondo
+DESCRIPTION:MEET THE ARTIST 001 — BIUNNO @pineta.portorotondo @daniblu_
+ __ Dalla Sicilia alla Sardegna\, BIUNNO ha costruito il suo percorso par
+ tendo dalla techno underground\, per poi esplorare le diverse sfumature 
+ della house. Il…\n\nhttps://www.instagram.com/p/Dgar-b_EZQg/\n\nDa Kai
+ ros: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Biunno
+END:VALARM
+END:VEVENT
+END:VCALENDAR

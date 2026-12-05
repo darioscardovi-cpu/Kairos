@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <link rel="canonical" href="https://kairosolbia.it/installa.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Metti Kairos sul telefono</title>
+  <meta name="description" content="Come aggiungere Kairos alla schermata Home di iPhone e Android, in pochi tocchi.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="favicon.ico?v=4" sizes="any">
+  <link rel="icon" href="icon.svg?v=4" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+  <link rel="manifest" href="manifest.webmanifest?v=3">
+  <link rel="stylesheet" href="style.css?v=57">
+  <style>
+    .guide { padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .tabs { display: flex; gap: 8px; padding: 8px 20px 0; }
+    .os { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .os h2 { margin: 0 0 4px; font-size: 20px; }
+    .os .hint { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 14px; }
+    .steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
+    .steps li::before {
+      content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 14px;
+      background: var(--accent); color: #0A0A0A; font-weight: 800; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ico { display: inline-flex; vertical-align: -4px; color: var(--accent); }
+    .note { margin: 0; font-size: 13px; color: var(--muted); }
+    .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+    .os[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand-row">
+        <a class="brand" href="./" aria-label="Kairos, torna agli eventi">
+          <svg class="wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392.5 72.8"><path fill="currentColor" d="M3.90625 72.75390625H24.21875V55.859375L33.056640625 45.01953125L49.658203125 72.75390625H72.900390625L46.142578125 31.25L71.533203125 0.0H48.046875L33.59375 18.701171875C30.46875 22.75390625 27.34375 26.7578125 24.21875 30.810546875V0.0H3.90625Z M72.900390625 72.75390625H95.1171875L98.681640625 60.791015625H122.998046875L126.46484375 72.75390625H149.31640625L124.658203125 0.0H97.314453125ZM103.369140625 45.166015625 103.564453125 44.53125C106.201171875 35.7421875 108.642578125 27.24609375 111.03515625 18.408203125C113.37890625 27.24609375 115.771484375 35.7421875 118.310546875 44.53125L118.505859375 45.166015625Z M173.53515625 0.0H153.22265625V72.75390625H173.53515625Z M181.34765625 72.75390625H201.66015625V50.0H210.7421875L221.630859375 72.75390625H242.7734375L229.443359375 45.60546875C236.5234375 41.40625 240.52734375 34.423828125 240.52734375 25.390625C240.52734375 9.814453125 229.638671875 0.0 212.255859375 0.0H181.34765625ZM201.66015625 34.27734375V16.50390625H210.7421875C216.845703125 16.50390625 220.703125 20.068359375 220.703125 25.390625C220.703125 30.712890625 216.845703125 34.27734375 210.7421875 34.27734375Z M358.369140625 73.92578125C378.095703125 73.92578125 389.375 65.234375 389.375 50.0C389.375 38.37890625 382.294921875 31.93359375 365.595703125 28.857421875L359.736328125 27.783203125C352.16796875 26.416015625 348.896484375 24.560546875 348.896484375 21.09375C348.896484375 17.431640625 352.900390625 14.84375 358.61328125 14.84375C364.66796875 14.84375 368.720703125 17.96875 369.208984375 23.046875H387.861328125C387.373046875 7.8125 376.38671875 -1.171875 358.22265625 -1.171875C340.546875 -1.171875 328.486328125 8.251953125 328.486328125 22.0703125C328.486328125 32.861328125 336.103515625 40.33203125 350.166015625 43.017578125L357.392578125 44.384765625C365.595703125 45.947265625 369.306640625 47.998046875 369.306640625 51.513671875C369.306640625 55.322265625 365.009765625 57.91015625 358.61328125 57.91015625C351.240234375 57.91015625 346.6015625 54.443359375 346.30859375 48.53515625H327.119140625C327.119140625 64.892578125 338.203125 73.92578125 358.369140625 73.92578125Z"/><circle cx="284.0" cy="35.8" r="37.0" fill="#F26B3A"/></svg>
+        </a>
+      </div>
+      <h1 data-i18n="h1">Metti Kairos sul telefono</h1>
+      <p class="meta" data-i18n="intro">Un'icona sulla schermata Home, come un'app: un tocco e vedi cosa fare oggi a Olbia. Gratis, niente da scaricare dagli store.</p>
+    </header>
+
+    <nav class="tabs" aria-label="Scegli il telefono">
+      <button type="button" class="chip" data-os="ios" aria-pressed="true">iPhone</button>
+      <button type="button" class="chip" data-os="android" aria-pressed="false">Android</button>
+    </nav>
+
+    <main class="guide">
+      <section class="os" id="ios" aria-labelledby="ios-t">
+        <h2 id="ios-t">iPhone</h2>
+        <p class="hint" data-i18n="iosHint">Usa Safari: da altre app (Instagram, WhatsApp) tocca prima “Apri in Safari”.</p>
+        <ol class="steps">
+          <li><span data-i18n-html="ios1">Apri <a href="./">Kairos</a> in <strong>Safari</strong>.</span></li>
+          <li><span data-i18n-html="ios2">Tocca <strong>Condividi</strong>
+            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>
+            (il quadrato con la freccia in su, in basso o in alto).</span></li>
+          <li><span data-i18n-html="ios3">Scorri e tocca <strong>Aggiungi alla schermata Home</strong>
+            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></span>.</span></li>
+          <li><span data-i18n-html="ios4">Tocca <strong>Aggiungi</strong> in alto a destra. Fatto: trovi la <strong>K</strong> di Kairos tra le tue app.</span></li>
+        </ol>
+      </section>
+
+      <section class="os" id="android" aria-labelledby="android-t" hidden>
+        <h2 id="android-t">Android</h2>
+        <p class="hint" data-i18n="andHint">Usa Chrome: da altre app (Instagram, WhatsApp) tocca prima “Apri in Chrome”.</p>
+        <ol class="steps">
+          <li><span data-i18n-html="and1">Apri <a href="./">Kairos</a> in <strong>Chrome</strong>.</span></li>
+          <li><span data-i18n-html="and2">Tocca i <strong>tre puntini</strong>
+            <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>
+            in alto a destra.</span></li>
+          <li><span data-i18n-html="and3">Tocca <strong>Installa app</strong> oppure <strong>Aggiungi a schermata Home</strong>.</span></li>
+          <li><span data-i18n-html="and4">Conferma con <strong>Installa</strong> o <strong>Aggiungi</strong>. Fatto: trovi la <strong>K</strong> di Kairos tra le tue app.</span></li>
+        </ol>
+      </section>
+
+      <p class="note" data-i18n="note">Kairos si aggiorna da sola ogni giorno: l'icona apre sempre gli eventi di oggi. Per toglierla, tienila premuta e scegli Rimuovi.</p>
+      <a class="back" href="./" data-i18n="back">← Torna agli eventi di oggi</a>
+    </main>
+
+    <footer class="foot">
+      <p class="small by"><span data-i18n="by">un progetto di</span> <a href="https://www.nudgeautomations.com" rel="noopener">nudge<b>.</b></a></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var share = '<span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>';
+      var plus = '<span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></span>';
+      var dots = '<span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>';
+      var EN = {
+        h1: "Add Kairos to your phone",
+        intro: "An icon on your Home Screen, just like an app: one tap and you see what to do in Olbia today. Free, nothing to download from the app stores.",
+        iosHint: "Use Safari: if you opened the link in another app (Instagram, WhatsApp), first tap “Open in Safari”.",
+        andHint: "Use Chrome: if you opened the link in another app (Instagram, WhatsApp), first tap “Open in Chrome”.",
+        note: "Kairos updates itself every day: the icon always opens today's events. To remove it, press and hold it and choose Remove.",
+        back: "← Back to today's events",
+        by: "a project by",
+        ios1: 'Open <a href="./">Kairos</a> in <strong>Safari</strong>.',
+        ios2: 'Tap <strong>Share</strong> ' + share + ' (the square with the arrow pointing up, at the bottom or top).',
+        ios3: 'Scroll down and tap <strong>Add to Home Screen</strong> ' + plus + '.',
+        ios4: 'Tap <strong>Add</strong> in the top right. Done: you\'ll find the Kairos <strong>K</strong> among your apps.',
+        and1: 'Open <a href="./">Kairos</a> in <strong>Chrome</strong>.',
+        and2: 'Tap the <strong>three dots</strong> ' + dots + ' in the top right.',
+        and3: 'Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.',
+        and4: 'Confirm with <strong>Install</strong> or <strong>Add</strong>. Done: you\'ll find the Kairos <strong>K</strong> among your apps.'
+      };
+      var lang = "it";
+      try { lang = localStorage.getItem("kairos-lang") || ""; } catch (e) {}
+      if (lang !== "it" && lang !== "en") {
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "it";
+        lang = /^it/i.test(nav) ? "it" : "en";
+      }
+      if (lang === "en") {
+        document.documentElement.lang = "en";
+        document.title = "Add Kairos to your phone";
+        document.querySelectorAll("[data-i18n]").forEach(function (n) { var v = EN[n.getAttribute("data-i18n")]; if (v) n.textContent = v; });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (n) { var v = EN[n.getAttribute("data-i18n-html")]; if (v) n.innerHTML = v; });
+      }
+      var buttons = document.querySelectorAll("[data-os]");
+      function show(os) {
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-os") === os ? "true" : "false"); });
+        document.getElementById("ios").hidden = os !== "ios";
+        document.getElementById("android").hidden = os !== "android";
+      }
+      buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-os")); }); });
+      if (/android/i.test(navigator.userAgent)) show("android");
+    })();
+  </script>
+  <script data-goatcounter="https://kairosolbia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

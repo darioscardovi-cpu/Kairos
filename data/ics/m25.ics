@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8743266869692516653@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261213T140000Z
+DTEND:20261213T160000Z
+SUMMARY:Tombolata di beneficenza degli Eventi Frizzanti
+LOCATION:H.I.M.Y.S.\, Via Romana\, 44\, 07026 Olbia SS\, Olbia
+DESCRIPTION:Nonostante le evidenti incapacità attoriali e registiche abb
+ iamo dovuto fare questo video per ricordarvi che 🗓️Domenica 13 Dice
+ mbre dalle 15 da @h.i.m.y.s c’è la mattissima tombolata di beneficien
+ za degli Eventi…\n\nhttps://www.instagram.com/p/Dgj8HdEAulW/\n\nDa Kai
+ ros: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Tombolata di beneficenza degli Eventi Frizzanti
+END:VALARM
+END:VEVENT
+END:VCALENDAR

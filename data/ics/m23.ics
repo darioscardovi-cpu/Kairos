@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5451583652387766216@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Carlo Addis Band + DJ set con Valentino
+LOCATION:Senso Unico Olbia\, Viale Aldo Moro 130\, Olbia
+DESCRIPTION:🎄✨ IL NATALE SI FESTEGGIA A RITMO DI MUSICA DA SENSO UNI
+ CO! 🎶❤️ Torna il Lunch Show di dicembre 2026: un mese speciale\, 
+ ricco di musica dal vivo\, divertimento e tanta voglia di stare insieme\
+ , per festeggiare il nostro…\n\nhttps://www.instagram.com/p/DggGE5KIoW
+ R/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Carlo Addis Band + DJ set con Valentino
+END:VALARM
+END:VEVENT
+END:VCALENDAR

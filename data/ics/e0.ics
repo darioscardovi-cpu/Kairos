@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8163128126404710977@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261205T150000Z
+DTEND:20261205T170000Z
+SUMMARY:Festivalbar
+LOCATION:Tetto Rosso\, Via della Tramontana 5\, Pittulongu
+DESCRIPTION:Un sabato all’insegna della musica\, del divertimento e dei
+  grandi successi dei Festivalbar band 🎶 📅 Sabato 5 dicembre 🕓 D
+ alle ore 16:00 📍 TR Tetto Rosso – Pittulongu\, Olbia Vi aspettiamo!
+ \n\nhttps://www.instagram.com/p/DgZYhcZiqfq/\n\nDa Kairos: https://kairo
+ solbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Festivalbar
+END:VALARM
+END:VEVENT
+END:VCALENDAR

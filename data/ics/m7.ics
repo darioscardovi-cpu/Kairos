@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4226783491382911016@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261207T210000Z
+DTEND:20261207T230000Z
+SUMMARY:Carlo Addis
+LOCATION:Harry's\, Viale Aldo Moro\, 82\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Quattro serate\, quattro momenti diversi\, stessa atmosfera i
+ nconfondibile da Harry's. 🎧🍷 ​Ven 4 · Ore 21.00 → SPNX DJ Set
+  ​Sab 5 · Ore 21.00 → Zichina DJ Set ​Dom 6 · Ore 18.30 → Kool
+  Tea Sea ​Lun 7 · Ore 22.00 → Carlo…\n\nhttps://www.instagram.com
+ /p/DgdjmyWOhMK/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Carlo Addis
+END:VALARM
+END:VEVENT
+END:VCALENDAR

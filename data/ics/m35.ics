@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2782445387750270259@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Cena Cantata
+LOCATION:Nordest Olbia\, Viale Aldo Moro 183\, 07026 Olbia\, Olbia
+DESCRIPTION:✨ Pronti a vivere un fine anno indimenticabile? Dicembre è
+  arrivato e al NordEst ogni dettaglio è pensato per trasformare le vost
+ re serate in esperienze da ricordare. Un calendario ricco di appuntament
+ i\, atmosfere…\n\nhttps://www.instagram.com/p/Dgc70GoFoWl/\n\nDa Kairo
+ s: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Cena Cantata
+END:VALARM
+END:VEVENT
+END:VCALENDAR

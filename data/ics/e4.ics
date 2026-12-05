@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2575913413587123805@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261205T193000Z
+DTEND:20261205T213000Z
+SUMMARY:DJ set Antonio Cantelmi
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:🎧 DJ SET – ANTONIO CANTELMI 🗓 Sabato 5 dicembre | 20:
+ 30 Noi mettiamo la musica e i cocktail. Voi lasciate a casa le scuse. 
+ 📍 Coquito\, Olbia\n\nhttps://www.instagram.com/p/DgZad7-RpYy/\n\nDa K
+ airos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:DJ set Antonio Cantelmi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

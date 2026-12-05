@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:530186032159932927@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261205T203000Z
+DTEND:20261205T223000Z
+SUMMARY:Hell Ray
+LOCATION:Bebop Club\, Via Roma 11\, Olbia
+DESCRIPTION:Questa settimana al Bebop🎷 -Giovedì 3 Dicembre: Jam Sessi
+ on! -Venerdì 4 Dicembre: @francescopiu_music -Sabato 5 Dicembre: @edoar
+ do_meledina Scorri per saperne di più ➡️ La Jam Session al Bebop è
+  sacra! Ogni Giovedì…\n\nhttps://www.instagram.com/p/DgXaKvQjR6q/\n\n
+ Da Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Hell Ray
+END:VALARM
+END:VEVENT
+END:VCALENDAR

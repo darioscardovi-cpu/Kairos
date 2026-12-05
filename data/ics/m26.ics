@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7986227129736044407@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261214T083000Z
+DTEND:20261214T103000Z
+SUMMARY:Mare Nostrum: uomo e mare al Museo Archeologico
+LOCATION:Museo Archeologico\, Olbia
+DESCRIPTION:Un nuovo appuntamento dedicato alla storia\, alla cultura e a
+ l profondo legame tra l’uomo e il mare. Il 14 dicembre il Museo Archeo
+ logico di Olbia ospiterà un nuovo incontro di “Mare Nostrum. Il rappo
+ rto dell’uomo col mare attraverso i secoli” \, il progetto che propo
+ ne un percorso\n\nhttps://www.galluraoggi.it/eventi-gallura/olbia-al-mus
+ eo-archeologico-torna-mare-nostrum-un-viaggio-nel-rapporto-tra-luomo-e-i
+ l-mare/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Mare Nostrum: uomo e mare al Museo Archeologico
+END:VALARM
+END:VEVENT
+END:VCALENDAR

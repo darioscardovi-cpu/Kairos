@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3094136132280845486@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Cerimonia Personaggio dell'Anno 2026
+LOCATION:Olbia
+DESCRIPTION:L’11 dicembre a Olbia la cerimonia di premiazione della ter
+ za edizione dell’iniziativa promossa da GalluraOggi. Cinque storie\, c
+ inque percorsi diversi\, accomunati dall’impegno e dal valore dato all
+ a comunità.\n\nhttps://www.galluraoggi.it/eventi-gallura/personaggio-de
+ ll-anno-olbia-4-dicembre-2026/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Cerimonia Personaggio dell'Anno 2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR

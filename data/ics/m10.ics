@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4347163780712617248@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261209T160000Z
+DTEND:20261209T180000Z
+SUMMARY:Presentazione libro “Giudicato di Gallura”
+LOCATION:Biblioteca Civica Simpliciana\, Olbia
+DESCRIPTION:Quali storie\, intrighi e figure straordinarie hanno segnato 
+ il Giudicato di Gallura?\n\nhttps://www.galluraoggi.it/eventi-gallura/ol
+ bia-presentazione-libro-giudicato-di-gallura-4-dicembre-2026/\n\nDa Kair
+ os: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Presentazione libro “Giudicato di Gallura”
+END:VALARM
+END:VEVENT
+END:VCALENDAR

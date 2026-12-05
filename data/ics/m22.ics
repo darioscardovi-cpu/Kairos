@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3727598602326486397@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261212T143000Z
+DTEND:20261212T163000Z
+SUMMARY:Babbo Natale vien dal mare
+LOCATION:Lungomare Cossiga\, Olbia
+DESCRIPTION:A Olbia il Natale arriva anche dal mare. Sabato 12 dicembre 2
+ 026 \, alle 15.30 \, il Lungomare Cossiga ospiterà la decima edizione d
+ i “Babbo Natale vien dal mare” \, un appuntamento ormai atteso che u
+ nisce atmosfera natalizia\, sport\, divertimento e solidarietà.\n\nhttp
+ s://www.galluraoggi.it/eventi-gallura/olbia-torna-babbo-natale-vien-dal-
+ mare-17-novembre-2026/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Babbo Natale vien dal mare
+END:VALARM
+END:VEVENT
+END:VCALENDAR

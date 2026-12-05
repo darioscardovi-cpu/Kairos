@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:777785306079161050@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261206T113000Z
+DTEND:20261206T133000Z
+SUMMARY:DJ set · Senso Unico Olbia
+LOCATION:Senso Unico Olbia\, Viale Aldo Moro 130\, Olbia
+DESCRIPTION:🎶 LUNCH SHOW @ Senso Unico 🎶 Domenica 6 dicembre inizia
+  il nostro Lunch Show! 🔥 Si parte con la prima: live dei Grygera 🎸
+  A seguire\, DJ set con Corrado Appeddu 🎧 🍽️ Puoi pranzare con n
+ oi mentre ti godi la musica! 📍…\n\nhttps://www.instagram.com/p/DgIn
+ I47O3oK/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:DJ set · Senso Unico Olbia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

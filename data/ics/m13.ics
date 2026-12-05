@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5687790215933914332@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Scatole di Natale: raccolta solidale di doni
+LOCATION:piazza Nassirya\, Olbia
+DESCRIPTION:Il Natale è fatto di gesti semplici\, capaci di trasmettere 
+ affetto\, vicinanza e solidarietà. È questo lo spirito dell’iniziati
+ va “Scatole di Natale” \, in programma l’ 11 dicembre a Olbia\, in
+  piazza Nassirya \, con l’obiettivo di raccogliere doni destinati alle
+  famiglie e alle pers\n\nhttps://www.galluraoggi.it/eventi-gallura/olbia
+ -scatole-di-natale-16-novembre-2026/\n\nDa Kairos: https://kairosolbia.i
+ t/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Scatole di Natale: raccolta solidale di doni
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4486642651807205752@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261216T180000Z
+DTEND:20261216T200000Z
+SUMMARY:Concerto di Natale degli Anaid
+LOCATION:Archivio Mario Cervo\, Olbia
+DESCRIPTION:La magia del Natale incontra le sonorità della tradizione e 
+ le atmosfere musicali di diverse culture. Mercoledì 16 dicembre\, alle 
+ ore 19\, nella sala MusMat dell’Archivio Mario Cervo di Olbia \, è in
+  programma un concerto speciale con gli Anaid\, protagonisti di un viagg
+ io musicale\n\nhttps://www.galluraoggi.it/eventi-gallura/olbia-concerto-
+ di-natale-archivio-mario-cervo-23-novembre-2026/\n\nDa Kairos: https://k
+ airosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Concerto di Natale degli Anaid
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8762603210263301239@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261219T150000Z
+DTEND:20261219T170000Z
+SUMMARY:Rosticini per i bambini
+LOCATION:piazza Terranova Pausania\, Olbia
+DESCRIPTION:Il Natale a Olbia si arricchisce di un appuntamento dedicato 
+ alla solidarietà e ai più piccoli. Sabato 19 dicembre 2026\, alle ore 
+ 16 \, piazza Terranova Pausania ospiterà “Rosticini per i bambini”\
+ , un’iniziativa pensata per regalare un momento di festa e condivision
+ e durante le fe\n\nhttps://www.galluraoggi.it/eventi-gallura/olbia-piazz
+ a-terranova-rosticini-27-novembre-2026/\n\nDa Kairos: https://kairosolbi
+ a.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Rosticini per i bambini
+END:VALARM
+END:VEVENT
+END:VCALENDAR

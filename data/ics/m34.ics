@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5899868036836089560@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Christmas Art Saturday
+LOCATION:Art Academy Olbia\, Via delle Terme 1\, Olbia
+DESCRIPTION:La neve non possiamo garantirla. Tutto il resto sì. Dal 3 di
+ cembre al 9 gennaio tornano le Vacanze di Natale all'Art: dinner show\, 
+ Malavida\, Art Saturday e le serate delle feste\, dalla Vigilia al Capod
+ anno fino al…\n\nhttps://www.instagram.com/p/DgPqhY6iHwh/\n\nDa Kairos
+ : https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Christmas Art Saturday
+END:VALARM
+END:VEVENT
+END:VCALENDAR

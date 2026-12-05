@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7232341564297804922@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART:20261205T220000Z
+DTEND:20261206T000000Z
+SUMMARY:Circus Punk + Insidious
+LOCATION:Devil Kiss Rock Club\, Via Luigi Galvani 56\, Olbia
+DESCRIPTION:Sabato 5 Dicembre dalle ore 23:00 Live Set con: • @circuspu
+ nk_official • Punk Rock da Milano • @insidious_metalcore • Metal o
+ re da Olbia\n\nhttps://www.instagram.com/p/Dge-HeloT6V/\n\nDa Kairos: ht
+ tps://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Circus Punk + Insidious
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Rispondi alla prenotazione · Kairos</title>
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="favicon.ico?v=4" sizes="any">
+  <link rel="icon" href="icon.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=57">
+  <style>
+    .rs { padding: 20px; display: flex; flex-direction: column; gap: 14px; max-width: 520px; margin: 0 auto; }
+    .rs h1 { margin: 6px 0 0; font-size: 22px; }
+    .rs .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    .rs-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: 92px 1fr; gap: 6px 10px; font-size: 15px; }
+    .rs-card span { color: var(--muted); }
+    .rs textarea { width: 100%; box-sizing: border-box; min-height: 70px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 10px 12px; font: 15px Inter, system-ui, sans-serif; }
+    .rs-btn { min-height: 52px; border-radius: 26px; font: 800 16px Inter, system-ui, sans-serif; cursor: pointer; border: 1.5px solid var(--text); }
+    .rs-btn.si { background: #2F7A4B; border-color: #2F7A4B; color: #fff; }
+    .rs-btn.no { background: transparent; color: #FF9A8A; border-color: #7A2F2F; }
+    .rs-msg { border-radius: 14px; padding: 14px 16px; font-size: 15px; background: var(--card); border: 1px solid var(--line); }
+    .rs-msg.ok { border-color: #2F7A4B; background: #0F2A1A; }
+    .rs-msg.ko { border-color: #7A2F2F; background: #2A0F0F; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="rs">
+      <a class="brand" href="./"><svg class="wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392.5 72.8"><path fill="currentColor" d="M3.90625 72.75390625H24.21875V55.859375L33.056640625 45.01953125L49.658203125 72.75390625H72.900390625L46.142578125 31.25L71.533203125 0.0H48.046875L33.59375 18.701171875C30.46875 22.75390625 27.34375 26.7578125 24.21875 30.810546875V0.0H3.90625Z M72.900390625 72.75390625H95.1171875L98.681640625 60.791015625H122.998046875L126.46484375 72.75390625H149.31640625L124.658203125 0.0H97.314453125ZM103.369140625 45.166015625 103.564453125 44.53125C106.201171875 35.7421875 108.642578125 27.24609375 111.03515625 18.408203125C113.37890625 27.24609375 115.771484375 35.7421875 118.310546875 44.53125L118.505859375 45.166015625Z M173.53515625 0.0H153.22265625V72.75390625H173.53515625Z M181.34765625 72.75390625H201.66015625V50.0H210.7421875L221.630859375 72.75390625H242.7734375L229.443359375 45.60546875C236.5234375 41.40625 240.52734375 34.423828125 240.52734375 25.390625C240.52734375 9.814453125 229.638671875 0.0 212.255859375 0.0H181.34765625ZM201.66015625 34.27734375V16.50390625H210.7421875C216.845703125 16.50390625 220.703125 20.068359375 220.703125 25.390625C220.703125 30.712890625 216.845703125 34.27734375 210.7421875 34.27734375Z M358.369140625 73.92578125C378.095703125 73.92578125 389.375 65.234375 389.375 50.0C389.375 38.37890625 382.294921875 31.93359375 365.595703125 28.857421875L359.736328125 27.783203125C352.16796875 26.416015625 348.896484375 24.560546875 348.896484375 21.09375C348.896484375 17.431640625 352.900390625 14.84375 358.61328125 14.84375C364.66796875 14.84375 368.720703125 17.96875 369.208984375 23.046875H387.861328125C387.373046875 7.8125 376.38671875 -1.171875 358.22265625 -1.171875C340.546875 -1.171875 328.486328125 8.251953125 328.486328125 22.0703125C328.486328125 32.861328125 336.103515625 40.33203125 350.166015625 43.017578125L357.392578125 44.384765625C365.595703125 45.947265625 369.306640625 47.998046875 369.306640625 51.513671875C369.306640625 55.322265625 365.009765625 57.91015625 358.61328125 57.91015625C351.240234375 57.91015625 346.6015625 54.443359375 346.30859375 48.53515625H327.119140625C327.119140625 64.892578125 338.203125 73.92578125 358.369140625 73.92578125Z"/><circle cx="284.0" cy="35.8" r="37.0" fill="#F26B3A"/></svg></a>
+      <h1 id="titolo">Rispondi alla prenotazione</h1>
+      <p class="sub" id="sub">Carico la prenotazione…</p>
+      <div class="rs-card" id="card" hidden></div>
+      <div id="azioni" hidden>
+        <textarea id="nota" maxlength="300" placeholder="Nota per il cliente (facoltativa), es. «Vi aspettiamo alle 22!»"></textarea>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px">
+          <button class="rs-btn si" id="si" type="button">✅ Conferma la prenotazione</button>
+          <button class="rs-btn no" id="no" type="button">❌ Rifiuta</button>
+        </div>
+      </div>
+      <div class="rs-msg" id="esito" hidden></div>
+    </main>
+  </div>
+  <script>
+  (function () {
+    "use strict";
+    var URL_SB = "https://mjpyyvculoxcpdsymezd.supabase.co";
+    var KEY = "sb_publishable_yofh_0Ho-MvXMz1I6aPAgg_GOMGfaQw"; // chiave pubblica
+    var q = new URLSearchParams(location.search);
+    var token = q.get("t") || "";
+    var scelta = q.get("a");
+    function $(id) { return document.getElementById(id); }
+    function rpc(nome, args) {
+      return fetch(URL_SB + "/rest/v1/rpc/" + nome, {
+        method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(args)
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || "Errore"); return j; }); });
+    }
+    function esito(testo, ok) {
+      var e = $("esito"); e.hidden = false; e.className = "rs-msg " + (ok ? "ok" : "ko"); e.textContent = testo;
+    }
+    var STATI = { in_attesa: "In attesa di risposta", nessuna_risposta: "In attesa di risposta", confermata: "Confermata", rifiutata: "Rifiutata", annullata: "Annullata dal cliente" };
+    if (!/^[0-9a-f-]{36}$/i.test(token)) { $("sub").textContent = "Link non valido."; return; }
+    rpc("leggi_da_gestione", { p_token: token }).then(function (rows) {
+      var p = rows && rows[0];
+      if (!p) { $("sub").textContent = "Prenotazione non trovata."; return; }
+      var data = String(p.evento_data || "").split("-").reverse().join("/");
+      $("sub").textContent = "Stato: " + (STATI[p.stato] || p.stato);
+      var card = $("card"); card.hidden = false;
+      [["Locale", p.locale], ["Serata", p.evento_titolo], ["Giorno", data], ["Ora", p.orario], ["Persone", p.persone],
+       ["Nome", p.nome_cliente], ["Telefono", p.telefono_cliente], ["Nota", p.note]].forEach(function (r) {
+        if (r[1] === null || r[1] === undefined || r[1] === "") return;
+        var k = document.createElement("span"); k.textContent = r[0];
+        var v = document.createElement("b"); v.textContent = String(r[1]);
+        card.appendChild(k); card.appendChild(v);
+      });
+      if (p.stato === "in_attesa" || p.stato === "nessuna_risposta") {
+        $("azioni").hidden = false;
+        if (scelta === "no") { $("no").style.order = "-1"; }
+      } else {
+        esito("Questa prenotazione è già " + (STATI[p.stato] || p.stato).toLowerCase() + ": non serve fare altro.", p.stato === "confermata");
+      }
+    }).catch(function () { $("sub").textContent = "Non riesco a caricare la prenotazione. Riprova tra poco."; });
+    function rispondi(conferma) {
+      $("si").disabled = $("no").disabled = true;
+      rpc("rispondi_da_gestione", { p_token: token, p_conferma: conferma, p_messaggio: $("nota").value || null }).then(function (ok) {
+        $("azioni").hidden = true;
+        if (ok) esito(conferma ? "Confermata ✅ Il cliente vede la conferma su Kairos." : "Rifiutata. Il cliente vede la risposta su Kairos.", conferma);
+        else esito("Non è stato possibile: forse la prenotazione è già stata gestita o annullata.", false);
+      }).catch(function () { $("si").disabled = $("no").disabled = false; esito("Errore di rete: riprova.", false); });
+    }
+    $("si").addEventListener("click", function () { rispondi(true); });
+    $("no").addEventListener("click", function () { rispondi(false); });
+  })();
+  </script>
+</body>
+</html>

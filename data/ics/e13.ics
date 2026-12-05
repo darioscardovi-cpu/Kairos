@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3623385122981550804@kairosolbia.it
+DTSTAMP:20261205T181020Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Exclusive night · Pascia Disco
+LOCATION:Pascia Disco\, Via Catello Piro\, 2\, 07026 Olbia OT\, Olbia
+DESCRIPTION:https://www.instagram.com/pasciadiscoolbia/\n\nDa Kairos: htt
+ ps://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Exclusive night · Pascia Disco
+END:VALARM
+END:VEVENT
+END:VCALENDAR

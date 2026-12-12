@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7698794130237681761@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:DJ set · Coquito Olbia
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Lo bueno se comparte 🍸 I piatti al centro. I bicchieri in 
+ alto. Dal 12 dicembre al 9 gennaio\, al Coquito ci vediamo tra tapas\, c
+ ocktail\, DJ set e musica dal vivo. Si parte con Sol y Luna e Sip & Vibe
+ \, poi arrivano le…\n\nhttps://www.instagram.com/p/DgsPM19ABhY/\n\nDa 
+ Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:DJ set · Coquito Olbia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

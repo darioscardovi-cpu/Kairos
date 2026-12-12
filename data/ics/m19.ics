@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7105338726216915542@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261220T090000Z
+DTEND:20261220T110000Z
+SUMMARY:Xmas Run
+LOCATION:H.I.M.Y.S.\, Via Romana\, 44\, 07026 Olbia SS\, Olbia
+DESCRIPTION:🎄🏃‍♂️ RUN & FUN SPECIALE NATALE 🏃‍♀️🎄
+  Domenica 20 Dicembre ci vediamo a Olbia per la nostra corsa degli augur
+ i! 📍 Ritrovo: Piazza Elena di Gallura ⏰ Ore 10:00 Partiamo insieme 
+ per 5 km di corsa o camminata tra le vie…\n\nhttps://www.instagram.com
+ /p/DgzxmmSlpky/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Xmas Run
+END:VALARM
+END:VEVENT
+END:VCALENDAR

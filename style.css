@@ -1,0 +1,762 @@
+/* Caratteri di Kairos (Inter, licenza OFL: fonts/LICENSE.txt). Uguali su tutti i telefoni. */
+@font-face { font-family: "Kairos Inter"; src: url("fonts/Inter-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kairos Inter"; src: url("fonts/Inter-SemiBold.woff") format("woff"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Kairos Inter"; src: url("fonts/Inter-ExtraBold.woff") format("woff"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: "Kairos Display"; src: url("fonts/InterDisplay-Black.woff") format("woff"); font-weight: 900; font-display: swap; }
+
+/* Chi scrive solo "Inter" riceve gli stessi file: Google Fonts non serve più. */
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.woff") format("woff"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-ExtraBold.woff") format("woff"); font-weight: 700 900; font-display: swap; }
+:root {
+  --bg: #0A0A0A;
+  --card: #141414;
+  --line: #262626;
+  --text: #F5F5F5;
+  --muted: #A3A3A3;
+  --accent: #F26B3A;
+  --accent-soft: #2A140B;
+  --radius: 16px;
+  --text-2: #D4D4D4;   /* testo secondario chiaro */
+  --faint: #8C8C8C;    /* testo di servizio */
+  --card-2: #1C1C1C;   /* tocco / riquadro più chiaro */
+  --gold: #FFC46B;
+  --green: #2FD46A;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Kairos Inter", Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.4;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+/* Intestazione */
+.top { padding: 14px 20px 4px; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.mark { flex: none; border-radius: 8px; border: 1px solid var(--line); }
+.word { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+.wordmark { height: 24px; width: auto; display: block; color: var(--text); }
+.word b, .by b { color: var(--accent); }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--card); }
+.lang button {
+  min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: transparent;
+  color: var(--muted); font: 700 13px/1 "Kairos Inter", system-ui, sans-serif; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--card); border: 1px solid var(--line); color: var(--accent);
+}
+h1 { margin: 14px 0 4px; font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -0.4px; }
+.meta { margin: 0; color: var(--muted); font-size: 15px; }
+.meta.sched { margin-top: 4px; font-size: 13px; color: var(--faint); }
+
+/* Piccolo "flusso" in stile Nudge */
+.flow { display: flex; align-items: center; gap: 0; margin: 18px 0 4px; }
+.flow span { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); flex: none; }
+.flow span:nth-child(2) { background: var(--accent); }
+.flow span + span { margin-left: 46px; position: relative; }
+.flow span + span::before {
+  content: ""; position: absolute; right: 100%; top: 50%; width: 46px; height: 2px;
+  background: var(--line); transform: translateY(-50%);
+}
+
+.notice {
+  margin: 8px 20px 0; padding: 12px 14px; border-radius: 12px;
+  display: flex; gap: 12px; align-items: flex-start;
+  background: #1F1A10; border: 1px solid #6B5320; color: #F3E3C0; font-size: 15px;
+}
+.notice[hidden] { display: none; }
+.notice .tri { flex: none; margin-top: 1px; }
+.notice strong { display: block; color: var(--gold); font-size: 15px; margin-bottom: 2px; }
+.notice .staleSub { display: block; font-size: 13px; color: #E7D9BA; }
+.tri-mini { vertical-align: -2px; margin-right: 6px; }
+
+/* Filtri */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px 6px; }
+.chip {
+  min-height: 44px; padding: 0 16px; border-radius: 22px;
+  background: var(--card); color: var(--text-2); border: 1px solid var(--line);
+  font: 600 15px/1 "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.chip .n { font-weight: 500; opacity: 0.75; margin-left: 4px; }
+
+/* In evidenza */
+.featured { padding: 12px 20px 0; }
+.feat {
+  display: block; border-radius: var(--radius); padding: 18px;
+  background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text);
+}
+.feat:hover { text-decoration: none; }
+.feat .lab { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: var(--accent); }
+.feat h2 { margin: 6px 0 4px; font-size: 20px; line-height: 1.2; }
+.feat p { margin: 0; color: #E8D2C7; font-size: 15px; }
+
+/* Elenco */
+.list { display: flex; flex-direction: column; gap: 12px; padding: 12px 20px 24px; }
+.section-title { margin: 10px 0 0; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.card {
+  display: flex; gap: 14px; padding: 14px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line);
+}
+.card .pic { flex: 0 0 88px; height: 110px; border-radius: 12px; object-fit: cover; background: var(--card-2); }
+.card .when { flex: 0 0 62px; display: flex; flex-direction: column; gap: 4px; }
+.card .t { font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1; }
+.card .more { font-size: 13px; color: var(--muted); }
+.card .body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.tag {
+  align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  color: var(--bg); background: var(--accent); padding: 3px 8px; border-radius: 6px;
+  border: 1px solid transparent;
+}
+/* Colori per momento della giornata */
+.tag.day { background: var(--gold); }
+.tag.aperitivo { background: var(--accent); }
+.tag.night { background: var(--text); }
+.tag.club { background: #B48CFF; }
+.tag.cinema { background: transparent; color: var(--accent); border-color: var(--accent); }
+.card h3 { margin: 0; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+.card .where { margin: 0; font-size: 13px; color: var(--muted); }
+.card .desc { margin: 0; font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card .go, .fx .go { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; }
+.card.past { opacity: 0.55; }
+.empty { text-align: center; color: var(--muted); padding: 32px 8px; }
+
+/* Piede */
+.foot { margin-top: auto; padding: 20px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.cta {
+  display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px;
+  background: var(--accent); color: var(--bg); font-weight: 800; font-size: 15px;
+}
+.cta:hover { text-decoration: none; filter: brightness(1.05); }
+.small { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.small.sub { margin-top: -4px; color: var(--text-2); }
+.by a { color: var(--text); font-weight: 800; }
+
+@media (min-width: 600px) {
+  .top { padding-top: 40px; }
+  h1 { font-size: 32px; }
+}
+
+/* Questo weekend (solo gio/ven) */
+.weekend { margin: 8px 20px 12px; padding: 14px 16px 6px; background: #1E1A12; border: 1px solid #5C4A22; border-radius: 16px; }
+.weekend h2 { margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.weekend .wk { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid #3A3020; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.weekend .wk-day { flex: none; min-width: 56px; font-weight: 800; font-size: 15px; color: var(--gold); text-transform: capitalize; }
+.weekend .wk-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.weekend .wk-title { font-weight: 700; font-size: 15px; }
+.weekend .wk-where { font-size: 13px; color: var(--muted); }
+
+/* Prenotazioni (prova) */
+.card .book, .fx .book {
+  align-self: flex-start; min-height: 44px; padding: 0 22px; margin-top: 4px;
+  border: 0; border-radius: 22px; background: var(--accent); color: var(--bg);
+  font: 800 15px/1 "Kairos Inter", system-ui, sans-serif; cursor: pointer;
+}
+.no-scroll { overflow: hidden; }
+.bk-overlay {
+  position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.65);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.bk-sheet {
+  width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; box-sizing: border-box;
+  background: var(--card); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0;
+  padding: 8px 20px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px;
+}
+.bk-handle { align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #3A3A3A; }
+.bk-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.bk-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
+.bk-sub { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.bk-x { flex: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
+.bk-field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); min-width: 0; }
+.bk-field input, .bk-field select {
+  min-height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border-radius: 12px;
+  background: var(--bg); border: 1px solid var(--line); color: var(--text); font: 500 17px/1.3 "Kairos Inter", system-ui, sans-serif;
+}
+.bk-field input:focus, .bk-field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bk-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bk-info { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); text-align: center; }
+.bk-info a, .ev-ph-note a { color: var(--text); text-decoration: underline; }
+.ev-ph-note { margin: -4px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.legal-links { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.legal-links a { color: var(--muted); text-decoration: underline; }
+.bk-err { margin: 0; min-height: 1em; font-size: 15px; color: #FF8A7A; }
+.bk-err:empty { display: none; }
+.bk-send {
+  min-height: 50px; border: 0; border-radius: 999px; background: var(--accent); color: var(--bg);
+  font: 800 17px/1 "Kairos Inter", system-ui, sans-serif; cursor: pointer;
+}
+.bk-send:disabled { opacity: .6; cursor: default; }
+.bk-test { margin: 0; text-align: center; font-size: 13px; color: var(--faint); }
+.bk-mine {
+  margin: 8px 20px 4px; min-height: 48px; padding: 0 16px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--accent-soft); border: 1px solid var(--accent); color: var(--text); font-weight: 700; font-size: 15px;
+}
+.bk-mine:hover { text-decoration: none; }
+.bk-mine-go { color: var(--accent); font-size: 24px; }
+.bk-tel { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; }
+.bk-tel select, .bk-tel input {
+  min-height: 44px; box-sizing: border-box; width: 100%; padding: 0 10px; border-radius: 12px;
+  background: var(--bg); border: 1px solid var(--line); color: var(--text); font: 500 17px/1.3 "Kairos Inter", system-ui, sans-serif;
+}
+.bk-tel input { padding: 0 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.card .actions, .fx .actions { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; }
+.card .map, .fx .map { color: var(--text); }
+.card .map svg, .fx .map svg { flex: none; }
+.card .chips, .fx .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.card .chip, .fx .chip { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: transparent; color: var(--text-2); display: inline-flex; align-items: center; gap: 7px; font: 600 13px/1 "Kairos Inter", system-ui, sans-serif; cursor: pointer; }
+.card .chip:active, .fx .chip:active { background: var(--card-2); }
+.card.shared { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); transition: box-shadow .4s; }
+.shared-note { margin: 8px 20px 4px; padding: 12px 14px; border-radius: 14px; background: #1F1A10; border: 1px solid #6B5320; color: var(--gold); font-size: 15px; }
+.card .report { align-self: flex-start; min-height: 32px; padding: 0; margin-top: 2px; border: 0; background: transparent; color: var(--faint); font: 500 13px/1 "Kairos Inter", system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sg-opts { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sg-opts legend { margin-bottom: 6px; }
+.sg-opt { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 15px; cursor: pointer; }
+.sg-opt input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.sg-opt:has(input:checked) { border-color: var(--accent); }
+.sg-thanks { margin: 10px 0 4px; font-size: 20px; }
+.inst { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; max-width: 536px; margin: 0 auto; background: var(--card-2); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.5); padding: 14px; display: flex; gap: 12px; align-items: center; }
+.inst img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+.inst-txt { flex: 1; min-width: 0; }
+.inst-t { font-weight: 800; font-size: 15px; }
+.inst-s { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.inst-s b { color: var(--text); }
+.inst-ico { display: inline-flex; vertical-align: -3px; margin: 0 2px; }
+.inst-go { min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: var(--accent); color: var(--bg); font: 800 15px "Kairos Inter", system-ui, sans-serif; flex: none; cursor: pointer; }
+.inst-x { width: 40px; height: 40px; border-radius: 20px; border: 0; background: transparent; color: var(--faint); font-size: 24px; flex: none; align-self: flex-start; margin: -8px -8px 0 0; cursor: pointer; }
+
+/* Weekend: serate che si aprono + richiamo in alto */
+.weekend { scroll-margin-top: 12px; }
+.weekend .wk-info { flex: 1; }
+.weekend .wk-open-ic { flex: none; color: var(--gold); display: flex; transition: transform .2s; }
+.weekend .wk-item.open .wk-open-ic { transform: rotate(180deg); }
+.weekend .wk-detail { padding: 0 0 12px; }
+.weekend .wk-detail .card { margin: 0; background: #14110B; border-color: #3A3020; }
+.weekend .wk-detail .when .wk-t { font-size: 15px; text-transform: capitalize; color: var(--gold); }
+.weekend-teaser { margin: 4px 20px 10px; }
+.wk-teaser { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; background: #1E1A12; border: 1px solid #5C4A22; border-radius: 14px; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.wk-teaser-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.wk-teaser-txt b { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.wk-teaser-txt span { font-size: 15px; font-weight: 600; }
+.wk-teaser-days { font-size: 13px; color: var(--muted); text-transform: capitalize; white-space: nowrap; }
+.wk-teaser-go { flex: none; color: var(--gold); display: flex; }
+/* Domenica, prossimo weekend ancora vuoto: tasto per il Mese (5/12). */
+.wk-to-month { display: block; margin: -16px auto 24px; padding: 12px 20px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.weekend .wk-detail .card { padding: 14px; gap: 12px; }
+.weekend .wk-detail .card .when { flex-basis: 52px; }
+.weekend .wk-detail .actions { gap: 10px 16px; }
+
+/* Richiami per i locali: riquadro in fondo e spazio nell'elenco */
+.promo-box { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 16px; border: 1px solid var(--accent); background: linear-gradient(135deg, rgba(242,107,58,.16), rgba(242,107,58,.04)); color: var(--text); text-decoration: none; }
+.promo-box:hover { text-decoration: none; }
+.promo-box .promo-lab { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.promo-box b { font-size: 17px; }
+.promo-box span { font-size: 15px; color: var(--muted); }
+.promo-box .promo-btn { align-self: flex-start; margin-top: 6px; padding: 9px 16px; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 700; font-size: 15px; }
+.promo-slot { display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 16px; border: 1.5px dashed rgba(242,107,58,.6); border-radius: 16px; color: var(--text); text-decoration: none; }
+.promo-slot:hover { text-decoration: none; border-color: var(--accent); }
+.promo-star { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(242,107,58,.15); color: var(--accent); font-size: 20px; }
+.promo-slot-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.promo-slot-txt b { font-size: 15px; }
+.promo-slot-txt span { font-size: 13px; color: var(--muted); }
+.promo-arrow { flex: none; color: var(--accent); font-size: 20px; font-weight: 700; }
+
+/* Evento in evidenza (a pagamento) */
+.featured { padding: 12px 20px 4px; display: flex; flex-direction: column; gap: 14px; }
+.fx { border-radius: 20px; overflow: hidden; border: 1px solid var(--accent); background: #17110D; box-shadow: 0 10px 40px rgba(242,107,58,.18); }
+.fx-ph { position: relative; max-height: 340px; overflow: hidden; background: #0E0B08; }
+.fx-ph img { width: 100%; height: 100%; max-height: 340px; object-fit: cover; display: block; }
+.fx-badge { position: absolute; top: 12px; left: 12px; background: var(--accent); color: var(--bg); font-weight: 800; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
+.fx-badge-inline { position: static; align-self: flex-start; }
+.fx-bd { padding: 16px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.fx-when { color: var(--accent); font-weight: 800; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+.fx h2 { margin: 0; font-size: 24px; line-height: 1.2; }
+.fx-cap { margin: 0; color: #E8D2C7; font-size: 15px; line-height: 1.5; }
+.fx-where { margin: 0; color: var(--muted); font-size: 15px; }
+.fx .actions { margin-top: 2px; }
+.fx .fx-book { width: 100%; align-self: stretch; min-height: 48px; border-radius: 999px; }
+
+/* Evento in evidenza compatto: locandina intera a sinistra, si vede con filtri e inizio elenco */
+.fx { display: grid; grid-template-columns: 112px 1fr; }
+.fx.fx-noimg { display: block; }
+.fx-ph { grid-row: 1; max-height: none; margin: 14px 0 0 14px; border-radius: 12px; align-self: start; aspect-ratio: 4 / 5; }
+.fx-ph img { max-height: none; height: 100%; object-fit: cover; }
+.fx-ph .fx-badge { display: none; }
+.fx-bd { grid-row: 1; padding: 14px 14px 0; gap: 6px; }
+.fx-rest { grid-column: 1 / -1; padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.fx.fx-noimg .fx-rest { padding-top: 0; }
+.fx h2 { font-size: 20px; }
+.fx-cap { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fx-cap.open { -webkit-line-clamp: unset; display: block; }
+.fx .fx-badge-inline { font-size: 11px; padding: 5px 9px; }
+
+/* Richiamo per i locali in alto: piccolo, una riga */
+.featured .promo-slot { padding: 10px 14px; gap: 12px; }
+.featured .promo-star { width: 28px; height: 28px; font-size: 15px; }
+.featured .promo-slot-txt b { font-size: 15px; }
+.featured .promo-slot-txt span { font-size: 13px; }
+
+/* Natale a Olbia: riquadro delle attrazioni fisse */
+.natale { margin: 2px 20px 0; border: 1px solid #2F5D45; border-radius: 14px; background: linear-gradient(135deg, #10241A, #0E1A14); overflow: hidden; }
+.nat-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.nat-ic { flex: none; font-size: 24px; }
+.nat-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.nat-txt b { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8FD3A8; }
+.nat-txt span { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.natale.open .nat-txt span { white-space: normal; }
+.nat-chev { flex: none; color: #8FD3A8; display: flex; transition: transform .2s; }
+.natale.open .nat-chev { transform: rotate(180deg); }
+.nat-body { padding: 0 14px 12px; display: flex; flex-direction: column; gap: 4px; }
+.nat-note { margin: 0 0 6px; font-size: 15px; color: #E8D2C7; background: rgba(242,107,58,.12); border-radius: 12px; padding: 8px 10px; }
+.nat-place { border-top: 1px solid #23402F; padding: 8px 0 4px; }
+.nat-place-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.nat-place-top b { font-size: 15px; }
+.nat-place p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.natale .go { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-weight: 600; font-size: 13px; color: var(--text); text-decoration: none; }
+.natale .nat-site { color: var(--accent); margin-top: 4px; }
+.nat-body[hidden] { display: none; }
+
+/* Questo mese a Olbia */
+.month-teaser { margin: 0 20px 10px; }
+.mo-teaser { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid #3B3360; border-radius: 14px; background: #15131F; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.mo-ic { flex: none; font-size: 20px; }
+.mo-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.mo-txt b { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #C9B8FF; }
+.mo-txt span { font-size: 15px; font-weight: 600; }
+.mo-go { flex: none; color: #C9B8FF; font-size: 24px; }
+body.show-month .app > *:not(#month-view):not(.foot):not(header.top) { display: none !important; }
+/* Weekend e Mese: logo e tasti restano fermi, cambia solo il titolo e la lista sotto. */
+body.show-month .app > header.top > h1, body.show-month .app > header.top > .meta { display: none !important; }
+body.show-month .app > header.top { padding-bottom: 0; }
+.month-view > .mo-head { padding-top: 0; }
+.month-view[hidden] { display: none; }
+.mo-head { padding-bottom: 6px; }
+.mo-back { background: none; border: 0; color: var(--muted); font: 600 15px "Kairos Inter", system-ui, sans-serif; padding: 4px 0 10px; cursor: pointer; }
+.mo-week { margin: 18px 20px 0; }
+.mo-week h2 { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.mo-row { display: flex; gap: 14px; align-items: center; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid #222; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.mo-day { flex: none; width: 54px; text-align: center; border-radius: 12px; background: #171717; padding: 6px 0; display: flex; flex-direction: column; }
+.mo-day b { font-size: 20px; line-height: 1.1; }
+.mo-day span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.mo-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.mo-info b { font-size: 15px; }
+.mo-info span { font-size: 13px; color: var(--muted); }
+.mo-week .wk-open-ic { flex: none; color: #777; display: flex; transition: transform .2s; }
+.mo-week .wk-item.open .wk-open-ic { transform: rotate(180deg); }
+.mo-week .wk-detail { padding: 0 0 12px; }
+.mo-week .wk-detail[hidden] { display: none; }
+.mo-week .wk-detail .card { margin: 0; }
+.month-view .featured { padding-top: 4px; }
+.mo-week .wk-detail .when .wk-t { font-size: 15px; text-transform: capitalize; color: var(--gold); }
+.mo-week .wk-detail .card { padding: 14px; gap: 12px; }
+.mo-week .wk-detail .card .when { flex-basis: 52px; }
+.fx .go, .natale .go { text-decoration: none; }
+.filters .chip-month { border-color: #3B3360; color: #C9B8FF; }
+.filters .chip-feat { border-color: #7A3A1E; color: #FF9A6B; }
+.filters .chip-wk { border-color: #5C4A22; color: var(--gold); }
+.tag.cultura { background: #9CC5A1; }
+.fx-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fx-badges .tag { font-size: 11px; padding: 4px 8px; }
+
+/* "Con cena": si entra solo cenando. Accanto alla categoria, solo bordata in bianco. */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; align-self: flex-start; }
+.tag.cena { background: transparent; color: var(--text); border-color: var(--text); }
+
+/* Storia Instagram */
+.story-back { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.story-box { width: 100%; max-width: 360px; max-height: 94vh; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.story-box h3 { margin: 0; font-size: 20px; }
+.story-prev { display: flex; align-items: center; justify-content: center; min-height: 160px; }
+.story-prev img { width: 62%; border-radius: 12px; border: 1px solid var(--line); }
+.story-wait, .story-help { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.story-go { background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 14px; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; }
+.story-go:disabled { opacity: .5; }
+.story-close { background: transparent; color: var(--muted); border: 0; font: inherit; padding: 6px; cursor: pointer; }
+
+/* Titoli con lo stesso carattere del logo */
+h1, .card h3, .fx h2, .mo-info b, .mo-week h2 { font-family: "Kairos Display", "Kairos Inter", Inter, system-ui, sans-serif; font-weight: 900; }
+h1 { letter-spacing: -0.6px; line-height: 1.05; }
+.card h3 { font-size: 20px; letter-spacing: -0.2px; }
+.fx h2 { letter-spacing: -0.3px; }
+.tag { letter-spacing: 0.8px; }
+/* Pulsanti piccoli sotto gli eventi: stanno su una riga */
+.card .chips .chip, .fx .chips .chip { min-height: 38px; padding: 0 12px; font-size: 13px; gap: 6px; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Home ripulita (3/12): Oggi · Weekend · Mese, filtri su una riga, pulsanti a icona */
+.seg { display: flex; margin: 12px 20px 0; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.seg button { flex: 1; min-height: 40px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: 700 15px/1 "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+.seg button.on { background: var(--text); color: var(--bg); }
+.filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 10px 20px 4px; }
+.filters::-webkit-scrollbar { display: none; }
+.filters .chip { flex: none; min-height: 40px; padding: 0 14px; }
+.chips { flex-wrap: nowrap !important; align-items: center; }
+.chips .chip { width: 42px; min-width: 42px; padding: 0 !important; justify-content: center; font-size: 0 !important; gap: 0 !important; }
+.chips .chip svg { width: 18px; height: 18px; flex: none; }
+.chips .report { margin: 0 0 0 auto !important; width: 36px; min-height: 36px !important; font-size: 0 !important; text-decoration: none !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237A7A7A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4'/%3E%3Cpath d='M5 4h11l-2 4 2 4H5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.list > .promo-slot { margin: 0; }
+.story-link { display: block; width: 100%; margin-top: 10px; min-height: 48px; border-radius: 24px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 700 15px/1 "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+/* Schermata del computer (bozza) */
+html.desk-on, html.desk-on body { overflow: hidden; }
+.desk { position: fixed; inset: 0; z-index: 9999; background: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+.desk-logo { width: min(62vw, 860px); height: auto; }
+.desk-tag { margin: 34px 0 0; font: 900 24px/1.2 "Kairos Display", "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: .06em; }
+.desk-sub { margin: 10px 0 0; font: 500 20px/1.4 "Kairos Inter", Inter, system-ui, sans-serif; color: var(--muted); }
+.desk-box { margin-top: 46px; display: flex; align-items: center; gap: 22px; background: #161616; border: 1px solid var(--line); border-radius: 20px; padding: 16px 26px 16px 16px; text-align: left; }
+.desk-qr { background: #fff; border-radius: 12px; padding: 8px; }
+.desk-qr img { width: 110px; height: 110px; display: block; }
+.desk-txt b { display: block; font: 800 20px "Kairos Inter", Inter, system-ui, sans-serif; }
+.desk-txt span { display: block; margin-top: 6px; font: 500 17px "Kairos Inter", Inter, system-ui, sans-serif; color: var(--muted); }
+.desk-go { margin-top: 28px; background: none; border: 0; color: var(--accent); font: 700 17px "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; padding: 8px 12px; }
+.desk-go:hover { text-decoration: underline; }
+
+/* "Ci andiamo?" (gruppi) – stile DICE: pillola bianca con omini + Prenota verde, iconcine dei gruppi */
+.grp-box { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.grp-row { display: flex; gap: 8px; }
+.grp-btn, .grp-row .book { flex: 1 1 0; min-width: 0; min-height: 48px; margin: 0; padding: 0 12px; border: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 7px; font: 900 15px/1 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.grp-btn { background: var(--text); color: var(--bg); }
+.grp-btn svg { width: 17px; height: 17px; flex: none; }
+.grp-row .book { background: var(--green); color: var(--bg); align-self: auto; }
+.grp-go { display: flex; align-items: center; gap: 9px; font: 800 13px/1 "Kairos Inter", Inter, system-ui, sans-serif; color: var(--text-2); letter-spacing: .06em; text-transform: uppercase; }
+.grp-go:empty { display: none; }
+.grp-stack { display: flex; }
+.grp-stack i { width: 26px; height: 26px; border-radius: 12px; border: 2px solid var(--card); margin-left: -8px; display: flex; align-items: center; justify-content: center; color: var(--bg); font-style: normal; box-sizing: border-box; }
+.grp-stack i:first-child { margin-left: 0; }
+.grp-stack i svg { width: 14px; height: 14px; }
+.grp-stack .grp-plus { width: auto; min-width: 26px; padding: 0 6px; background: var(--line); color: var(--text); font: 900 11px/1 "Kairos Inter", Inter, system-ui, sans-serif; }
+.grp-ev { font-size: 15px; color: var(--text); background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+.grp-small { margin: 0; text-align: center; font-size: 13px; color: var(--faint); }
+.grp-ok { margin: 4px 0 0; font-size: 24px; font-weight: 800; }
+.grp-wa, .grp-open { display: flex; align-items: center; justify-content: center; text-decoration: none !important; }
+.grp-open { min-height: 48px; border-radius: 24px; border: 1px solid var(--line); color: var(--text); font-weight: 700; font-size: 15px; }
+.grp-wa { background: var(--green) !important; color: var(--bg) !important; }
+.grp-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--accent); color: var(--bg); font-weight: 800; padding: 12px 18px; border-radius: 22px; z-index: 10000; }
+.grp-mine + .grp-mine { margin-top: 0; }
+.grp-mine span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.card { flex-wrap: wrap; }
+.card > .grp-box { flex: 1 0 100%; margin-top: 2px; }
+.card .body { flex: 1 1 0; }
+.card .book, .fx .book { background: var(--green); text-transform: uppercase; letter-spacing: .08em; font-weight: 900; font-size: 15px; }
+/* Cinema in una scheda sola (4/12) */
+.cine { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.cine-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: none; border: 0; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.cine-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cine-ic { font-size: 24px; }
+.cine-tt b { display: block; font-size: 15px; font-weight: 800; }
+.cine-tt small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.cine-go { color: var(--accent); font-size: 24px; transition: transform .2s; }
+.cine.open .cine-go { transform: rotate(90deg); }
+.cine-body { display: none; padding: 0 16px 14px; }
+.cine.open .cine-body { display: block; }
+.cine-film { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.cine-film b { color: var(--accent); font-weight: 800; font-size: 15px; flex: none; min-width: 46px; }
+.cine-film span { font-weight: 700; font-size: 13px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cine .actions { margin-top: 10px; }
+/* QR a tutto schermo (4/12) */
+.qr-screen { position: fixed; inset: 0; z-index: 1000; background: #000; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; }
+.qr-x { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 16px; width: 44px; height: 44px; background: none; border: 0; color: var(--muted); font-size: 24px; cursor: pointer; }
+.qr-logo { width: 150px; margin-bottom: 16px; }
+.qr-logo .wordmark { width: 100%; height: auto; color: #fff; }
+.qr-box { background: #fff; border-radius: 28px; padding: 18px; width: min(280px, 76vw); aspect-ratio: 1; margin-bottom: 16px; }
+.qr-box img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.qr-t { font-weight: 800; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; }
+.qr-s { color: var(--muted); font-size: 15px; }
+/* Elimina il gruppo (solo per chi l'ha creato) */
+.grp-del { display: block; width: 100%; margin: 18px 0 4px; padding: 12px; background: none; border: 1px solid #3a2a26; border-radius: 999px; color: #E5674B; font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1.2; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.grp-del.on { background: #E5674B; border-color: #E5674B; color: var(--bg); }
+/* Serata compatta nella lista: si tocca tutta e apre il pannello (12/2026) */
+.card.ev { position: relative; align-items: center; padding: 14px 10px 14px 14px; flex-wrap: nowrap; }
+.card.ev:active { background: var(--card-2); }
+.card.ev .pic { flex: 0 0 64px; height: 80px; }
+.card.ev .body { gap: 4px; }
+.card.ev h3 { font-size: 17px; }
+.ev-open { padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ev-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.ev-open:focus-visible { outline: none; }
+.card.ev:has(.ev-open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card.ev .where { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-chev { flex: none; align-self: center; color: var(--faint); font-size: 24px; line-height: 1; padding-left: 2px; }
+.tag.bookable { background: transparent; color: var(--green); border-color: var(--green); }
+.ev-going { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.ev-going:empty { display: none; }
+.ev-going svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+/* Le righe di Weekend e Mese aprono il pannello: freccia verso destra */
+.mo-row .wk-open-ic svg, .weekend .wk .wk-open-ic svg { transform: rotate(-90deg); }
+
+/* Pannello della serata */
+html.ev-lock, html.ev-lock body { overflow: hidden; }
+.ev-back { position: fixed; inset: 0; z-index: 45; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,0); transition: background .22s; }
+.ev-back.on { background: rgba(0,0,0,.65); }
+.ev-sheet {
+  position: relative; width: 100%; max-width: 560px; max-height: calc(100% - env(safe-area-inset-top) - 24px);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  background: var(--card); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(100%); transition: transform .22s ease-out;
+}
+.ev-back.on .ev-sheet { transform: none; }
+.ev-grab { display: flex; justify-content: center; padding: 8px 0 6px; }
+.ev-x {
+  position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 22px;
+  border: 1px solid var(--line); background: rgba(10,10,10,.75); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer;
+}
+.ev-ph { margin: 2px 16px 0; border-radius: 16px; overflow: hidden; background: #000; }
+.ev-ph img { display: block; width: 100%; max-height: 46vh; object-fit: contain; }
+.ev-bd { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+.ev-title { margin: 0; font: 900 24px/1.15 "Kairos Display", "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: -0.3px; overflow-wrap: anywhere; }
+.ev-sheet:not(:has(.ev-ph)) .ev-title { padding-right: 48px; }
+.ev-info { border: 1px solid var(--line); border-radius: 14px; background: var(--bg); overflow: hidden; }
+.ev-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+.ev-row + .ev-row { border-top: 1px solid var(--line); }
+a.ev-row:hover { text-decoration: none; }
+a.ev-row:active { background: var(--card-2); }
+.ev-row-i { flex: none; display: flex; }
+.ev-where { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ev-where b { font-weight: 700; }
+.ev-where small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.ev-row-go { margin-left: auto; flex: none; color: var(--accent); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.ev-bd .grp-box { margin-top: 0; }
+.ev-bd .grp-go { padding-left: 2px; }
+.ev-bd .grp-stack i { border-color: var(--card); }
+.ev-book {
+  width: 100%; min-height: 50px; margin: 0; padding: 0 16px; border: 0; border-radius: 999px; background: var(--green); color: var(--bg);
+  font: 900 15px/1 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+}
+.ev-desc { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.ev-link {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--text); font-size: 15px; font-weight: 700;
+}
+.ev-link:hover { text-decoration: none; }
+.ev-icons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ev-ic {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 68px; padding: 8px 4px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text);
+  font: 600 13px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer;
+}
+.ev-ic:active { background: var(--card-2); }
+.ev-ic-i { display: flex; color: var(--accent); }
+.ev-ic-i svg { width: 22px; height: 22px; }
+.ev-report { align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--faint); font: 500 13px/1 "Kairos Inter", Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .ev-back, .ev-sheet { transition: none; } }
+.ev-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 2px; }
+
+/* "In evidenza" (a pagamento): la scheda più grande e colorata dell'app (12/2026) */
+.featured { padding: 12px 20px 2px; display: flex; flex-direction: column; gap: 12px; }
+.featured.many { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.featured.many::-webkit-scrollbar { display: none; }
+.featured.many .hx { flex: 0 0 86%; scroll-snap-align: center; }
+.hx {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 20px;
+  border: 1px solid rgba(242,107,58,.6); background: #17110D; box-shadow: 0 12px 32px rgba(0,0,0,.45);
+}
+.hx:active { filter: brightness(1.08); }
+.hx-bg { position: absolute; inset: -40px; z-index: -2; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(30px) saturate(1.4); }
+.hx::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,10,.30) 0%, rgba(10,10,10,.72) 100%); }
+.hx.hx-noimg { background: linear-gradient(135deg, #3A1A0C, #17110D 70%); }
+.hx-in { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; padding: 14px 14px 10px; }
+.hx.hx-noimg .hx-in { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 10px; }
+.hx-ph img { display: block; width: 116px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.55); }
+.hx-bd { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hx-badge, .tag.hx-tag {
+  align-self: flex-start; padding: 4px 9px; border-radius: 999px; border: 0; background: var(--accent); color: var(--bg);
+  font: 800 11px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+}
+.hx-when { margin-top: 2px; color: #FFD9C7; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.hx h2 {
+  margin: 0; font: 900 24px/1.12 "Kairos Display", "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: -0.3px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.hx .ev-open::after { border-radius: 20px; }
+.hx-where { margin: 0; color: rgba(245,245,245,.78); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hx-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 14px 14px; }
+.hx-foot .ev-going { color: var(--text); }
+.hx-cta {
+  position: relative; z-index: 2; flex: none; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 900 14px/1 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+}
+.hx-foot .book.hx-cta { margin: 0; background: var(--green); color: var(--bg); }
+.hx-more { z-index: 0; background: var(--text); color: var(--bg); pointer-events: none; }
+.ev-ph { position: relative; isolation: isolate; }
+.ev-ph .ev-ph-bg { position: absolute; inset: -40px; z-index: -1; width: calc(100% + 80px); height: calc(100% + 80px); max-height: none; object-fit: cover; filter: blur(28px) brightness(.55) saturate(1.3); }
+.ev-ph .ev-ph-img { position: relative; }
+
+/* "In corso": serata iniziata e non finita (8/12) */
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #FF8A6B; }
+.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FF5A36; box-shadow: 0 0 0 0 rgba(255,90,54,.6); }
+@media (prefers-reduced-motion: no-preference) { .live::before { animation: kpulse 1.8s ease-out infinite; } }
+@keyframes kpulse { 0% { box-shadow: 0 0 0 0 rgba(255,90,54,.55); } 70% { box-shadow: 0 0 0 8px rgba(255,90,54,0); } 100% { box-shadow: 0 0 0 0 rgba(255,90,54,0); } }
+
+/* Filtri: la riga scorre, l'ultimo tasto sfuma a destra per farlo capire (8/12) */
+.filters { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+
+/* Prenota nella lista: un tasto vero sopra la scheda (che si tocca tutta per aprire il pannello) (8/12) */
+.card .book.card-book { position: relative; z-index: 2; min-height: 36px; padding: 0 16px; margin-top: 2px; font-size: 13px; border-radius: 999px; }
+
+/* In evidenza: "Ci andiamo?" vero nella scheda (8/12) */
+.hx-foot .grp-btn.hx-cta { position: relative; z-index: 2; flex: none; min-height: 44px; padding: 0 18px; background: var(--text); color: var(--bg); }
+
+/* Meno arancione (8/12): l'arancione resta per l'azione e per gli orari; il resto è bianco e grigio. */
+.lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.icon-btn { color: var(--text-2); }
+/* Etichette di categoria calme: pallino di colore + testo, senza riquadro pieno */
+.tag.day, .tag.aperitivo, .tag.night, .tag.club, .tag.cultura, .tag.cinema {
+  background: transparent; border-color: transparent; color: var(--text-2); padding: 0; letter-spacing: .04em;
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11px;
+}
+.tag.day::before, .tag.aperitivo::before, .tag.night::before, .tag.club::before, .tag.cultura::before, .tag.cinema::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--accent);
+}
+.tag.day::before { background: var(--gold); }
+.tag.night::before { background: #8AB4F8; }
+.tag.club::before { background: #B48CFF; }
+.tag.cultura::before { background: #9CC5A1; }
+.tag.cinema::before { background: var(--muted); }
+.tag.cena { padding: 2px 7px; font-size: 11px; border-color: var(--line); color: var(--text-2); letter-spacing: .04em; }
+/* Fondo pagina: un invito forte solo (i locali), Founder in secondo piano */
+.cta { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.promo-box { border-color: rgba(242,107,58,.45); }
+
+/* Schede grandi con la locandina (8/12): le prime serate di stasera, come un manifesto */
+.card.ev.hero { flex-direction: column; flex-wrap: nowrap; align-items: stretch; padding: 0; gap: 0; overflow: hidden; }
+.card.ev.hero .hero-ph { position: relative; isolation: isolate; aspect-ratio: 1 / 1; overflow: hidden; background: #000; }
+.card.ev.hero .hero-bg { position: absolute; inset: -30px; z-index: -1; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(26px) brightness(.5) saturate(1.3); }
+.card.ev.hero .hero-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.card.ev.hero .body { padding: 14px 16px 16px; gap: 6px; }
+.card.ev.hero h3 { font-size: 24px; line-height: 1.1; }
+.card.ev.hero .where { font-size: 15px; white-space: normal; }
+.card.ev.hero .ev-chev { display: none; }
+/* Serate senza locandina: riquadro della stessa misura, con l'orario (righe allineate) */
+.card.ev .when { flex: 0 0 64px; height: 80px; border-radius: 12px; background: var(--card-2); align-items: center; justify-content: center; text-align: center; padding: 4px; }
+.card.ev .when .t { font-size: 17px; }
+.card.ev .when .more { font-size: 11px; }
+
+/* Pannello della serata (8/12): prima le informazioni, poi la locandina (si tocca per vederla intera) */
+.ev-title { padding-right: 48px; }
+.ev-bd .ev-ph { margin: 0; cursor: zoom-in; }
+.ev-bd .ev-ph img { max-height: 38vh; }
+.ev-link { min-height: 40px; border: 0; justify-content: flex-start; padding: 0; color: var(--muted); font-size: 15px; font-weight: 600; }
+.ev-icons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ev-orig summary { cursor: pointer; color: var(--muted); font-size: 15px; font-weight: 600; min-height: 32px; }
+.ev-orig .ev-desc { margin-top: 8px; }
+.poster-full { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.poster-full img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+
+/* Weekend e Mese (8/12): schede con locandina, un gruppo per giorno, filtri e striscia dei giorni */
+.mo-filters { padding-top: 12px; }
+.mo-day-sec { margin: 18px 0 0; }
+.mo-day-sec h2 { margin: 0 20px 8px; position: sticky; top: 0; z-index: 3; padding: 10px 0 8px; background: var(--bg); font-size: 15px; letter-spacing: .02em; text-transform: none; color: var(--text); }
+.mo-list { padding: 0 20px 4px; gap: 10px; }
+.mo-strip { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px 2px; scrollbar-width: none; }
+.mo-strip::-webkit-scrollbar { display: none; }
+.mo-strip-d { flex: none; width: 54px; min-height: 68px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; font: inherit; }
+.mo-strip-d span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.mo-strip-d b { font: 900 20px/1.1 "Kairos Display", "Kairos Inter", Inter, system-ui, sans-serif; }
+.mo-strip-d small { font-size: 11px; color: var(--accent); font-weight: 700; }
+
+/* Lista continua (8/12): domani e i giorni dopo, sotto la serata di oggi */
+.next-day { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.next-head { position: sticky; top: 0; z-index: 3; margin: 0 -20px; padding: 12px 20px 10px; background: rgba(10,10,10,.94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line); font: 900 20px/1.15 "Kairos Display", "Kairos Inter", Inter, system-ui, sans-serif; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 4px; }
+.next-head b { font: inherit; color: var(--accent); }
+.next-head small { margin-left: auto; font: 600 13px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; color: var(--muted); }
+.next-note { margin: -2px 0 0; font-size: 13px; color: var(--muted); }
+.next-month { margin-top: 16px; min-height: 48px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 700 15px/1 "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+
+/* Tasto per condividere la serata di oggi / il weekend (8/12) */
+.day-share { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 4px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text); font: 700 15px/1 "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+.day-share svg { color: var(--accent); }
+.wk-share { margin: 12px 20px 0; width: calc(100% - 40px); }
+
+/* Le mie serate (8/12): le serate salvate con ♡, in cima alla home */
+.mine { padding: 12px 0 0; }
+.mine[hidden] { display: none; }
+.mine h2 { margin: 0 20px 8px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.mine-row { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 2px; scrollbar-width: none; }
+.mine-row::-webkit-scrollbar { display: none; }
+.mine-it { flex: none; width: 190px; min-height: 84px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(242,107,58,.5); background: var(--accent-soft); color: var(--text); text-align: left; display: flex; flex-direction: column; gap: 3px; cursor: pointer; font: inherit; }
+.mine-when { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #FFD9C7; }
+.mine-it b { font: 900 15px/1.2 "Kairos Display", "Kairos Inter", Inter, system-ui, sans-serif; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mine-where { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ev-ic[aria-pressed="true"] .ev-ic-i { color: #FF5A6E; }
+
+/* Cinema più curato (9/12) */
+.cine2 .cine-ic { display: flex; width: 44px; height: 44px; border-radius: 12px; align-items: center; justify-content: center; background: rgba(255,255,255,.06); color: var(--text); font-size: 0; flex: none; }
+.cine2 .cine-tt b { font-size: 16px; }
+.cine2 .cine-tt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+.cine2 .cine-film { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.cine2 .cine-info { flex: 1; min-width: 0; }
+.cine2 .cine-name { display: block; font-weight: 800; font-size: 15px; line-height: 1.25; text-transform: none; white-space: normal; overflow: visible; }
+.cine2 .cine-times { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.cine2 .cine-time { font-weight: 800; font-size: 13px; padding: 4px 9px; border-radius: 8px; background: rgba(255,255,255,.07); color: var(--text); font-variant-numeric: tabular-nums; }
+.cine2 .cine-time.next { background: var(--accent); color: var(--bg); }
+.cine2 .cine-time.gone { color: var(--muted); text-decoration: line-through; background: transparent; padding-left: 0; }
+.cine2 .cine-film.past .cine-name { color: var(--muted); }
+.cine2 .cine-tix { flex: none; font-weight: 800; font-size: 13px; color: var(--accent); text-decoration: none; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 999px; }
+.cine2 .cine-gone { margin: 0; padding: 10px 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.4; }
+.cine2 .cine-where { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 2px 0 12px; color: var(--muted); font-size: 14px; }
+.cine2 .cine-map { color: var(--text); }
+
+/* 9/12: Prenota nella lista col bordo verde (come prima), il verde pieno resta nel pannello */
+.card .book.card-book { background: transparent; color: var(--green); border: 1.5px solid var(--green); min-height: 32px; padding: 0 14px; font-size: 12px; letter-spacing: .06em; }
+
+/* Header Home a 360 px (brief Design 9/12): logo un po' più piccolo e tasti più vicini sotto 375 px */
+@media (max-width:374px){ .wordmark{height:20px} .top-actions{gap:6px} }
+@media (max-width:339px){ #qr-app{display:none} }
+.brand-row{gap:12px}
+
+/* Icone a linea al posto delle emoji (brief Design 9/12, D) */
+.nat-ic, .mo-ic { display: flex; font-size: 0; }
+.nat-ic { color: #8FD3A8; }
+.mo-ic { color: #C9B8FF; }
+.cine2 .cine-ic { color: var(--accent); }
+.pr-save-t.bell { display: flex; align-items: center; gap: 8px; }
+.ic-bell { flex: none; display: block; }
+
+/* 9/12: icone a linea al posto delle emoji (g.html, I miei gruppi) */
+.ic-line { flex: none; display: block; }
+.pr-btn.pr-btn-ic { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.grp-mine-t { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.grp-mine-t .ic-line { color: var(--accent); }
+.grp-mine-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 9/12: mappa del locale nella scheda della serata (immagini preparate da tools/mappe.py) */
+.ev-map{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);color:var(--text);text-decoration:none}
+.ev-map:hover{text-decoration:none}
+.ev-map:active{background:var(--card-2)}
+.ev-map-ph{position:relative;display:block;aspect-ratio:16/10;background:#22303B}
+.ev-map-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ev-map-go{position:absolute;top:10px;right:10px;height:30px;padding:0 12px;display:flex;align-items:center;gap:6px;border-radius:999px;background:rgba(10,10,10,.82);border:1px solid var(--line);color:var(--text);font:600 13px/1 "Kairos Inter",system-ui,sans-serif}
+.ev-map-bd{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px}
+.ev-map-bd b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-map-bd small{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-map-bd > span:nth-child(2){flex:1;min-width:0}
+.ev-map-i{flex:none;display:flex}
+.ev-map-attr{margin:-8px 2px 0;font-size:11px;color:var(--faint);text-align:right}
+.ev-map-attr a{color:var(--faint);text-decoration:underline}

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4886343577454612287@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261212T083000Z
+DTEND:20261212T103000Z
+SUMMARY:Fiera di Beneficenza di Casa Silvia
+LOCATION:via Bazzoni Sircana 21\, Olbia
+DESCRIPTION:La solidarietà incontra la creatività e lo spirito del Nata
+ le a Olbia. Dall’ 11 al 13 dicembre 2026 torna la tradizionale Fiera d
+ i Beneficenza di Casa Silvia O.D.V. \, un appuntamento dedicato alla rac
+ colta fondi a sostegno dei progetti e dei servizi che l’associazione p
+ orta avant\n\nhttps://www.galluraoggi.it/eventi-gallura/olbia-fiera-bene
+ ficenza-casa-silvia-1-dicembre-2026/\n\nDa Kairos: https://kairosolbia.i
+ t/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Fiera di Beneficenza di Casa Silvia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

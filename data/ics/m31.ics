@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1691268233274481019@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261224T113000Z
+DTEND:20261224T133000Z
+SUMMARY:Aperitivo di Natale - Grygera LIVE & Mr Leo Farina DJ
+LOCATION:Caffè Gregorio\, V. Principe Umberto\, 07026 Olbia OT\, Olbia
+DESCRIPTION:https://www.instagram.com/p/Dgxy-jSIlnn/\n\nDa Kairos: https:
+ //kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Aperitivo di Natale - Grygera LIVE & Mr Leo Farina DJ
+END:VALARM
+END:VEVENT
+END:VCALENDAR

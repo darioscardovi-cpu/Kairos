@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:550497352177665527@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:I B4roni Rampanti + DJ set
+LOCATION:Senso Unico Olbia\, Viale Aldo Moro 130\, Olbia
+DESCRIPTION:🎄✨ IL NATALE SI FESTEGGIA A RITMO DI MUSICA DA SENSO UNI
+ CO! 🎶❤️ Torna il Lunch Show di dicembre 2026: un mese speciale\, 
+ ricco di musica dal vivo\, divertimento e tanta voglia di stare insieme\
+ , per festeggiare il nostro…\n\nhttps://www.instagram.com/p/DggGE5KIoW
+ R/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:I B4roni Rampanti + DJ set
+END:VALARM
+END:VEVENT
+END:VCALENDAR

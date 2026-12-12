@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2874539349515441626@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261224T100000Z
+DTEND:20261224T120000Z
+SUMMARY:Vigilia No Stop
+LOCATION:Nordest Olbia\, Viale Aldo Moro 183\, 07026 Olbia\, Olbia
+DESCRIPTION:Anche Babbo Natale si ferma al Nord Est per uno spritz prima 
+ di consegnare i regali. 🎅🍊 Giovedì 24 dicembre ti aspettiamo per 
+ la Vigilia No Stop. Dalle 11:00 fino a sera\, DJ set e aperitivo a buffe
+ t per brindare…\n\nhttps://www.instagram.com/p/Dguxe3ChaHh/\n\nDa Kair
+ os: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Vigilia No Stop
+END:VALARM
+END:VEVENT
+END:VCALENDAR

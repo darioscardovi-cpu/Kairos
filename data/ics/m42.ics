@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5826498744890606362@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Capodanno a Olbia con Irama e Anna
+LOCATION:Molo Brin\, Olbia
+DESCRIPTION:Il Capodanno olbiese si prepara a illuminare la città con un
+  grande evento dove musica\, luci e spettacolo si fonderanno in una nott
+ e indimenticabile. Protagonisti saranno Irama e Anna\, due artisti che s
+ tanno dominando la scena musicale del momento.\n\nhttps://www.galluraogg
+ i.it/eventi-gallura/capodanno-olbia-irama-anna-12-novembre-2026/\n\nDa K
+ airos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Capodanno a Olbia con Irama e Anna
+END:VALARM
+END:VEVENT
+END:VCALENDAR

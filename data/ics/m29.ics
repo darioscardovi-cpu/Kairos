@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1131047013039632272@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Festivalbar Band + EN?GMA
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:La Vigilia\, al primo brindisi\, diventa Nochebuena ✨ Giove
+ dì 24 dicembre facciamo festa con i Festivalbar Band + EN?GMA\, tra coc
+ ktail da brindisi e tapas da passare a chi hai accanto. Prenota il tuo t
+ avolo in DM. 🍸 Lo…\n\nhttps://www.instagram.com/p/DgscrL4xbeY/\n\nD
+ a Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Festivalbar Band + EN?GMA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:344816473386279563@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Trap Time
+LOCATION:Pineta\, Viale Rudalza 1\, Porto Rotondo
+DESCRIPTION:Your Saturday plans? Trap Time at @pineta.portorotondo 🔥 T
+ RAP TIME SATURDAY 19.12.2026 Save the date ENTRY +18 Liste e tavoli +39 
+ 342 5563514 Whatsapp ✅ link in bio Pineta • Porto Rotondo via Monte 
+ Ladu 1/3\n\nhttps://www.instagram.com/p/DgxXO-zGyUM/\n\nDa Kairos: https
+ ://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Trap Time
+END:VALARM
+END:VEVENT
+END:VCALENDAR

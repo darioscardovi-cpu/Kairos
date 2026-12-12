@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Kairos Locali</title>
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="manifest" href="gestione.webmanifest?v=2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kairos Locali">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="icon" href="favicon.ico?v=6" sizes="any">
+  <link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon-locali.png?v=6">
+  <link rel="stylesheet" href="style.css?v=75">
+  <style>
+    .g { padding: 8px 20px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .g h1 { margin: 6px 0 0; font-size: 22px; }
+    .g-sub { margin: 0; color: var(--muted); font-size: 15px; }
+    .g-form { display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .g-btn { min-height: 46px; border-radius: 23px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 700 15px/1 Inter, system-ui, sans-serif; cursor: pointer; padding: 0 16px; }
+    .g-btn.main { background: var(--accent); border-color: var(--accent); color: #0A0A0A; font-weight: 800; }
+    .g-btn.link { border: 0; color: var(--accent); min-height: 40px; font-weight: 600; font-size: 15px; }
+    .g-btn.warn { border: 0; color: #FF9A8A; min-height: 40px; font-weight: 600; font-size: 13px; }
+    .g-btn:disabled { opacity: .55; cursor: default; }
+    .g-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .g-chip { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); color: #D4D4D4; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+    .g-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #0A0A0A; }
+    .g-new { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+    .g-new[hidden] { display: none; }
+    .g-req { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .g-req.nuova { border-color: var(--accent); }
+    .g-noti { border-color: var(--accent); background: var(--accent-soft); }
+    .g-small { font-size: 13px; opacity: .75; }
+    .g-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .g-who { font-size: 17px; font-weight: 800; }
+    .g-line { font-size: 15px; color: #D4D4D4; }
+    .g-note { font-size: 13px; color: var(--muted); }
+    .g-tel a { font-size: 15px; }
+    .g-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pill { font-size: 13px; font-weight: 700; padding: 4px 9px; border-radius: 10px; border: 1px solid #6B5320; background: #1F1A10; color: #FFC46B; white-space: nowrap; }
+    .pill.ok { border-color: #2F7A4B; background: #0F2A1A; color: #7FD9A0; }
+    .pill.no { border-color: #7A2F2F; background: #2A0F0F; color: #FF9A8A; }
+    .g-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .g-stats div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .g-stats b { display: block; font-size: 22px; }
+    .g-stats small { color: var(--muted); font-size: 13px; }
+    .g-label { font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin: 8px 0 0; }
+    .g-err { color: #FF8A7A; font-size: 15px; margin: 0; }
+    .g-err:empty { display: none; }
+    .brand.g-brand { gap: 0; }
+    .g-tag { font: 800 11px/1 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: .1em; background: #F26B3A; color: #0A0A0A; padding: 4px 7px; border-radius: 6px; margin-left: 8px; }
+    #who { font: 600 13px/1.3 "Kairos Inter", Inter, system-ui, sans-serif; color: var(--text-2); max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .g-noti .g-acts { grid-template-columns: 1fr; }
+    .g-noti-h { display: flex; align-items: center; gap: 10px; }
+    .g-bell { flex: none; display: block; }
+    .g-noti-on { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+    .g-empty { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .g-empty b { font-size: 17px; font-weight: 800; }
+    .g-empty p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.45; }
+    .g-off { margin: 0; padding: 10px 14px; border-radius: 12px; background: #1F1A10; border: 1px solid #6B5320; color: #FFC46B; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand-row">
+        <a class="brand g-brand" href="gestione.html" aria-label="Kairos Locali">
+          <svg class="wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392.5 72.8"><path fill="currentColor" d="M3.90625 72.75390625H24.21875V55.859375L33.056640625 45.01953125L49.658203125 72.75390625H72.900390625L46.142578125 31.25L71.533203125 0.0H48.046875L33.59375 18.701171875C30.46875 22.75390625 27.34375 26.7578125 24.21875 30.810546875V0.0H3.90625Z M72.900390625 72.75390625H95.1171875L98.681640625 60.791015625H122.998046875L126.46484375 72.75390625H149.31640625L124.658203125 0.0H97.314453125ZM103.369140625 45.166015625 103.564453125 44.53125C106.201171875 35.7421875 108.642578125 27.24609375 111.03515625 18.408203125C113.37890625 27.24609375 115.771484375 35.7421875 118.310546875 44.53125L118.505859375 45.166015625Z M173.53515625 0.0H153.22265625V72.75390625H173.53515625Z M181.34765625 72.75390625H201.66015625V50.0H210.7421875L221.630859375 72.75390625H242.7734375L229.443359375 45.60546875C236.5234375 41.40625 240.52734375 34.423828125 240.52734375 25.390625C240.52734375 9.814453125 229.638671875 0.0 212.255859375 0.0H181.34765625ZM201.66015625 34.27734375V16.50390625H210.7421875C216.845703125 16.50390625 220.703125 20.068359375 220.703125 25.390625C220.703125 30.712890625 216.845703125 34.27734375 210.7421875 34.27734375Z M358.369140625 73.92578125C378.095703125 73.92578125 389.375 65.234375 389.375 50.0C389.375 38.37890625 382.294921875 31.93359375 365.595703125 28.857421875L359.736328125 27.783203125C352.16796875 26.416015625 348.896484375 24.560546875 348.896484375 21.09375C348.896484375 17.431640625 352.900390625 14.84375 358.61328125 14.84375C364.66796875 14.84375 368.720703125 17.96875 369.208984375 23.046875H387.861328125C387.373046875 7.8125 376.38671875 -1.171875 358.22265625 -1.171875C340.546875 -1.171875 328.486328125 8.251953125 328.486328125 22.0703125C328.486328125 32.861328125 336.103515625 40.33203125 350.166015625 43.017578125L357.392578125 44.384765625C365.595703125 45.947265625 369.306640625 47.998046875 369.306640625 51.513671875C369.306640625 55.322265625 365.009765625 57.91015625 358.61328125 57.91015625C351.240234375 57.91015625 346.6015625 54.443359375 346.30859375 48.53515625H327.119140625C327.119140625 64.892578125 338.203125 73.92578125 358.369140625 73.92578125Z"/><circle cx="284.0" cy="35.8" r="37.0" fill="#F26B3A"/></svg><span class="g-tag">LOCALI</span>
+        </a>
+        <span class="meta" id="who"></span>
+      </div>
+    </header>
+    <main class="g" id="g"></main>
+    <p class="legal-links" id="legal-links" style="padding:0 20px 28px"><a href="privacy.html">Privacy</a> · <a href="note-legali.html">Note legali</a></p>
+  </div>
+  <script>
+  (function () {
+    "use strict";
+    var URL_SB = "https://mjpyyvculoxcpdsymezd.supabase.co";
+    var KEY = "sb_publishable_yofh_0Ho-MvXMz1I6aPAgg_GOMGfaQw";
+    var SKEY = "kairos_gestione_sessione";
+    var box = document.getElementById("g");
+    var sess = null, locale = null, righe = [], filtro = "attesa", timer = null, visti = {}, primoGiro = true, ultimoOk = null;
+
+    try { sess = JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) { sess = null; }
+    function salva() { try { if (sess) localStorage.setItem(SKEY, JSON.stringify(sess)); else localStorage.removeItem(SKEY); } catch (e) {} }
+
+    function n(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+    // "Oggi" è la serata: cambia alle 05:00, così all'01:00 le richieste di stasera sono ancora "Stasera".
+    function oggi() { try { var d = new Date(Date.now() - 5 * 3600000); return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(d); } catch (e) { return new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 10); } }
+    function giorno(iso) {
+      if (iso === oggi()) return "Stasera";
+      try { return new Intl.DateTimeFormat("it-IT", { weekday: "short", day: "numeric", month: "numeric" }).format(new Date(iso + "T12:00:00")); } catch (e) { return iso; }
+    }
+    function fa(ts) {
+      var m = Math.round((Date.now() - new Date(ts).getTime()) / 60000);
+      if (m < 1) return "adesso"; if (m < 60) return m + " min fa";
+      var h = Math.round(m / 60); return h < 24 ? h + " h fa" : giorno(ts.slice(0, 10));
+    }
+
+    function auth(path, body) {
+      return fetch(URL_SB + "/auth/v1/" + path, {
+        method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body)
+      }).then(function (r) { return r.json().then(function (b) { if (!r.ok) throw new Error(b.error_description || b.msg || b.message || "Accesso non riuscito"); return b; }); });
+    }
+    function tieni(b) { sess = { at: b.access_token, rt: b.refresh_token, exp: Date.now() + (b.expires_in || 3600) * 1000 }; salva(); }
+    function fresco() {
+      if (!sess) return Promise.reject(new Error("fuori"));
+      if (Date.now() < sess.exp - 120000) return Promise.resolve();
+      return auth("token?grant_type=refresh_token", { refresh_token: sess.rt }).then(tieni).catch(function (e) { sess = null; salva(); throw e; });
+    }
+    function api(method, path, body) {
+      return fresco().then(function () {
+        return fetch(URL_SB + path, {
+          method: method,
+          headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + sess.at },
+          body: body ? JSON.stringify(body) : undefined
+        });
+      }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (b) {
+          if (r.status === 401) { sess = null; salva(); throw new Error("fuori"); }
+          if (!r.ok) throw new Error((b && (b.message || b.msg || b.error_description)) || "Errore");
+          return b;
+        });
+      });
+    }
+
+    // ---- Accesso -----------------------------------------------------------
+    function login(msg) {
+      clearTimeout(timer);
+      document.getElementById("who").textContent = "";
+      document.title = "Kairos Locali";
+      box.textContent = "";
+      box.appendChild(n("h1", null, "Kairos Locali"));
+      box.appendChild(n("p", "g-sub", "Le prenotazioni arrivate da Kairos, in tempo reale. Entra con l'email e la password che hai ricevuto."));
+      var f = n("form", "g-form");
+      function campo(lab, inp) { var l = n("label", "bk-field"); l.appendChild(n("span", null, lab)); l.appendChild(inp); return l; }
+      var em = n("input"); em.type = "email"; em.autocomplete = "username"; em.required = true;
+      var pw = n("input"); pw.type = "password"; pw.autocomplete = "current-password"; pw.required = true;
+      f.appendChild(campo("Email", em)); f.appendChild(campo("Password", pw));
+      var err = n("p", "g-err", msg || ""); f.appendChild(err);
+      var b = n("button", "g-btn main", "Entra"); b.type = "submit"; f.appendChild(b);
+      f.addEventListener("submit", function (ev) {
+        ev.preventDefault(); err.textContent = ""; b.disabled = true; b.textContent = "Accesso…";
+        auth("token?grant_type=password", { email: em.value.trim(), password: pw.value }).then(function (r) {
+          tieni(r); avvia();
+        }).catch(function (e) {
+          err.textContent = /invalid/i.test(e.message) ? "Email o password sbagliate." : (navigator.onLine === false || /fetch|network|load/i.test(e.message) ? "Senza connessione: riprova appena sei online." : e.message);
+          b.disabled = false; b.textContent = "Entra";
+        });
+      });
+      box.appendChild(f);
+    }
+
+    // ---- Elenco richieste -----------------------------------------------
+    function carica() {
+      clearTimeout(timer);
+      var dal = new Date(Date.now() - 1000 * 60 * 60 * 24 * 31).toISOString();
+      return Promise.all([
+        locale ? Promise.resolve([locale]) : api("GET", "/rest/v1/locali?select=id,nome"),
+        api("GET", "/rest/v1/prenotazioni?select=id,evento_titolo,evento_data,orario,persone,nome_cliente,telefono_cliente,note,stato,messaggio_locale,created_at,falsa&created_at=gte." + encodeURIComponent(dal) + "&order=evento_data.asc,orario.asc")
+      ]).then(function (res) {
+        if (!res[0] || !res[0].length) {
+          box.textContent = "";
+          box.appendChild(n("h1", null, "Account senza locale"));
+          box.appendChild(n("p", "g-sub", "Questo account non è ancora collegato a un locale. Scrivi a Kairos."));
+          var esci = n("button", "g-btn", "Esci"); esci.type = "button"; esci.addEventListener("click", function () { sess = null; salva(); login(); });
+          box.appendChild(esci);
+          return;
+        }
+        locale = res[0][0];
+        document.getElementById("who").textContent = locale.nome;
+        var nuove = res[1].filter(function (p) { return p.stato === "in_attesa" && !visti[p.id]; });
+        res[1].forEach(function (p) { visti[p.id] = true; });
+        righe = res[1];
+        ultimoOk = new Date();
+        disegna(primoGiro ? [] : nuove);
+        primoGiro = false;
+        timer = setTimeout(carica, 10000);
+      }).catch(function (e) {
+        if (e.message === "fuori") { login("Sessione scaduta: entra di nuovo."); return; }
+        senzaRete();
+        timer = setTimeout(carica, 20000);
+      });
+    }
+
+    // Senza rete: un avviso in alto con l'ora dell'ultimo aggiornamento riuscito (ora di Roma);
+    // sparisce da solo al primo caricamento che va a buon fine (disegna() ridisegna tutto).
+    function senzaRete() {
+      var t = "Senza connessione";
+      if (ultimoOk) {
+        try { t += " · ultimo aggiornamento alle " + new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(ultimoOk); } catch (e) {}
+      }
+      t += ". Riprovo da solo.";
+      var off = box.querySelector(".g-off");
+      if (!off) { off = n("p", "g-off"); off.setAttribute("role", "status"); box.insertBefore(off, box.firstChild); }
+      off.textContent = t;
+    }
+
+    function stato(p) {
+      if (p.stato === "in_attesa") return ["Nuova · " + fa(p.created_at), ""];
+      if (p.stato === "confermata") return ["Confermata", "ok"];
+      if (p.stato === "annullata") return ["Annullata dal cliente", "no"];
+      if (p.falsa) return ["Segnalata", "no"];
+      if (p.stato === "nessuna_risposta") return ["Senza risposta", ""];
+      return ["Rifiutata", "no"];
+    }
+
+    function azione(fn, args, btn) {
+      btn.disabled = true;
+      api("POST", "/rest/v1/rpc/" + fn, args).then(carica).catch(function (e) {
+        if (e.message === "fuori") { login("Sessione scaduta: entra di nuovo."); return; }
+        btn.disabled = false; btn.textContent = "Riprova";
+      });
+    }
+
+    function persone(k) { return k + (k === 1 ? " persona" : " persone"); }
+    function richiesta(p) {
+      var c = n("article", "g-req" + (p.stato === "in_attesa" ? " nuova" : ""));
+      var r = n("div", "g-row");
+      r.appendChild(n("div", "g-who", p.nome_cliente + " · " + persone(p.persone)));
+      var s = stato(p); r.appendChild(n("span", "pill " + s[1], s[0]));
+      c.appendChild(r);
+      c.appendChild(n("div", "g-line", giorno(p.evento_data) + " · " + p.orario + (p.evento_titolo ? " · " + p.evento_titolo : "")));
+      if (p.note) c.appendChild(n("div", "g-note", "Nota: " + p.note));
+      var tel = n("div", "g-tel"); var a = n("a", null, p.telefono_cliente); a.href = "tel:" + p.telefono_cliente.replace(/\s/g, ""); tel.appendChild(a); c.appendChild(tel);
+      if (p.messaggio_locale) c.appendChild(n("div", "g-note", "La tua risposta: " + p.messaggio_locale));
+      if (p.stato === "in_attesa") {
+        var acts = n("div", "g-acts");
+        var ok = n("button", "g-btn main", "Conferma"); ok.type = "button";
+        ok.addEventListener("click", function () { azione("rispondi_prenotazione", { p_id: p.id, p_conferma: true, p_messaggio: null }, ok); });
+        var no = n("button", "g-btn", "Rifiuta"); no.type = "button";
+        no.addEventListener("click", function () { azione("rispondi_prenotazione", { p_id: p.id, p_conferma: false, p_messaggio: null }, no); });
+        acts.appendChild(ok); acts.appendChild(no); c.appendChild(acts);
+        var nota = n("button", "g-btn link", "Conferma con una nota"); nota.type = "button";
+        nota.addEventListener("click", function () {
+          clearTimeout(timer);
+          var f = n("form", "g-form");
+          var inp = n("input"); inp.type = "text"; inp.maxLength = 300; inp.placeholder = "Es. ok, vi teniamo un tavolo fuori";
+          var l = n("label", "bk-field"); l.appendChild(n("span", null, "Messaggio per il cliente")); l.appendChild(inp); f.appendChild(l);
+          var send = n("button", "g-btn main", "Conferma e invia"); send.type = "submit"; f.appendChild(send);
+          f.addEventListener("submit", function (ev) { ev.preventDefault(); azione("rispondi_prenotazione", { p_id: p.id, p_conferma: true, p_messaggio: inp.value }, send); });
+          nota.replaceWith(f); inp.focus();
+        });
+        c.appendChild(nota);
+        var fake = n("button", "g-btn warn", "Segnala come falsa"); fake.type = "button";
+        fake.addEventListener("click", function () {
+          if (fake.dataset.sure !== "1") { fake.dataset.sure = "1"; fake.textContent = "Tocca di nuovo: il numero verrà bloccato"; return; }
+          azione("segnala_prenotazione_falsa", { p_id: p.id }, fake);
+        });
+        c.appendChild(fake);
+      }
+      return c;
+    }
+
+    function disegna(nuove) {
+      box.textContent = "";
+      var attesa = righe.filter(function (p) { return p.stato === "in_attesa"; });
+      var future = righe.filter(function (p) { return p.stato !== "in_attesa" && p.evento_data >= oggi(); });
+      document.title = (attesa.length ? "(" + attesa.length + ") " : "") + "Kairos Locali";
+      if (nuove.length) {
+        var avv = n("div", "g-new");
+        avv.innerHTML = "<strong>Nuova prenotazione da Kairos</strong><br>";
+        avv.appendChild(document.createTextNode(nuove[0].nome_cliente + " · " + persone(nuove[0].persone) + " · " + nuove[0].orario));
+        box.appendChild(avv);
+        try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+      }
+      var chips = n("div", "g-chips");
+      [["attesa", "Da rispondere · " + attesa.length], ["prossime", "Prossime · " + future.length]].forEach(function (d) {
+        var b = n("button", "g-chip", d[1]); b.type = "button"; b.setAttribute("aria-pressed", filtro === d[0] ? "true" : "false");
+        b.addEventListener("click", function () { filtro = d[0]; disegna([]); });
+        chips.appendChild(b);
+      });
+      box.appendChild(chips);
+      var lista = filtro === "attesa" ? attesa : future;
+      if (!lista.length) {
+        var vuota = n("div", "g-empty");
+        if (filtro === "attesa") {
+          vuota.appendChild(n("b", null, "Nessuna richiesta in attesa"));
+          vuota.appendChild(n("p", null, "Quando qualcuno prenota da Kairos la vedi qui e ti arriva una notifica. La pagina si aggiorna da sola."));
+        } else {
+          vuota.appendChild(n("p", null, "Nessuna prenotazione confermata nei prossimi giorni."));
+        }
+        box.appendChild(vuota);
+      }
+      lista.forEach(function (p) { box.appendChild(richiesta(p)); });
+      box.appendChild(boxNotifiche());
+
+      var mese = righe.filter(function (p) { return p.stato === "confermata"; });
+      box.appendChild(n("p", "g-label", "Ultimi 30 giorni con Kairos"));
+      var st = n("div", "g-stats");
+      var a = n("div"); a.appendChild(n("b", null, String(mese.length))); a.appendChild(n("small", null, mese.length === 1 ? "prenotazione confermata" : "prenotazioni confermate")); st.appendChild(a);
+      var portate = mese.reduce(function (s, p) { return s + p.persone; }, 0);
+      var b2 = n("div"); b2.appendChild(n("b", null, String(portate))); b2.appendChild(n("small", null, portate === 1 ? "persona portata" : "persone portate")); st.appendChild(b2);
+      box.appendChild(st);
+      var esci = n("button", "g-btn link", "Esci"); esci.type = "button";
+      esci.addEventListener("click", function () { sess = null; salva(); locale = null; login(); });
+      box.appendChild(esci);
+    }
+
+    // ---- Password provvisoria: al primo accesso il locale sceglie la sua ----------
+    function nuovaPassword() {
+      clearTimeout(timer);
+      box.textContent = "";
+      box.appendChild(n("h1", null, "Scegli la tua password"));
+      box.appendChild(n("p", "g-sub", "Stai usando la password provvisoria arrivata per email. Scegline una tua (almeno 8 caratteri): la userete per entrare in Kairos Locali."));
+      var f = n("form", "g-form");
+      var pw = n("input"); pw.type = "password"; pw.autocomplete = "new-password"; pw.minLength = 8; pw.required = true;
+      var l = n("label", "bk-field"); l.appendChild(n("span", null, "Nuova password")); l.appendChild(pw); f.appendChild(l);
+      var err = n("p", "g-err", ""); f.appendChild(err);
+      var b = n("button", "g-btn main", "Salva e continua"); b.type = "submit"; f.appendChild(b);
+      f.addEventListener("submit", function (ev) {
+        ev.preventDefault(); b.disabled = true; err.textContent = "";
+        api("PUT", "/auth/v1/user", { password: pw.value, data: { cambia_password: false } }).then(function () {
+          primoGiro = true; box.textContent = ""; box.appendChild(n("p", "meta", "Carico le richieste…")); carica();
+        }).catch(function (e) {
+          b.disabled = false;
+          err.textContent = /same|different/i.test(e.message) ? "Scegli una password diversa da quella provvisoria." : (e.message === "fuori" ? "Sessione scaduta: entra di nuovo." : "Non riesco a salvarla: " + e.message);
+        });
+      });
+      box.appendChild(f);
+    }
+
+    // ---- Notifiche sul telefono del locale ---------------------------------------
+    var FN_PUSH = URL_SB + "/functions/v1/notifica-prenotazione";
+    var NOTI_KEY = "kairos_locali_notifiche";
+    function b64ToBytes(b64) {
+      var pad = "=".repeat((4 - b64.length % 4) % 4), raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+      var out = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+    function notificheAttive() {
+      try { return localStorage.getItem(NOTI_KEY) === "1" && Notification.permission === "granted"; } catch (e) { return false; }
+    }
+    var BELL = '<svg class="g-bell" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#F26B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+    function rigaAttive() {
+      var r = n("div", "g-noti-on"); r.innerHTML = BELL;
+      r.appendChild(n("span", null, "Notifiche attive su questo telefono"));
+      return r;
+    }
+    function boxNotifiche() {
+      if (notificheAttive()) return rigaAttive();
+      var c = n("article", "g-req g-noti");
+      var h = n("div", "g-who g-noti-h"); h.innerHTML = BELL; h.appendChild(n("span", null, "Notifiche delle prenotazioni"));
+      c.appendChild(h);
+      var supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+      var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+      if (!supported || (ios && !standalone)) {
+        c.appendChild(n("div", "g-line", ios
+          ? "Su iPhone le notifiche arrivano solo dall'icona sulla schermata Home: in Safari tocca Condividi → Aggiungi alla schermata Home, poi apri Kairos Locali da lì ed entra."
+          : "Questo browser non riceve notifiche. Apri questa pagina con Chrome sul telefono."));
+        return c;
+      }
+      c.appendChild(n("div", "g-line", "Su questo telefono ti arriva una notifica per ogni nuova richiesta, anche con Kairos chiusa."));
+      var acts = n("div", "g-acts");
+      var b = n("button", "g-btn main", "Attiva le notifiche"); b.type = "button";
+      acts.appendChild(b); c.appendChild(acts);
+      var msg = n("div", "g-line g-small", "Attivale su ogni telefono dello staff che deve rispondere.");
+      c.appendChild(msg);
+      b.addEventListener("click", function () {
+        b.disabled = true; b.textContent = "Un attimo…";
+        Notification.requestPermission().then(function (perm) {
+          if (perm !== "granted") throw new Error("negato");
+          return navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; });
+        }).then(function (reg) {
+          return fetch(FN_PUSH).then(function (r) { return r.json(); }).then(function (j) {
+            return reg.pushManager.getSubscription().then(function (old) {
+              return old || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(j.publicKey) });
+            });
+          });
+        }).then(function (sub) {
+          return api("POST", "/rest/v1/rpc/salva_notifica_locale", { p_sub: sub.toJSON() });
+        }).then(function () {
+          try { localStorage.setItem(NOTI_KEY, "1"); } catch (e) {}
+          c.replaceWith(rigaAttive());
+        }).catch(function (err) {
+          b.disabled = false; b.textContent = "Attiva le notifiche";
+          msg.textContent = err && err.message === "negato"
+            ? "Le notifiche sono bloccate: riattivale dalle impostazioni del telefono per kairosolbia.it."
+            : "Non sono riuscito ad attivarle. Riprova tra poco.";
+        });
+      });
+      return c;
+    }
+
+    function avvia() {
+      box.textContent = ""; box.appendChild(n("p", "meta", "Carico le richieste…"));
+      api("GET", "/auth/v1/user").then(function (u) {
+        if (u && u.user_metadata && u.user_metadata.cambia_password) { nuovaPassword(); return; }
+        carica();
+      }).catch(function (e) { if (e.message === "fuori") login("Sessione scaduta: entra di nuovo."); else carica(); });
+    }
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && sess) carica(); });
+    if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
+    if (sess) avvia(); else login();
+  })();
+  </script>
+</body>
+</html>

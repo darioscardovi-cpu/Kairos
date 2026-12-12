@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2701295474476678942@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261213T170000Z
+DTEND:20261213T190000Z
+SUMMARY:Concerto di Natale della Banda Mibelli
+LOCATION:chiesa di San Michele Arcangelo\, Olbia
+DESCRIPTION:La Banda musicale Felicino Mibelli dà appuntamento a Olbia d
+ omenica 13 dicembre alle 18 per il concerto di Natale. La serata si tien
+ e nella chiesa di San Michele Arcangelo\, in via Bazzoni-Sircana\, ed è
+  aperta al pubblico. La conclusione è prevista alle 19.30.\n\nhttps://w
+ ww.galluraoggi.it/eventi-gallura/concerto-natale-banda-mibelli-olbia-7-d
+ icembre-2026/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Concerto di Natale della Banda Mibelli
+END:VALARM
+END:VEVENT
+END:VCALENDAR

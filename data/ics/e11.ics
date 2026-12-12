@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7379680256097800125@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261212T210000Z
+DTEND:20261212T230000Z
+SUMMARY:Carlo Addis and his band
+LOCATION:Numen Experience\, SS 125 Orientale Sarda\, 46\, 07026 Olbia OT\
+ , Olbia
+DESCRIPTION:A SPECIAL NIGHT AT NUMEN. Il 12 dicembre arriva @carloaddis2 
+ Good music\, sushi & cocktails.\n\nhttps://www.instagram.com/p/DguhDJxq8
+ NG/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Carlo Addis and his band
+END:VALARM
+END:VEVENT
+END:VCALENDAR

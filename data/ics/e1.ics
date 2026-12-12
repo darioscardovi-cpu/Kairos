@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1362788264625735120@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261212T090000Z
+DTEND:20261212T110000Z
+SUMMARY:Presentazione libro sui disturbi da cerebrolesione
+LOCATION:Mater Olbia Hospital
+DESCRIPTION:Come affrontare i cambiamenti che una grave lesione cerebrale
+  può provocare nella vita di una persona e dei suoi familiari? A questa
+  domanda cerca di rispondere il libro “Sarà ancora quello di prima? C
+ onoscere e gestire i disturbi cognitivo-comportamentali a seguito di una
+  Grave\n\nhttps://www.galluraoggi.it/eventi-gallura/olbia-mater-presenta
+ zione-del-libro-sui-disturbi-dopo-una-grave-cerebrolesione-25-novembre-2
+ 026/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Presentazione libro sui disturbi da cerebrolesione
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3182107758174399208@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261212T193000Z
+DTEND:20261212T213000Z
+SUMMARY:EN?GMA
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Il maglione dice Natale. Il DJ set dice tutt’altro. 🎄 SI
+ P & VIBE — Christmas Edition. 🎧 EN?GMA 📅 Sabato 12 dicembre | 20
+ :30 📍 Coquito\, Olbia DjSet\n\nhttps://www.instagram.com/p/DgudlaTMzD
+ i/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:EN?GMA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

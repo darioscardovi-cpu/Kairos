@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:67852951902346693@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261212T213000Z
+DTEND:20261212T233000Z
+SUMMARY:Festivalbar Band Live & Gian Luca Piga DJ
+LOCATION:Caffè Gregorio\, V. Principe Umberto\, 07026 Olbia OT\, Olbia
+DESCRIPTION:https://www.instagram.com/p/DgxHWGmIyer/\n\nDa Kairos: https:
+ //kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Festivalbar Band Live & Gian Luca Piga DJ
+END:VALARM
+END:VEVENT
+END:VCALENDAR

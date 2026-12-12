@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7347946196345549544@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261212T220000Z
+DTEND:20261213T000000Z
+SUMMARY:Alcoholic Alliance Disciples & Warpit
+LOCATION:Devil Kiss Rock Club\, Via Luigi Galvani 56\, Olbia
+DESCRIPTION:Sabato 12 Dicembre dalle 23:00 Live Set con: • @alcoholic_a
+ lliance_disciples • Southern Metal da Cagliari • @warpit.band.offici
+ al • Nuragic Metal Sardinia\n\nhttps://www.instagram.com/p/Dgu9FcMooML
+ /\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Alcoholic Alliance Disciples & Warpit
+END:VALARM
+END:VEVENT
+END:VCALENDAR

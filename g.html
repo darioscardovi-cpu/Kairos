@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="manifest.webmanifest?v=4">
+  <title>Ci andiamo? · Kairos</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kairos">
+  <meta property="og:title" content="Ci andiamo? · Kairos">
+  <meta property="og:description" content="Il tuo gruppo per la serata: rispondi Ci sono, Forse o No.">
+  <meta property="og:image" content="https://kairosolbia.it/og.png">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kairos">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="icon" href="favicon.ico?v=6" sizes="any">
+  <link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
+  <link rel="stylesheet" href="style.css?v=75">
+  <style>
+    .pr { padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .pr-top { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-top: 18px; }
+    .pr-ico { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent); background: var(--accent-soft); }
+    .pr-ico.ok { border-color: #2F7A4B; background: #0F2A1A; }
+    .pr-ico.no { border-color: #7A2F2F; background: #2A0F0F; }
+    .pr-top h1 { margin: 0; font-size: 22px; }
+    .pr-top p { margin: 0; color: var(--muted); font-size: 15px; max-width: 320px; }
+    .pr-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .pr-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pr-name { font-size: 17px; font-weight: 800; }
+    .pill { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 12px; border: 1px solid #6B5320; background: #1F1A10; color: #FFC46B; white-space: nowrap; }
+    .pill.ok { border-color: #2F7A4B; background: #0F2A1A; color: #7FD9A0; }
+    .pill.no { border-color: #7A2F2F; background: #2A0F0F; color: #FF9A8A; }
+    .pr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .pr-grid div { background: var(--bg); border-radius: 12px; padding: 10px; }
+    .pr-grid small { display: block; font-size: 11px; color: var(--muted); }
+    .pr-grid b { font-size: 15px; }
+    .pr-msg { background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+    .pr-msg small { display: block; color: var(--muted); font-size: 12px; }
+    .pr-note { margin: 0; font-size: 13px; color: var(--muted); }
+    .pr-btn { min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 24px; font-weight: 700; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; font-family: inherit; padding: 8px 14px; text-align: center; line-height: 1.2; }
+    .pr-btn:hover { text-decoration: none; }
+    .pr-btn.ghost { background: transparent; border-color: #7A2F2F; color: #FF9A8A; }
+    .pr-small { text-align: center; font-size: 12px; color: #8C8C8C; margin: 0; }
+    .pr-save { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .pr-save-t { font-size: 15px; font-weight: 800; }
+    .pr-save-s { font-size: 13px; color: var(--muted); }
+    .pr-save-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+    .pr-acc { background: var(--accent); border-color: var(--accent); color: #0A0A0A; font-weight: 800; }
+      .grp-wrap { padding: 8px 20px 32px; display: flex; flex-direction: column; gap: 14px; }
+    .grp-lbl { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #8A8A8A; margin-top: 8px; }
+    .grp-title { margin: -6px 0 0; font: 900 28px/1.05 "Kairos Display", "Kairos Inter", Inter, system-ui, sans-serif; text-transform: uppercase; }
+    .grp-when { color: var(--muted); font-size: 15px; margin-top: -8px; }
+    .grp-cnt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grp-cnt div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; font-size: 14px; color: var(--muted); }
+    .grp-cnt b { display: block; font-size: 26px; font-weight: 900; color: var(--text); }
+    .ok { color: #2FD46A !important; } .mb { color: #FFC46B !important; } .no { color: #8A8A8A; }
+    .grp-who { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #222; font-size: 15px; }
+    .grp-who span:last-child { font-weight: 800; }
+    .grp-rsvp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grp-rsvp button { min-height: 48px; border-radius: 14px; border: 1px solid #333; background: transparent; color: var(--text); font: 800 15px "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+    .grp-rsvp button.on.si { background: #2FD46A; border-color: #2FD46A; color: #0A0A0A; }
+    .grp-rsvp button.on.forse { background: #FFC46B; border-color: #FFC46B; color: #0A0A0A; }
+    .grp-rsvp button.on.no { background: #3A3A3A; border-color: #3A3A3A; }
+    .grp-book:empty { display: none; }
+    .grp-book .book { width: 100%; min-height: 50px; border-radius: 25px; border: 0; background: #2FD46A; color: #0A0A0A; font: 800 16px "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+    .grp-evcard { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+    .grp-img { width: 92px; height: 115px; object-fit: cover; border-radius: 10px; flex: none; background: #1a1a1a; }
+    .grp-evtx { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .grp-desc { margin: 0; font-size: 14px; line-height: 1.45; color: #D0D0D0; overflow-wrap: anywhere; }
+    .grp-more { align-self: flex-start; background: none; border: 0; padding: 0; color: #F26B3A; font: 700 13px "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+    .grp-post { color: #F26B3A; font-weight: 700; font-size: 14px; }
+    .grp-home { text-align: center; color: #F26B3A; font-weight: 700; font-size: 14px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand-row">
+        <a class="brand" href="./" aria-label="Kairos, pagina iniziale">
+          <svg class="wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392.5 72.8"><path fill="currentColor" d="M3.90625 72.75390625H24.21875V55.859375L33.056640625 45.01953125L49.658203125 72.75390625H72.900390625L46.142578125 31.25L71.533203125 0.0H48.046875L33.59375 18.701171875C30.46875 22.75390625 27.34375 26.7578125 24.21875 30.810546875V0.0H3.90625Z M72.900390625 72.75390625H95.1171875L98.681640625 60.791015625H122.998046875L126.46484375 72.75390625H149.31640625L124.658203125 0.0H97.314453125ZM103.369140625 45.166015625 103.564453125 44.53125C106.201171875 35.7421875 108.642578125 27.24609375 111.03515625 18.408203125C113.37890625 27.24609375 115.771484375 35.7421875 118.310546875 44.53125L118.505859375 45.166015625Z M173.53515625 0.0H153.22265625V72.75390625H173.53515625Z M181.34765625 72.75390625H201.66015625V50.0H210.7421875L221.630859375 72.75390625H242.7734375L229.443359375 45.60546875C236.5234375 41.40625 240.52734375 34.423828125 240.52734375 25.390625C240.52734375 9.814453125 229.638671875 0.0 212.255859375 0.0H181.34765625ZM201.66015625 34.27734375V16.50390625H210.7421875C216.845703125 16.50390625 220.703125 20.068359375 220.703125 25.390625C220.703125 30.712890625 216.845703125 34.27734375 210.7421875 34.27734375Z M358.369140625 73.92578125C378.095703125 73.92578125 389.375 65.234375 389.375 50.0C389.375 38.37890625 382.294921875 31.93359375 365.595703125 28.857421875L359.736328125 27.783203125C352.16796875 26.416015625 348.896484375 24.560546875 348.896484375 21.09375C348.896484375 17.431640625 352.900390625 14.84375 358.61328125 14.84375C364.66796875 14.84375 368.720703125 17.96875 369.208984375 23.046875H387.861328125C387.373046875 7.8125 376.38671875 -1.171875 358.22265625 -1.171875C340.546875 -1.171875 328.486328125 8.251953125 328.486328125 22.0703125C328.486328125 32.861328125 336.103515625 40.33203125 350.166015625 43.017578125L357.392578125 44.384765625C365.595703125 45.947265625 369.306640625 47.998046875 369.306640625 51.513671875C369.306640625 55.322265625 365.009765625 57.91015625 358.61328125 57.91015625C351.240234375 57.91015625 346.6015625 54.443359375 346.30859375 48.53515625H327.119140625C327.119140625 64.892578125 338.203125 73.92578125 358.369140625 73.92578125Z"/><circle cx="284.0" cy="35.8" r="37.0" fill="#F26B3A"/></svg>
+        </a>
+        <span class="meta">Ci andiamo?</span>
+      </div>
+    </header>
+    <main class="grp-wrap" id="grp" aria-live="polite"><p class="pr-note">Carico il gruppo…</p></main>
+    <p class="legal-links" id="legal-links" style="padding:0 20px 28px"><a href="privacy.html">Privacy</a> · <a href="note-legali.html">Note legali</a></p>
+  </div>
+  <script>
+  (function () {
+    // Link legali in inglese per chi usa Kairos in inglese (stessa scelta di prenota.js).
+    var en = false;
+    try { var s = localStorage.getItem("kairos-lang"); en = s ? s === "en" : !/^it/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "it"); } catch (err) {}
+    if (!en) return;
+    var a = document.querySelectorAll("#legal-links a");
+    a[0].href = "privacy.html?lang=en"; a[1].href = "note-legali.html?lang=en"; a[1].textContent = "Legal notice";
+  })();
+  </script>
+  <script src="prenota.js?v=14" defer></script>
+  <script src="gruppi.js?v=17" defer></script>
+  <script data-goatcounter="https://kairosolbia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

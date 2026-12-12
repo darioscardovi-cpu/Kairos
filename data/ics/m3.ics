@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:824611156986734330@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261213T163000Z
+DTEND:20261213T183000Z
+SUMMARY:Princess Live Show
+LOCATION:Piazza Regina Margherita\, Olbia
+DESCRIPTION:La magia delle fiabe incontra l’atmosfera del Natale a Olbi
+ a. Domenica 13 dicembre\, Piazza Regina Margherita si trasformerà in un
+  luogo incantato con il Princess Live Show \, uno spettacolo dedicato ai
+  più piccoli e a tutte le famiglie che desiderano vivere un pomeriggio 
+ all’inseg\n\nhttps://www.galluraoggi.it/eventi-gallura/olbia-si-veste-
+ di-magia-domenica-arriva-il-princess-live-show/\n\nDa Kairos: https://ka
+ irosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Princess Live Show
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1776164895981675583@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Capodanno al Nord Est
+LOCATION:Nordest Olbia\, Viale Aldo Moro 183\, 07026 Olbia\, Olbia
+DESCRIPTION:✨ Capodanno al Nord Est Il brindisi più bello è quello ch
+ e facciamo insieme. 🥂 Il 31 dicembre ti aspettiamo per il cenone acco
+ mpagnato dal nostro esclusivo Dinner Show. A seguire\, DJ set per contin
+ uare la festa. Scorri…\n\nhttps://www.instagram.com/p/Dguwl1EhNn4/\n\n
+ Da Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Capodanno al Nord Est
+END:VALARM
+END:VEVENT
+END:VCALENDAR

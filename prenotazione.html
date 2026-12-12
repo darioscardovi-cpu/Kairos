@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>La tua prenotazione · Kairos</title>
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="favicon.ico?v=6" sizes="any">
+  <link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
+  <link rel="stylesheet" href="style.css?v=75">
+  <style>
+    .pr { padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .pr-top { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-top: 18px; }
+    .pr-ico { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent); background: var(--accent-soft); }
+    .pr-ico.ok { border-color: #2F7A4B; background: #0F2A1A; }
+    .pr-ico.no { border-color: #7A2F2F; background: #2A0F0F; }
+    .pr-top h1 { margin: 0; font-size: 22px; }
+    .pr-top p { margin: 0; color: var(--muted); font-size: 15px; max-width: 320px; }
+    .pr-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .pr-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pr-name { font-size: 17px; font-weight: 800; }
+    .pill { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 12px; border: 1px solid #6B5320; background: #1F1A10; color: #FFC46B; white-space: nowrap; }
+    .pill.ok { border-color: #2F7A4B; background: #0F2A1A; color: #7FD9A0; }
+    .pill.no { border-color: #7A2F2F; background: #2A0F0F; color: #FF9A8A; }
+    .pr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .pr-grid div { background: var(--bg); border-radius: 12px; padding: 10px; }
+    .pr-grid small { display: block; font-size: 11px; color: var(--muted); }
+    .pr-grid b { font-size: 15px; }
+    .pr-msg { background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+    .pr-msg small { display: block; color: var(--muted); font-size: 12px; }
+    .pr-note { margin: 0; font-size: 13px; color: var(--muted); }
+    .pr-btn { min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 24px; font-weight: 700; font-size: 15px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; font-family: inherit; padding: 8px 14px; text-align: center; line-height: 1.2; }
+    .pr-btn:hover { text-decoration: none; }
+    .pr-btn.ghost { background: transparent; border-color: #7A2F2F; color: #FF9A8A; }
+    .pr-small { text-align: center; font-size: 12px; color: #8C8C8C; margin: 0; }
+    .pr-save { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .pr-save-t { font-size: 15px; font-weight: 800; }
+    .pr-save-t.bell { display: flex; align-items: center; gap: 8px; }
+    .ic-bell { flex: none; display: block; }
+    .g-btn { min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 23px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 700 15px/1 Inter, system-ui, sans-serif; text-decoration: none; padding: 0 16px; }
+    .pr-save-s { font-size: 13px; color: var(--muted); }
+    .pr-save-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+    .pr-acc { background: var(--accent); border-color: var(--accent); color: #0A0A0A; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand-row">
+        <a class="brand" href="./" aria-label="Kairos, pagina iniziale" id="pr-brand">
+          <svg class="wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392.5 72.8"><path fill="currentColor" d="M3.90625 72.75390625H24.21875V55.859375L33.056640625 45.01953125L49.658203125 72.75390625H72.900390625L46.142578125 31.25L71.533203125 0.0H48.046875L33.59375 18.701171875C30.46875 22.75390625 27.34375 26.7578125 24.21875 30.810546875V0.0H3.90625Z M72.900390625 72.75390625H95.1171875L98.681640625 60.791015625H122.998046875L126.46484375 72.75390625H149.31640625L124.658203125 0.0H97.314453125ZM103.369140625 45.166015625 103.564453125 44.53125C106.201171875 35.7421875 108.642578125 27.24609375 111.03515625 18.408203125C113.37890625 27.24609375 115.771484375 35.7421875 118.310546875 44.53125L118.505859375 45.166015625Z M173.53515625 0.0H153.22265625V72.75390625H173.53515625Z M181.34765625 72.75390625H201.66015625V50.0H210.7421875L221.630859375 72.75390625H242.7734375L229.443359375 45.60546875C236.5234375 41.40625 240.52734375 34.423828125 240.52734375 25.390625C240.52734375 9.814453125 229.638671875 0.0 212.255859375 0.0H181.34765625ZM201.66015625 34.27734375V16.50390625H210.7421875C216.845703125 16.50390625 220.703125 20.068359375 220.703125 25.390625C220.703125 30.712890625 216.845703125 34.27734375 210.7421875 34.27734375Z M358.369140625 73.92578125C378.095703125 73.92578125 389.375 65.234375 389.375 50.0C389.375 38.37890625 382.294921875 31.93359375 365.595703125 28.857421875L359.736328125 27.783203125C352.16796875 26.416015625 348.896484375 24.560546875 348.896484375 21.09375C348.896484375 17.431640625 352.900390625 14.84375 358.61328125 14.84375C364.66796875 14.84375 368.720703125 17.96875 369.208984375 23.046875H387.861328125C387.373046875 7.8125 376.38671875 -1.171875 358.22265625 -1.171875C340.546875 -1.171875 328.486328125 8.251953125 328.486328125 22.0703125C328.486328125 32.861328125 336.103515625 40.33203125 350.166015625 43.017578125L357.392578125 44.384765625C365.595703125 45.947265625 369.306640625 47.998046875 369.306640625 51.513671875C369.306640625 55.322265625 365.009765625 57.91015625 358.61328125 57.91015625C351.240234375 57.91015625 346.6015625 54.443359375 346.30859375 48.53515625H327.119140625C327.119140625 64.892578125 338.203125 73.92578125 358.369140625 73.92578125Z"/><circle cx="284.0" cy="35.8" r="37.0" fill="#F26B3A"/></svg>
+        </a>
+        <span class="meta" id="pr-head">La tua prenotazione</span>
+      </div>
+    </header>
+    <main class="pr" id="pr" aria-live="polite">
+      <p class="meta" id="pr-load">Carico la prenotazione…</p>
+    </main>
+    <p class="legal-links" id="legal-links" style="padding:0 20px 28px"><a href="privacy.html">Privacy</a> · <a href="note-legali.html">Note legali</a></p>
+  </div>
+  <script>
+  (function () {
+    // Link legali in inglese per chi usa Kairos in inglese (stessa scelta di prenota.js).
+    var en = false;
+    try { var s = localStorage.getItem("kairos-lang"); en = s ? s === "en" : !/^it/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "it"); } catch (err) {}
+    if (!en) return;
+    var a = document.querySelectorAll("#legal-links a");
+    a[0].href = "privacy.html?lang=en"; a[1].href = "note-legali.html?lang=en"; a[1].textContent = "Legal notice";
+  })();
+  </script>
+  <script>
+  (function () {
+    "use strict";
+    var URL_SB = "https://mjpyyvculoxcpdsymezd.supabase.co";
+    var KEY = "sb_publishable_yofh_0Ho-MvXMz1I6aPAgg_GOMGfaQw";
+    var token = new URLSearchParams(location.search).get("t") || "";
+    var box = document.getElementById("pr");
+    var timer = null;
+
+    function rpc(nome, args) {
+      return fetch(URL_SB + "/rest/v1/rpc/" + nome, {
+        method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(args)
+      }).then(function (r) { return r.json().then(function (b) { if (!r.ok) throw new Error(b && b.message); return b; }); });
+    }
+    // Lingua: quella scelta in Kairos (kairos-lang), altrimenti quella del telefono.
+    var EN = (function () {
+      try {
+        var saved = localStorage.getItem("kairos-lang");
+        if (saved === "it" || saved === "en") return saved === "en";
+      } catch (e) {}
+      var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "it";
+      return !/^it/i.test(nav);
+    })();
+    var L = EN ? {
+      head: "Your booking", load: "Loading your booking…", home: "Kairos, home page", day: "Day", time: "Time", people: "People",
+      note: "Note: ", venueMsg: "Message from the venue", call: "Call ", back: "Back to today's events",
+      cancel: "Cancel the booking", cancelSure: "Tap again to cancel", cancelErr: "Couldn't cancel, please try again",
+      auto: "This page updates by itself. Save it to find it again.",
+      alert: "Tell me when the venue replies",
+      alertOk: "Done: you'll get a notification on your phone as soon as the venue replies.",
+      alertIos: "On iPhone, notifications only arrive if you open Kairos from the Home Screen icon (Share → Add to Home Screen). Meanwhile, save the link below.",
+      alertNo: "This browser can't receive notifications. Save the link below to check back.",
+      alertSub: "You'll get a notification on your phone, even with Kairos closed.",
+      alertBtn: "Turn on alerts", wait: "One moment…", alertDone: "Done: you'll get a notification as soon as the venue replies.",
+      alertBlocked: "Notifications are blocked: you can turn them back on for kairosolbia.it in your phone settings.",
+      alertErr: "I couldn't turn it on. Please try again shortly.",
+      saveT: "Save the booking link", saveS: "So you can find it from any phone, even from the Kairos icon.",
+      saveWa: "Send it on WhatsApp", share: "Share", copy: "Copy the link", copied: "Link copied", copyPrompt: "Copy the link:",
+      shareText: "My booking on Kairos: ", shareTitle: "My booking on Kairos",
+      bad: "Invalid booking link.", notFound: "Booking not found.", home: "See today's events"
+    } : {
+      head: "La tua prenotazione", load: "Carico la prenotazione…", home: "Kairos, pagina iniziale", day: "Giorno", time: "Orario", people: "Persone",
+      note: "Nota: ", venueMsg: "Messaggio dal locale", call: "Chiama ", back: "Torna agli eventi di oggi",
+      cancel: "Annulla la prenotazione", cancelSure: "Tocca di nuovo per annullare", cancelErr: "Non riesco ad annullare, riprova",
+      auto: "Questa pagina si aggiorna da sola. Salvala per ritrovarla.",
+      alert: "Avvisami quando il locale risponde",
+      alertOk: "Fatto: ti arriva una notifica sul telefono appena il locale risponde.",
+      alertIos: "Su iPhone le notifiche arrivano solo se apri Kairos dall'icona sulla schermata Home (Condividi → Aggiungi alla schermata Home). Intanto salva il link qui sotto.",
+      alertNo: "Questo browser non riceve notifiche. Salva il link qui sotto per ricontrollare.",
+      alertSub: "Ti arriva una notifica sul telefono, anche con Kairos chiusa.",
+      alertBtn: "Attiva l'avviso", wait: "Un attimo…", alertDone: "Fatto: ti arriva una notifica appena il locale risponde.",
+      alertBlocked: "Le notifiche sono bloccate: puoi riattivarle dalle impostazioni del telefono per kairosolbia.it.",
+      alertErr: "Non sono riuscito ad attivarlo. Riprova tra poco.",
+      saveT: "Salva il link della prenotazione", saveS: "Così la ritrovi da qualsiasi telefono, anche dall'icona di Kairos.",
+      saveWa: "Mandalo su WhatsApp", share: "Condividi", copy: "Copia il link", copied: "Link copiato", copyPrompt: "Copia il link:",
+      shareText: "La mia prenotazione su Kairos: ", shareTitle: "La mia prenotazione su Kairos",
+      bad: "Link di prenotazione non valido.", notFound: "Prenotazione non trovata.", home: "Vai agli eventi di oggi"
+    };
+    document.documentElement.lang = EN ? "en" : "it";
+    document.title = L.head + " · Kairos";
+    document.getElementById("pr-head").textContent = L.head;
+    document.getElementById("pr-brand").setAttribute("aria-label", L.home);
+    var loadP = document.getElementById("pr-load");
+    if (loadP) loadP.textContent = L.load;
+
+    function n(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+    function giorno(iso) {
+      try { return new Intl.DateTimeFormat(EN ? "en-GB" : "it-IT", { weekday: "short", day: "numeric", month: "numeric" }).format(new Date(iso + "T12:00:00")); }
+      catch (e) { return iso; }
+    }
+    var ICON = {
+      attesa: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F26B3A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      ok: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7FD9A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+      no: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF9A8A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+    };
+    var TESTI = EN ? {
+      in_attesa: ["attesa", "", "Waiting", "Request sent", "{L} is looking at your request. We'll let you know as soon as they reply."],
+      confermata: ["ok", "ok", "Confirmed", "Booking confirmed", "See you at {L}."],
+      rifiutata: ["no", "no", "Not available", "The venue can't accept", "{L} has no room for this request. Have a look at today's other events."],
+      nessuna_risposta: ["attesa", "", "No reply", "The venue hasn't replied yet", "You can try calling them directly."],
+      annullata: ["no", "no", "Cancelled", "Booking cancelled", "You cancelled this request."]
+    } : {
+      in_attesa: ["attesa", "", "In attesa", "Richiesta inviata", "{L} sta guardando la tua richiesta. Ti avvisiamo appena risponde."],
+      confermata: ["ok", "ok", "Confermata", "Prenotazione confermata", "Ci vediamo da {L}."],
+      rifiutata: ["no", "no", "Non disponibile", "Il locale non può accettare", "{L} non ha posto per questa richiesta. Guarda gli altri eventi di oggi."],
+      nessuna_risposta: ["attesa", "", "Nessuna risposta", "Il locale non ha ancora risposto", "Puoi provare a chiamare direttamente."],
+      annullata: ["no", "no", "Annullata", "Prenotazione annullata", "Hai annullato questa richiesta."]
+    };
+
+    function mostra(p) {
+      box.textContent = "";
+      var tx = TESTI[p.stato] || TESTI.in_attesa;
+      var top = n("div", "pr-top");
+      var ico = n("div", "pr-ico " + (tx[0] === "attesa" ? "" : tx[0])); ico.innerHTML = ICON[tx[0]];
+      top.appendChild(ico);
+      top.appendChild(n("h1", null, tx[3]));
+      top.appendChild(n("p", null, tx[4].replace("{L}", p.locale)));
+      box.appendChild(top);
+
+      var c = n("div", "pr-card");
+      var row = n("div", "pr-row");
+      row.appendChild(n("div", "pr-name", p.locale));
+      row.appendChild(n("span", "pill " + tx[1], tx[2]));
+      c.appendChild(row);
+      if (p.evento_titolo) c.appendChild(n("div", null, p.evento_titolo));
+      var g = n("div", "pr-grid");
+      [[L.day, giorno(p.evento_data)], [L.time, p.orario], [L.people, String(p.persone)]].forEach(function (v) {
+        var d = n("div"); d.appendChild(n("small", null, v[0])); d.appendChild(n("b", null, v[1])); g.appendChild(d);
+      });
+      c.appendChild(g);
+      if (p.note) c.appendChild(n("p", "pr-note", L.note + p.note));
+      if (p.messaggio_locale) {
+        var m = n("div", "pr-msg"); m.appendChild(n("small", null, L.venueMsg)); m.appendChild(document.createTextNode(p.messaggio_locale)); c.appendChild(m);
+      }
+      box.appendChild(c);
+
+      if (p.stato === "nessuna_risposta" && p.telefono_locale) {
+        var call = n("a", "pr-btn", L.call + p.telefono_locale); call.href = "tel:" + p.telefono_locale.replace(/\s/g, ""); box.appendChild(call);
+      }
+      if (p.stato === "in_attesa" || p.stato === "nessuna_risposta") box.appendChild(avvisami());
+      if (p.stato === "in_attesa" || p.stato === "confermata") box.appendChild(salvaLink());
+      var back = n("a", "pr-btn", L.back); back.href = "./"; box.appendChild(back);
+      if (p.stato === "in_attesa" || p.stato === "confermata") {
+        var ann = n("button", "pr-btn ghost", L.cancel); ann.type = "button";
+        ann.addEventListener("click", function () {
+          if (ann.dataset.sure !== "1") { ann.dataset.sure = "1"; ann.textContent = L.cancelSure; return; }
+          ann.disabled = true;
+          rpc("annulla_prenotazione", { p_token: token }).then(carica).catch(function () { ann.textContent = L.cancelErr; ann.disabled = false; });
+        });
+        box.appendChild(ann);
+      }
+      if (p.stato === "in_attesa") box.appendChild(n("p", "pr-small", L.auto));
+      clearTimeout(timer);
+      if (p.stato === "in_attesa") timer = setTimeout(carica, 8000);
+    }
+
+    // "Avvisami quando risponde": notifica sul telefono quando il locale conferma o rifiuta.
+    var FN_PUSH = URL_SB + "/functions/v1/notifica-prenotazione";
+    var KEY_ON = "kairos_notifica_" + token;
+    function b64ToBytes(b64) {
+      var pad = "=".repeat((4 - b64.length % 4) % 4), raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+      var out = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+    function avvisami() {
+      var wrap = n("div", "pr-save");
+      var at = n("div", "pr-save-t bell"); at.innerHTML = BELL; at.appendChild(n("span", null, L.alert)); wrap.appendChild(at);
+      var ok = false;
+      try { ok = localStorage.getItem(KEY_ON) === "1" && Notification.permission === "granted"; } catch (e) {}
+      var supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+      var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+      if (ok) {
+        wrap.appendChild(n("div", "pr-save-s", L.alertOk));
+        return wrap;
+      }
+      if (!supported || (ios && !standalone)) {
+        wrap.appendChild(n("div", "pr-save-s", ios ? L.alertIos : L.alertNo));
+        return wrap;
+      }
+      wrap.appendChild(n("div", "pr-save-s", L.alertSub));
+      var b = n("button", "pr-btn pr-acc", L.alertBtn); b.type = "button";
+      var msg = n("div", "pr-save-s", "");
+      b.addEventListener("click", function () {
+        b.disabled = true; b.textContent = L.wait;
+        Notification.requestPermission().then(function (perm) {
+          if (perm !== "granted") throw new Error("negato");
+          return navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; });
+        }).then(function (reg) {
+          return fetch(FN_PUSH).then(function (r) { return r.json(); }).then(function (j) {
+            return reg.pushManager.getSubscription().then(function (old) {
+              return old || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(j.publicKey) });
+            });
+          });
+        }).then(function (sub) {
+          return rpc("salva_notifica_prenotazione", { p_token: token, p_sub: sub.toJSON() });
+        }).then(function () {
+          try { localStorage.setItem(KEY_ON, "1"); } catch (e) {}
+          b.remove(); msg.textContent = L.alertDone;
+        }).catch(function (err) {
+          b.disabled = false; b.textContent = L.alertBtn;
+          msg.textContent = err && err.message === "negato"
+            ? L.alertBlocked
+            : L.alertErr;
+        });
+      });
+      wrap.appendChild(b); wrap.appendChild(msg);
+      return wrap;
+    }
+
+    // "Salva il link": il cliente si manda il link della prenotazione, così la ritrova ovunque
+    function salvaLink() {
+      var link = location.origin + location.pathname + "?t=" + encodeURIComponent(token);
+      var testo = L.shareText + link;
+      var wrap = n("div", "pr-save");
+      wrap.appendChild(n("div", "pr-save-t", L.saveT));
+      wrap.appendChild(n("div", "pr-save-s", L.saveS));
+      var row = n("div", "pr-save-row");
+      var wa = n("a", "pr-btn pr-acc", L.saveWa);
+      wa.href = "https://wa.me/?text=" + encodeURIComponent(testo); wa.target = "_blank"; wa.rel = "noopener";
+      row.appendChild(wa);
+      var cp = n("button", "pr-btn", navigator.share ? L.share : L.copy); cp.type = "button";
+      cp.addEventListener("click", function () {
+        if (navigator.share) { navigator.share({ title: L.shareTitle, url: link }).catch(function () {}); return; }
+        var ok = function () { cp.textContent = L.copied; setTimeout(function () { cp.textContent = L.copy; }, 2500); };
+        if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok, function () { prompt(L.copyPrompt, link); });
+        else prompt(L.copyPrompt, link);
+      });
+      row.appendChild(cp);
+      wrap.appendChild(row);
+      return wrap;
+    }
+
+    // Link non valido o prenotazione sparita: il messaggio e un tasto per tornare agli eventi.
+    var BELL = '<svg class="ic-bell" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#F26B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+    function nonValido(msg) {
+      box.innerHTML = ""; box.appendChild(n("p", "meta", msg));
+      var a = n("a", "g-btn", L.home); a.href = "./"; box.appendChild(a);
+    }
+
+    function carica() {
+      if (!/^[0-9a-f-]{36}$/i.test(token)) { nonValido(L.bad); return; }
+      rpc("leggi_prenotazione", { p_token: token }).then(function (rows) {
+        if (!rows || !rows.length) { nonValido(L.notFound); return; }
+        mostra(rows[0]);
+      }).catch(function () {
+        clearTimeout(timer); timer = setTimeout(carica, 15000);
+      });
+    }
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") carica(); });
+    carica();
+  })();
+  </script>
+</body>
+</html>

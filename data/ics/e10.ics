@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:973093231459198908@kairosolbia.it
+DTSTAMP:20261212T110543Z
+DTSTART:20261212T203000Z
+DTEND:20261212T223000Z
+SUMMARY:Hespèria Clan
+LOCATION:Bebop Club\, Via Roma 11\, Olbia
+DESCRIPTION:Questa settimana al Bebop🎷 -Martedì 8 Dicembre: @carlo_po
+ ddighe -Giovedì 10 Dicembre: Jam Session! -Venerdì 11 Dicembre: @usbea
+ t.music / @matteopastorino.music -Sabato 12 Dicembre: @hesperiaclan Scor
+ ri per saperne di…\n\nhttps://www.instagram.com/p/DgpbtLpgh4o/\n\nDa K
+ airos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Hespèria Clan
+END:VALARM
+END:VEVENT
+END:VCALENDAR

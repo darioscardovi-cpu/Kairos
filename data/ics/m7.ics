@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4499759534743357741@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:EUPHORIA MVMNT: TREEPLO\, KUREMINO\, PITTA
+LOCATION:H.I.M.Y.S.\, Via Romana\, 44\, 07026 Olbia SS\, Olbia
+DESCRIPTION:Ci siamo fatti aspettare\, ma era per una buona causa. Il 23 
+ dicembre torniamo a creare un po’ di sano disordine insieme. ❤️‍
+ 🔥 EUPHORIA MVMNT 23.12.26 — @h.i.m.y.s OLBIA LINE UP DJ TREEPLO @ku
+ rem1no @kaiserpitta 🎟️…\n\nhttps://www.instagram.com/p/Dg2rHUTCSw
+ s/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:EUPHORIA MVMNT: TREEPLO\, KUREMINO\, PITTA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

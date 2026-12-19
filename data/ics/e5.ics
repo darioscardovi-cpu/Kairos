@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3580312728831199170@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261219T203000Z
+DTEND:20261219T223000Z
+SUMMARY:Doc Sound
+LOCATION:Bebop Club\, Via Roma 11\, Olbia
+DESCRIPTION:Questa settimana al Bebop🎷 -Mercoledì 16 Dicembre: “Olb
+ ia\, partire o restare?” | TALK con @parrimat -Giovedì 17 Dicembre: J
+ am Session! -Venerdì 18 Dicembre: @yanara_reyes_mcdonald -Sabato 19 Dic
+ embre: @doc.sound Scorri…\n\nhttps://www.instagram.com/p/Dg7dVbUDUt-/\
+ n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Doc Sound
+END:VALARM
+END:VEVENT
+END:VCALENDAR

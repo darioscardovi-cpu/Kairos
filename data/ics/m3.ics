@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:18237272429789126@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Festivalbar Band
+LOCATION:Senso Unico Olbia\, Viale Aldo Moro 130\, Olbia
+DESCRIPTION:🌻 DOMENICA 20 DICEMBRE – FESTIVALBAR BAND! 🎶 Preparat
+ i a vivere una serata di musica\, energia e divertimento al SENSO UNICO!
+  💛 ✨ Special Guest: i @festivalbarband 🎧 A seguire\, DJ SET con 
+ @dj_alice_bk BK per continuare…\n\nhttps://www.instagram.com/p/Dg8BBHv
+ oWdA/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Festivalbar Band
+END:VALARM
+END:VEVENT
+END:VCALENDAR

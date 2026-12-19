@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7938493307997232002@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261219T220000Z
+DTEND:20261220T000000Z
+SUMMARY:Packers + Mondoplastico
+LOCATION:Devil Kiss Rock Club\, Via Luigi Galvani 56\, Olbia
+DESCRIPTION:Sabato 19 Dicembre dalle 23:00 Live Set con: • @packers_ban
+ d • Melodic Hardcore da Pesaro • @_mondoplastico_ • Punk Hardcore 
+ Sardinia\n\nhttps://www.instagram.com/p/DhAtjjHI-dk/\n\nDa Kairos: https
+ ://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Packers + Mondoplastico
+END:VALARM
+END:VEVENT
+END:VCALENDAR

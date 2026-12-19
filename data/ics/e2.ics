@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6045732301267480052@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261219T160000Z
+DTEND:20261219T180000Z
+SUMMARY:Spettacoli e animazione con Molly
+LOCATION:Piazza Matteotti\, Olbia
+DESCRIPTION:Olbia Città del Natale: sul palco di piazza Matteotti spetta
+ coli e animazione con Molly\, la mascotte del Natale olbiese. Tutti i we
+ ekend e i festivi dalle 17.\n\nhttps://olbiacittadelnatale.it/\n\nDa Kai
+ ros: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Spettacoli e animazione con Molly
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7673751298100030587@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Pranzo di Natale - Mare e Terra
+LOCATION:Tetto Rosso\, Via della Tramontana 5\, Pittulongu
+DESCRIPTION:Il mare fuori\, il Natale a tavola. ✨ Il 25 dicembre vi asp
+ ettiamo a pranzo al Tetto Rosso\, con due menù dedicati alle feste: una
+  proposta di Mare e una di Terra. Scorrete il carosello per scoprire i p
+ iatti e scegliere…\n\nhttps://www.instagram.com/p/Dg8lajViHHN/\n\nDa K
+ airos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Pranzo di Natale - Mare e Terra
+END:VALARM
+END:VEVENT
+END:VCALENDAR

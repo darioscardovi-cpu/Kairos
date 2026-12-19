@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1029939921056932139@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261220T113000Z
+DTEND:20261220T133000Z
+SUMMARY:Aperitivo di Natale della Pro Loco
+LOCATION:Casermette di via Mameli\, Olbia
+DESCRIPTION:Una giornata all’insegna della cultura\, della convivialit
+ à e dello spirito natalizio. La Pro Loco Olbia invita all’ Aperitivo 
+ di Natale \, un momento di incontro e condivisione pensato per concluder
+ e insieme una mattinata dedicata alla riscoperta del patrimonio storico 
+ e culturale\n\nhttps://www.galluraoggi.it/eventi-gallura/pro-loco-olbia-
+ celebra-natale-aperitivo-14-dicembre-2026/\n\nDa Kairos: https://kairoso
+ lbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Aperitivo di Natale della Pro Loco
+END:VALARM
+END:VEVENT
+END:VCALENDAR

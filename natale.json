@@ -1,0 +1,21 @@
+{
+ "_nota": "Attrazioni fisse di Olbia Città del Natale (sito ufficiale e mappa del Comune, letti il 1/12/2026). L'app mostra il riquadro dal 'dal' al 'al'.",
+ "dal": "2026-11-28",
+ "al": "2027-01-06",
+ "titolo": "Natale a Olbia",
+ "title_en": "Christmas in Olbia",
+ "sotto": "Luci, piste e spettacoli in centro fino al 6 gennaio",
+ "sub_en": "Lights, ice rink and shows in the centre until 6 January",
+ "nota": "Spettacoli e animazione con Molly: weekend e festivi dalle 17 in piazza Matteotti.",
+ "note_en": "Shows with Molly, the Christmas mascot: weekends and holidays from 5 pm in Piazza Matteotti.",
+ "link": "https://olbiacittadelnatale.it/",
+ "luoghi": [
+  {"luogo": "Piazza Elena di Gallura", "cose": ["Zoo luminoso", "Pista di pattinaggio e giostra", "Ruota panoramica", "Le grandi mani e la stella cometa", "Baby Luna Park"], "en": ["Light zoo", "Ice rink and carousel", "Ferris wheel", "Giant hands and comet star", "Kids' fun fair"]},
+  {"luogo": "Piazza Crispi", "cose": ["Piccola Italia: monumenti italiani fatti di luce"], "en": ["Little Italy: Italian landmarks made of light"]},
+  {"luogo": "Piazza Matteotti", "cose": ["Il magico mondo di Babbo Natale", "Treno luminoso", "La Grande Nevicata (dal 5 dicembre)"], "en": ["Santa's magic world", "Light train", "The Big Snowfall (from 5 December)"]},
+  {"luogo": "Piazza Regina Margherita", "cose": ["Albero luminoso"], "en": ["Christmas tree of lights"]},
+  {"luogo": "Palazzo Scolastico", "cose": ["Proiezioni sul palazzo", "Labirinto magico", "Archi luminosi"], "en": ["Projections on the building", "Magic maze", "Light arches"]},
+  {"luogo": "Palazzo Comunale", "cose": ["Proiezioni sul palazzo", "Trenino turistico"], "en": ["Projections on the building", "Tourist train"]},
+  {"luogo": "Via Principe Umberto", "cose": ["Mercatini di Natale"], "en": ["Christmas markets"]}
+ ]
+}

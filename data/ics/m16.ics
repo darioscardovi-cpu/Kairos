@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3946881828184982431@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261224T160000Z
+DTEND:20261224T180000Z
+SUMMARY:Aperitivo di Natale
+LOCATION:Art Academy Olbia\, Via delle Terme 1\, Olbia
+DESCRIPTION:24 dicembre\, aperitivo di Natale all’Art. La Tradizione\, 
+ Anche quest’anno. E sì\, c’è anche Cantelmi 🥂 Prenota il tuo ta
+ volo. Art Academy Ristorantino | Churrascaria | Cocktail Bar Info 📲 3
+ 929985724 📍Via delle Terme 1…\n\nhttps://www.instagram.com/p/Dg2JDq
+ 0NV-C/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Aperitivo di Natale
+END:VALARM
+END:VEVENT
+END:VCALENDAR

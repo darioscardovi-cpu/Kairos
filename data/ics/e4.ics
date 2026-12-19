@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2525763134252316297@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261219T200000Z
+DTEND:20261219T220000Z
+SUMMARY:I Grygera
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Sembrano pronti per il pranzo di Natale. Fortunatamente\, han
+ no scelto la musica. 🎄 🎸 I GRYGERA — Live Music 📅 Sabato 19 d
+ icembre | 21:00 📍 Coquito\, Olbia\n\nhttps://www.instagram.com/p/Dg8b
+ 1JGx0kB/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:I Grygera
+END:VALARM
+END:VEVENT
+END:VCALENDAR

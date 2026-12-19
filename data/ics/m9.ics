@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5188877076761623576@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261224T100000Z
+DTEND:20261224T120000Z
+SUMMARY:Terzo Tempo
+LOCATION:Bebop Club\, Via Roma 11\, Olbia
+DESCRIPTION:Prima di scartare i tuoi regali non puoi mancare all’aperit
+ ivo natalizio del Bebop🎄 Festeggia con noi\, tra ottimi drinks e le H
+ its Pop Italiane del @terzotempolive 🎸 Saremo aperti dalle 11 fino al
+ le 19\, vi aspettiamo…\n\nhttps://www.instagram.com/p/Dg-TmbSDSgi/\n\n
+ Da Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Terzo Tempo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

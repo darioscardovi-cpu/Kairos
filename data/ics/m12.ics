@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4531649434684227424@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261224T110000Z
+DTEND:20261224T130000Z
+SUMMARY:Dirty Cheese e DJ Set Valentino
+LOCATION:Senso Unico Olbia\, Viale Aldo Moro 130\, Olbia
+DESCRIPTION:🎄✨ ASPETTANDO IL NATALE da SENSOUNICO! ✨🎄 Il Natale
+  si avvicina e noi vogliamo festeggiarlo insieme a voi con tanta musica\
+ , energia e divertimento! ❤️ 🎸 LIVE BAND: DIRTY CHEESE Rock & Sou
+ l per farci cantare e ballare!…\n\nhttps://www.instagram.com/p/DhDFxcu
+ o4bN/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Dirty Cheese e DJ Set Valentino
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8519252052661392070@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Dj set a Numen Experience · Numen Experience
+LOCATION:Numen Experience\, SS 125 Orientale Sarda\, 46\, 07026 Olbia OT\
+ , Olbia
+DESCRIPTION:https://www.instagram.com/numen_experience/\n\nDa Kairos: htt
+ ps://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Dj set a Numen Experience · Numen Experience
+END:VALARM
+END:VEVENT
+END:VCALENDAR

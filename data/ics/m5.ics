@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3691553998762019411@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261220T193000Z
+DTEND:20261220T213000Z
+SUMMARY:EN?GMA
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Il Natale si avvicina. La voglia di passare la domenica sul d
+ ivano\, decisamente meno. 🍸 SIP & VIBE — EN?GMA DJ SET 📅 Domenic
+ a 20 dicembre 🕣 Dalle 20:30 📍 Coquito – Olbia CocktailAndTapas\n
+ \nhttps://www.instagram.com/p/Dg8eV_HR563/\n\nDa Kairos: https://kairoso
+ lbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:EN?GMA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

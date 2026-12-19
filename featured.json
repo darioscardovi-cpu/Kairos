@@ -1,0 +1,4 @@
+{
+  "_come_si_usa": "Per mettere un evento in evidenza aggiungi un elemento in items, per esempio: {\"title\": \"Serata jazz\", \"where\": \"Nome locale\", \"when\": \"21:30\", \"url\": \"https://...\", \"from\": \"2026-12-05\", \"to\": \"2026-12-05\"}. Con items vuoto il riquadro non compare.",
+  "items": []
+}

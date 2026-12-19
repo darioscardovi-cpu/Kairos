@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2134720546637713359@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261220T090000Z
+DTEND:20261220T110000Z
+SUMMARY:Visita guidata alla Necropoli e Basilica di San Simplicio
+LOCATION:Necropoli e Basilica di San Simplicio\, Olbia
+DESCRIPTION:Un viaggio nel tempo\, alla scoperta delle radici più antich
+ e di Olbia e delle testimonianze che raccontano la storia\, la cultura e
+  la spiritualità della città. È questo il significato della visita gu
+ idata alla Necropoli e alla Basilica di San Simplicio \, organizzata dal
+ la Pro Loc\n\nhttps://www.galluraoggi.it/eventi-gallura/olbiavisita-guid
+ a-necropoli-basilica-san-simplicio-14-dicembre-2026/\n\nDa Kairos: https
+ ://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Visita guidata alla Necropoli e Basilica di San Simplicio
+END:VALARM
+END:VEVENT
+END:VCALENDAR

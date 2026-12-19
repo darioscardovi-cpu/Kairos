@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8449795840614693681@kairosolbia.it
+DTSTAMP:20261219T110645Z
+DTSTART:20261219T213000Z
+DTEND:20261219T233000Z
+SUMMARY:Acoustic Set Live
+LOCATION:Planet Cafè Olbia\, Olbia
+DESCRIPTION:🎸🔥 SABATO SERA SI ACCENDE IL PLANET CAFÉ! 🔥🎸 Pre
+ parati a una serata di grande musica con il nostro ACOUSTIC SET LIVE! 
+ 🎶 Sul palco: 🥁 Sergio Piredda – Batteria 🎤🎸 Giovanni Del F
+ onso – Chitarra e Voce 🎸 Pietro Tamponi –…\n\nhttps://www.insta
+ gram.com/p/DhBqrr3Rfzk/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Acoustic Set Live
+END:VALARM
+END:VEVENT
+END:VCALENDAR

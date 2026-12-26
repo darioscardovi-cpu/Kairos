@@ -1,0 +1,77 @@
+/* Kairos · titolo.css (25/12): testata a colore pieno e titolo «Si esce?» / «You in?» (vedi titolo.js).
+   Dal 26/12 la testata è bassa: logo, titolo nero e tasti sul colore, che finisce a onda. Sotto cominciano i filtri.
+   Ogni vista ha il suo colore: Oggi arancio, Weekend fucsia, Mese azzurro. Uguale nei due temi.
+   Font: Gasoek One (SIL OFL 1.1, fonts/Gasoek-LICENSE.txt), solo maiuscole, cifre e pochi segni.
+   Senza titolo.js resta il titolo semplice, del colore del testo. Senza questo file torna la testata di prima. */
+@font-face { font-family: "Kairos Titolo"; src: url("fonts/Gasoek-Titolo.woff2") format("woff2"); font-weight: 400; font-display: block; }
+
+/* Finché app.js non ha scritto il titolo giusto, niente lampo di quello vecchio.
+   Se qualcosa non arriva, dopo 2 secondi compare comunque. */
+html.js #home-title:not(.hd-pronto) { visibility: hidden; animation: hd-mostra 0s 2s forwards; }
+@keyframes hd-mostra { to { visibility: visible; } }
+
+/* Il colore, con il bordo di sotto a onda. */
+html.js .app > header.top, html.js .month-view > .mo-head {
+  --sfondo: radial-gradient(85% 60% at 100% 0, #FF4FB0, transparent 75%), radial-gradient(80% 60% at 0 100%, #FFB02E, transparent 75%), linear-gradient(120deg, #FF8A2B, #FF4D5E);
+  position: relative; isolation: isolate; background: none; border-bottom: 0; padding-bottom: 6px;
+}
+html.js .app > header.top { overflow: hidden; }
+html.js .month-view > .mo-head[data-vista="weekend"] {
+  --sfondo: radial-gradient(85% 60% at 100% 0, #A77BFF, transparent 75%), radial-gradient(80% 60% at 0 100%, #FF7A5C, transparent 75%), linear-gradient(120deg, #FF5C8A, #F55BD0);
+}
+html.js .month-view > .mo-head[data-vista="mese"] {
+  --sfondo: radial-gradient(85% 60% at 100% 0, #8F8BFF, transparent 75%), radial-gradient(80% 60% at 0 100%, #2FE0C8, transparent 75%), linear-gradient(120deg, #22C7F2, #5AA2FF);
+}
+html.js .app > header.top::before, html.js .month-view > .mo-head::before {
+  content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 164px; background: var(--sfondo);
+  -webkit-mask: url("img/onda-tasti.svg?v=1") 0 0 / 100% 100% no-repeat; mask: url("img/onda-tasti.svg?v=1") 0 0 / 100% 100% no-repeat;
+}
+html.js .month-view > .mo-head { display: flow-root; } /* il margine dei tasti resta dentro la testata */
+/* Weekend e Mese: il logo e i tasti stanno nella testata sopra, il colore sale fin lì. */
+html.js .month-view > .mo-head::before { top: -68px; }
+html.js body.show-month .app > header.top { z-index: 8; padding-bottom: 0; }
+html.js body.show-month .app > header.top::before { content: none; }
+
+/* Sopra le onde: logo, tasti, etichetta del genere, righe e selettore. */
+html.js header.top .brand-row, html.js header.top .meta, html.js .mo-head .meta, html.js header.top .seg, html.js .mo-head .seg { position: relative; z-index: 2; }
+html.js .hd-tag { position: relative; z-index: 2; }
+html.js header.top .seg, html.js .mo-head .seg { margin: 12px 0 28px; } /* sotto i tasti c'è posto per l'onda */
+
+/* La riga sotto il titolo c'è solo quando serve (riga.js). «Ops, stasera divano. Per una volta.» è più grande. */
+/* riga-attesa: mentre carica non si vede (niente salti); il testo resta nella pagina per Google. */
+html.js .meta[hidden], html.js .meta.riga-attesa { display: none; }
+html.js header.top .meta, html.js .mo-head .meta { min-height: 0; margin: 38px 0 10px; } /* si fonde con i 28 px sotto i tasti */
+html.js header.top .hd-tag + .meta, html.js .mo-head .hd-tag + .meta { margin-top: 6px; }
+html.js header.top .meta.riga-vuota { color: var(--text); font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+
+html.js h1.hd-title + .hd-tag { margin: 8px 0 10px; }
+
+/* Titolo: sulla riga del logo, tra K● e i tasti. In Weekend e Mese la riga del logo sta nella testata sopra. */
+html.js h1.hd-title {
+  position: absolute; z-index: 1; left: 75px; right: 174px; top: 22px; height: 46px; min-height: 0; margin: 0; padding: 0; white-space: nowrap;
+  font: 800 18px/46px "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: -.02em; word-spacing: 0; color: #0A0A0A; text-shadow: none;
+}
+html.js .mo-head h1.hd-title { top: -46px; }
+html.js h1.hd-title:not(.hd-fest) { overflow: hidden; text-overflow: ellipsis; }
+html.js h1.hd-title .hd-dot { color: inherit; }
+html.js h1.hd-title.hd-fest { font: 400 27px/46px "Kairos Titolo", "Kairos Display", Inter, system-ui, sans-serif; letter-spacing: 0; }
+.hd-fest .hd-t { position: relative; z-index: 1; display: inline-block; line-height: 46px; }
+.hd-fest .hd-onde { position: absolute; z-index: 0; left: -75px; top: -22px; pointer-events: none; fill: none; stroke: #0A0A0A; }
+/* Telefoni stretti: della lingua resta solo quella da scegliere, così il titolo ha posto. */
+@media (max-width: 374px) {
+  html.js header.top .lang button[aria-pressed="true"] { display: none; }
+  html.js h1.hd-title { right: 126px; }
+}
+
+html.js .app > #filters { margin-bottom: -14px; } /* la prima scheda ha già il suo spazio */
+
+/* In fondo alla pagina: tema e QR, prima nella riga del logo. */
+.foot-tasti { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.foot-tasto { display: inline-flex; align-items: center; min-height: 44px; padding-right: 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; }
+.foot-tasto .icon-btn { border: 0; background: none; cursor: pointer; }
+
+/* Contrasto alto scelto nel sistema: titolo pieno, senza sfondo. */
+@media (forced-colors: active) {
+  html.js .app > header.top::before, html.js .month-view > .mo-head::before, .hd-fest .hd-onde { display: none; }
+  html.js h1.hd-title, html.js header.top .meta, html.js .mo-head .meta { color: CanvasText; background: none; forced-color-adjust: none; }
+}

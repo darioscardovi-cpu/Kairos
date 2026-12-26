@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Kairos Locali</title>
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="manifest" href="gestione.webmanifest?v=2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kairos Locali">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="icon" href="favicon.ico?v=6" sizes="any">
+  <link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon-locali.png?v=6">
+  <link rel="stylesheet" href="style.css?v=102">
+  <script src="errori.js?v=25"></script>
+  <script src="tema.js?v=1"></script>
+  <style>
+    body { background: var(--bg); }
+    .g { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .g h1 { margin: 6px 0 0; font: 800 24px/1.15 "Kairos Inter", Inter, system-ui, sans-serif; }
+    .g-sub { margin: -6px 0 0; color: var(--muted); font-size: 14px; }
+    .g-form { display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .g-form.piatto { background: transparent; border: 0; padding: 0; }
+    .g-btn { min-height: 44px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 700 15px/1 Inter, system-ui, sans-serif; cursor: pointer; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .g-btn.main { background: var(--accent); border-color: var(--accent); color: #0A0A0A; font-weight: 800; }
+    .g-btn.link { border: 0; color: var(--accent); min-height: 40px; font-weight: 600; padding: 0 4px; }
+    .g-btn.warn { border: 0; color: var(--muted); min-height: 40px; font-weight: 600; font-size: 13px; padding: 0 4px; }
+    .g-btn:disabled { opacity: .55; cursor: default; }
+    .g-btn svg, .lc-i svg, .lc-chk svg, .lc-b svg, .lc-rp svg, .g-nav svg, .g-prof svg, .g-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .g-err { color: var(--text); font-weight: 600; font-size: 14px; margin: 0; }
+    .g-err:empty, .g-ok:empty { display: none; }
+    .g-ok { color: var(--muted); font-size: 13px; margin: 0; }
+    .g-off { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); color: var(--text-2); font-size: 13px; }
+    .brand.g-brand { gap: 0; }
+    .g-brand .k-icon + .g-tag { margin-left: 12px; } /* A1, 21/12: K● con la targhetta LOCALI */
+    .g-tag { font: 800 11px/1 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: .1em; background: #F26B3A; color: #0A0A0A; padding: 4px 7px; border-radius: 6px; margin-left: 8px; }
+    .g-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .g-who { display: flex; flex-direction: column; min-width: 0; }
+    .g-who small { color: var(--muted); font: 600 12px/1.3 "Kairos Inter", Inter, system-ui, sans-serif; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .g-icone { display: flex; gap: 8px; align-items: center; flex: none; }
+    .g-prof { width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
+    .g-prof[hidden] { display: none; }
+    .g-prof svg { width: 20px; height: 20px; }
+    /* Barra in basso */
+    .g-nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: var(--bg); border-top: 1px solid var(--line); padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); z-index: 20; }
+    .g-nav[hidden] { display: none; }
+    .g-nav button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 48px; background: none; border: 0; color: var(--muted); font: 600 11px/1 "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; position: relative; }
+    .g-nav button[aria-current="page"] { color: var(--text); }
+    .g-nav button[aria-current="page"]::after { content: ""; position: absolute; top: -6px; width: 22px; height: 2px; border-radius: 2px; background: var(--accent); }
+    .g-nav svg { width: 22px; height: 22px; }
+    .g-badge { position: absolute; top: 0; left: calc(50% + 6px); min-width: 16px; height: 16px; border-radius: 8px; background: var(--accent); color: #0A0A0A; font: 800 10px/16px Inter, system-ui, sans-serif; text-align: center; padding: 0 4px; }
+    .g-badge:empty { display: none; }
+    /* Sezioni */
+    .g-sez { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 10px 0 -2px; }
+    .g-sez h2 { margin: 0; font: 800 17px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; }
+    .g-sez span { color: var(--muted); font-size: 13px; }
+    .g-nota { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .g-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .g-chip { flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: transparent; color: var(--text-2); font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+    .g-chip[aria-pressed="true"] { border-color: var(--text); color: var(--text); }
+    .g-chip b { color: var(--accent); margin-left: 4px; }
+    /* Serata */
+    .lc-ev { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px; }
+    .lc-ev img, .lc-ev .ph { width: 64px; height: 80px; object-fit: cover; object-position: top; border-radius: 10px; flex: none; background: var(--card-2); }
+    .lc-ev .x { min-width: 0; }
+    .lc-ev .d { color: var(--accent); font: 700 12px/1.25 Inter, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+    .lc-ev .t { font-weight: 800; font-size: 17px; margin-top: 3px; line-height: 1.25; }
+    .lc-ev .m { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.35; }
+    .lc-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .lc-card > .lc-ev { border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+    .lc-row { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .lc-row:last-child { border-bottom: 0; }
+    .lc-row .h { font-weight: 700; font-size: 15px; }
+    .lc-row .m { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .lc-gold { color: var(--text); font-weight: 600; }
+    .lc-sw { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .lc-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .lc-sw i { width: 46px; height: 28px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line); box-sizing: border-box; position: relative; flex: none; transition: background .15s; }
+    .lc-sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--faint); transition: left .15s, background .15s; }
+    .lc-sw input:checked + i { background: var(--accent); border-color: var(--accent); }
+    .lc-sw input:checked + i::after { left: 20px; background: #FFFFFF; }
+    .lc-sw input:focus-visible + i { outline: 2px solid var(--text); outline-offset: 2px; }
+    .lc-seg { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .lc-seg button { flex: 1; min-height: 42px; padding: 0 4px; background: none; border: 0; border-right: 1px solid var(--line); color: var(--muted); font: 600 13px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+    .lc-seg button:last-child { border-right: 0; }
+    .lc-seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .lc-seg button:disabled { opacity: .45; cursor: default; }
+    .lc-b { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: none; font: 700 14px/1 Inter, system-ui, sans-serif; color: var(--text-2); cursor: pointer; }
+    /* Persone */
+    .lc-lista { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .lc-g { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .lc-g:last-child { border-bottom: 0; }
+    .lc-av { width: 38px; height: 38px; border-radius: 50%; background: var(--card-2); display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none; }
+    .lc-g.arr .lc-av { background: var(--text); color: var(--bg); }
+    .lc-g .x { flex: 1; min-width: 0; }
+    .lc-g .t { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lc-g .m { color: var(--muted); font-size: 13px; margin-top: 2px; line-height: 1.35; }
+    .lc-i { width: 40px; height: 40px; border-radius: 20px; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--text-2); text-decoration: none; }
+    .lc-chk { min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid var(--line); background: none; display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 Inter, system-ui, sans-serif; color: var(--text-2); flex: none; cursor: pointer; }
+    .lc-chk[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .lc-st { font: 700 11px/1 Inter, system-ui, sans-serif; letter-spacing: .04em; padding: 4px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--text-2); flex: none; white-space: nowrap; }
+    .lc-st.v { color: var(--text); border-color: var(--text); }
+    .lc-st.r { color: var(--muted); border-color: var(--line); }
+    .lc-st.o { color: var(--text); border-color: var(--text); }
+    .lc-st.o::before { content: "● "; color: var(--accent); }
+    .lc-subh { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 12px 14px 4px; }
+    .lc-big { display: flex; align-items: baseline; gap: 8px; }
+    .lc-big b { font: 900 40px/1 "Kairos Inter", Inter, system-ui, sans-serif; }
+    .lc-big span { color: var(--muted); font-size: 14px; }
+    .lc-vuoto { background: var(--card); border: 1px dashed var(--line); border-radius: 14px; padding: 14px; color: var(--muted); font-size: 14px; line-height: 1.45; display: flex; gap: 10px; align-items: flex-start; }
+    .lc-vuoto i { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); flex: none; margin-top: 5px; }
+    /* Richiesta */
+    .g-req { background: var(--card); border: 1px solid var(--text-2); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .g-req .r1 { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .g-req .who { font-size: 17px; font-weight: 800; }
+    .g-req .line { font-size: 14px; color: var(--text-2); margin-top: 3px; }
+    .g-req .note { font-size: 14px; color: var(--text-2); border-left: 2px solid var(--line); padding-left: 8px; }
+    .g-req .cont { display: flex; gap: 8px; }
+    .g-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .lc-rp { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lc-rp button, .lc-rp span { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; border: 1px solid var(--line); border-radius: 20px; padding: 0 12px; font: 500 14px/1.25 Inter, system-ui, sans-serif; color: var(--text-2); background: none; cursor: pointer; text-align: left; }
+    .lc-rp .si svg, .lc-rp .no svg { color: var(--text); }
+    .lc-rp .add { border-style: dashed; color: var(--muted); }
+    .lc-rp span .via svg { color: var(--faint); width: 16px; height: 16px; }
+    .lc-rp .via { border: 0; min-height: 40px; padding: 0 8px; color: var(--muted); }
+    .g-lab { font-size: 13px; color: var(--muted); }
+    .g-in { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 0 12px; font: 16px Inter, system-ui, sans-serif; width: 100%; box-sizing: border-box; }
+    .g-in:focus { border-color: var(--text-2); outline: none; }
+    .g-two { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+    /* Avviso nuova richiesta */
+    .g-toast { position: fixed; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top)); z-index: 40; background: var(--accent); color: #0A0A0A; border-radius: 14px; padding: 12px 14px; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+    .g-toast b { display: block; font-size: 15px; }
+    /* Profilo */
+    .g-velo { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 30; display: flex; align-items: flex-end; }
+    .g-velo[hidden] { display: none; }
+    .g-sheet { background: var(--bg); border-top: 1px solid var(--line); border-radius: 20px 20px 0 0; width: 100%; max-height: 88vh; overflow: auto; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+    .g-sheet h2 { margin: 0; font: 800 20px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; }
+    .g-x { width: 40px; height: 40px; border-radius: 20px; border: 1px solid var(--line); background: none; color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .g-noti { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .g-noti-h { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .g-noti-on { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+    .g-bell { flex: none; display: block; }
+    .g-kpi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .g-kpi div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .g-kpi b { display: block; font: 800 26px/1.1 "Kairos Inter", Inter, system-ui, sans-serif; }
+    .g-kpi span { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .nu { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+    .nu[hidden] { display: none; }
+    .nu-h { margin: 4px 0 -4px; font: 700 14px/1.3 "Kairos Inter", Inter, system-ui, sans-serif; color: var(--muted); }
+    .nu-lista { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .nu-riga { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 12px; font-size: 14px; }
+    .nu-riga + .nu-riga { border-top: 1px solid var(--line); }
+    .nu-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nu-v { flex: none; display: inline-flex; align-items: center; gap: 5px; font-weight: 700; }
+    .nu-st { display: inline-flex; color: var(--accent); }
+    .sk { background: linear-gradient(90deg, var(--card) 0, var(--card-2) 50%, var(--card) 100%); background-size: 200% 100%; animation: g-sh 1.2s infinite linear; border-radius: 16px; }
+    @keyframes g-sh { to { background-position: -200% 0; } }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+    @media (prefers-reduced-motion: reduce) { .sk { animation: none; } .lc-sw i, .lc-sw i::after { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand-row g-top">
+        <div class="g-who">
+          <a class="brand g-brand" href="gestione.html" aria-label="Kairos Locali">
+          <span class="k-icon" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path fill="#F5F5F5" d="M108.4 370.592H174.96V315.232L203.92 279.712L258.32 370.592H334.48L246.8 234.592L330 132.192H253.04L205.68 193.472C195.44 206.752 185.2 219.872 174.96 233.152V132.192H108.4Z"/><circle class="k-dot" cx="394.2" cy="338.4" r="43.5" fill="#F26B3A"/></svg></span><span class="g-tag">LOCALI</span>
+          </a>
+          <small id="who-n"></small><span id="who-s" hidden></span>
+        </div>
+        <div class="g-icone">
+        <button type="button" class="icon-btn" id="tema-btn" aria-label="Cambia tema">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        </button>
+        <button class="g-prof" id="prof" type="button" aria-label="Profilo e impostazioni" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <main class="g" id="g"></main>
+    <p class="legal-links" id="legal-links" style="padding:8px 20px calc(96px + env(safe-area-inset-bottom))"><a href="privacy.html">Privacy</a> · <a href="note-legali.html">Note legali</a></p>
+  </div>
+  <nav class="g-nav" id="nav" aria-label="Sezioni" hidden></nav>
+  <div class="g-velo" id="velo" hidden><div class="g-sheet" role="dialog" aria-modal="true" aria-label="Profilo"></div></div>
+  <script src="generi.js?v=1"></script>
+  <script src="numeri.js?v=2"></script>
+  <script src="gestione.js?v=3"></script>
+</body>
+</html>

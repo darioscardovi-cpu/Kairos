@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4322484160925082157@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20261227T143000Z
+DTEND:20261227T163000Z
+SUMMARY:I Grygera
+LOCATION:Tetto Rosso\, Via della Tramontana 5\, Pittulongu
+DESCRIPTION:L’ultima domenica dell’anno\, tra buona cucina\, vista ma
+ re e musica dal vivo 🎶 Domenica 27 dicembre\, dalle ore 15:30\, vi as
+ pettiamo con I Grygera per un pomeriggio da vivere insieme. 📍 TR Tett
+ o Rosso – Pittulongu\, Olbia\n\nhttps://www.instagram.com/p/DhP7B-WoFc
+ h/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:I Grygera
+END:VALARM
+END:VEVENT
+END:VCALENDAR

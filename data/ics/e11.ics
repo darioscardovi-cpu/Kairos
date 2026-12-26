@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3074700302172330896@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Vida Loca
+LOCATION:Pineta\, Viale Rudalza 1\, Porto Rotondo
+DESCRIPTION:Vida Loca mode: ON 🔥 SATURDAY 26.12.2026 One night\, all t
+ ogether\, all on the dancefloor. 🎄✨ 🚌 Navetta gratuita su prenot
+ azione ENTRY +18 @vidalocaofficaltour Liste e tavoli +39 342 5563514 Wha
+ tsapp ✅ wa.me/393425563514…\n\nhttps://www.instagram.com/p/DhNpv3bsK
+ _q/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Vida Loca
+END:VALARM
+END:VEVENT
+END:VCALENDAR

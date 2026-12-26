@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7576572631547252768@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20261226T193000Z
+DTEND:20261226T213000Z
+SUMMARY:Sip & Vibe
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Lo bueno se comparte 🍸 I piatti al centro. I bicchieri in 
+ alto. Dal 12 dicembre al 9 gennaio\, al Coquito ci vediamo tra tapas\, c
+ ocktail\, DJ set e musica dal vivo. Si parte con Sol y Luna e Sip & Vibe
+ \, poi arrivano le…\n\nhttps://www.instagram.com/p/DgsPM19ABhY/\n\nDa 
+ Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Sip & Vibe
+END:VALARM
+END:VEVENT
+END:VCALENDAR

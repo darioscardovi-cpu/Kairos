@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:1316888691776689158@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20261231T213000Z
+DTEND:20261231T233000Z
+SUMMARY:NOCHEVIEJA — Giovanni Rosu
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Ultima notte dell’anno. Nessuna promessa per il prossimo
+ 🥂 NOCHEVIEJA — Giovanni Rosu 31 dicembre | 22:30 📍 Coquito\, Olb
+ ia\n\nhttps://www.instagram.com/p/DhP5YDWxaDj/\n\nDa Kairos: https://kai
+ rosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:NOCHEVIEJA — Giovanni Rosu
+END:VALARM
+END:VEVENT
+END:VCALENDAR

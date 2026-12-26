@@ -1,0 +1,9 @@
+/* «Condividi» accanto a ogni giorno (giorno.js, 23/12). Il titolo del giorno resta in cima mentre si scorre. */
+.mo-day-sec .mo-day-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 3; margin: 0 0 4px; padding: 2px 8px 2px 20px; background: var(--bg); }
+.mo-day-sec .mo-day-head h2 { position: static; margin: 0; padding: 0; min-width: 0; }
+.mo-share { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--text); font: 700 14px/1 "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+.mo-share svg { color: var(--accent-testo); }
+html[data-tema="chiaro"] .mo-share svg { color: #B5461C; }
+/* Home, giorni dopo oggi: il numero di serate a sinistra, il tasto a destra. */
+.next-share { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -10px -12px -8px 0; }
+.next-share small { font-size: 12px; font-weight: 600; color: var(--muted); }

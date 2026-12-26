@@ -1,0 +1,46 @@
+/* Kairos · zone.css (26/12): «Dove», accanto a Categoria e Genere, e la finestra con la mappa delle zone (zone.js).
+   Riquadri e finestra sono quelli di filtri.css. */
+:root { --zone: 1; }
+/* Tre riquadri: quello con una scelta si allarga, così il nome si legge. */
+.fz-riga.con-dove { display: flex; gap: 8px; max-width: 620px; }
+.con-dove .fz-p { flex: 1 1 0; }
+.con-dove .fz-p.on { flex-grow: 1.5; }
+.con-dove .fz-b { padding: 6px 8px 6px 12px !important; gap: 2px; }
+.con-dove .fz-v { font-size: 15px; }
+/* Il riquadro «Dove» è largo quanto il nome, e la freccia resta. */
+.con-dove .zn-p:not(:only-child) { flex: 0 1 auto; min-width: 104px; }
+.con-dove .zn-p ~ .fz-p { flex: 1 0 88px; }
+.con-dove:has(.zn-p + .fz-p) { gap: 6px; }
+.con-dove:has(.zn-p + .fz-p) .fz-b { padding: 6px 6px 6px 10px !important; }
+.con-dove:has(.zn-p + .fz-p) .fz-v { font-size: 14px; }
+.con-dove:has(.zn-p + .fz-p) .fz-giu, .con-dove:has(.zn-p + .fz-p) .fz-giu svg { width: 18px; height: 18px; }
+.con-dove .fz-x { width: 36px; }
+.con-dove .fz-p.on:not(.zn-p) .fz-b { padding-right: 0 !important; }
+.zn-no { margin: 0; padding: 2px 20px 8px; color: var(--muted); font-size: 16px; line-height: 1.4; }
+.zn-v { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--accent-testo); font: 700 16px "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+
+.zn-i { flex: none; display: flex; }
+.zn-mappa { position: relative; aspect-ratio: 350 / 230; border-radius: 18px; overflow: hidden; background: #2A2C2F; }
+.zn-mappa svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: zn-arriva .25s ease-out; }
+.zn-mare { fill: #14303F; } .zn-strade { fill: none; stroke: #6A5A4E; stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+html[data-tema="chiaro"] .zn-mappa { background: #EFECE4; }
+html[data-tema="chiaro"] .zn-mare { fill: #B9DCEE; } html[data-tema="chiaro"] .zn-strade { stroke: #E3BE86; }
+@keyframes zn-arriva { from { opacity: 0; } }
+.zn-z { position: absolute; display: flex; align-items: center; gap: 7px; height: 44px; margin-top: -22px; padding: 0; background: none; white-space: nowrap; }
+.zn-z i { flex: none; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 3px solid #0A0A0A; background: #F26B3A; box-shadow: 0 0 0 2px #F26B3A; }
+.zn-z.dx { margin-left: -6px; } .zn-z.sx { flex-direction: row-reverse; transform: translateX(-100%); margin-left: 6px; }
+.fz-foglio .zn-z span { padding: 6px 11px; border-radius: 16px; background: #0A0A0A; color: #F5F5F5; font: 800 15px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; }
+.zn-z.on span { background: #F5F5F5 !important; color: #0A0A0A !important; }
+html[data-tema="chiaro"] .zn-z.on span { background: #F26B3A !important; }
+.zn-griglia { margin-top: 12px; }
+.zn-griglia .fz-o { min-height: 52px; padding: 8px 14px; }
+.zn-giu { display: flex; gap: 10px; margin-top: 10px; }
+.zn-giu > button { flex: 1 1 0; min-width: 0; min-height: 52px; }
+.fz-foglio .zn-me { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border-radius: 16px; background: #F26B3A; color: #0A0A0A; font: 800 16px "Kairos Inter", Inter, system-ui, sans-serif; }
+.zn-v:focus-visible, .zn-me:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .zn-mappa svg { animation: none; } }
+@media (max-height: 640px) { .zn-mappa { aspect-ratio: 350 / 190; } }
+.zn-msg { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.zn-msg:not(:empty) { margin-top: 10px; }
+.zn-me[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #0A0A0A; }
+.zn-griglia .fz-o:last-child:nth-child(odd) { grid-column: 1 / -1; }

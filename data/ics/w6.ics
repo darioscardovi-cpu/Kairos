@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7435909095325016152@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20261227T203000Z
+DTEND:20261227T223000Z
+SUMMARY:The Shakin Apes
+LOCATION:Bebop Club\, Via Roma 11\, Olbia
+DESCRIPTION:Questa settimana al Bebop🎷 -Mercoledì 23 Dicembre: Jam Se
+ ssion! -Giovedì 24 Dicembre: @terzotempolive -Domenica 27 Dicembre: @th
+ e_shakin_apes Scorri per saperne di più ➡️ La Jam Session al Bebop 
+ è sacra! Porta i tuoi…\n\nhttps://www.instagram.com/p/DhNe1c1DbMR/\n\
+ nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:The Shakin Apes
+END:VALARM
+END:VEVENT
+END:VCALENDAR

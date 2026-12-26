@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <link rel="canonical" href="https://kairosolbia.it/locali.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kairos per i locali · Pubblica le tue serate</title>
+  <meta name="description" content="Pubblica gratis le serate del tuo locale su Kairos, l'app con cosa fare oggi a Olbia. Scrivici per avere più visibilità.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kairos">
+  <meta property="og:title" content="Kairos per i locali">
+  <meta property="og:description" content="Pubblica gratis le tue serate.&#10;Le vede chi cerca cosa fare a Olbia.">
+  <meta property="og:url" content="https://kairosolbia.it/locali.html">
+  <meta property="og:image" content="https://kairosolbia.it/anteprima-locali.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="favicon.ico?v=6" sizes="any">
+  <link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
+  <link rel="stylesheet" href="style.css?v=102">
+  <script src="tema.js?v=1"></script>
+  <style>
+    .wrap { padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .box h2 { margin: 0 0 10px; font-size: 18px; }
+    .box ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; color: #E5E5E5; }
+    .plans { display: flex; flex-direction: column; gap: 12px; }
+    .plan { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); color: var(--text); }
+    .plan:hover { text-decoration: none; border-color: var(--accent); }
+    .plan.top { border-color: var(--accent); background: var(--accent-soft); }
+    .plan .info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .plan .name { font-size: 17px; font-weight: 800; }
+    .plan .what { font-size: 13px; color: var(--muted); }
+    .plan .badge { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: #0A0A0A; background: var(--accent); padding: 2px 7px; border-radius: 6px; }
+    .plan .go { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 22px; background: var(--accent); color: #0A0A0A; }
+    .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 12px; }
+    .steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
+    .steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 13px; background: var(--accent); color: #0A0A0A; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+    .note { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+      .launch { margin: 4px 0 -6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-testo); }
+    .plan .punti { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+    .plan .punti > span { display: list-item; margin-left: 18px; }
+    .plan .soon { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--accent-testo); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand-row">
+        <a class="brand" href="./" aria-label="Kairos, torna agli eventi">
+          <span class="k-icon" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path fill="#F5F5F5" d="M108.4 370.592H174.96V315.232L203.92 279.712L258.32 370.592H334.48L246.8 234.592L330 132.192H253.04L205.68 193.472C195.44 206.752 185.2 219.872 174.96 233.152V132.192H108.4Z"/><circle class="k-dot" cx="394.2" cy="338.4" r="43.5" fill="#F26B3A"/></svg></span>
+        </a>
+      </div>
+      <h1>Le tue serate su Kairos</h1>
+      <p class="meta">Chi apre Kairos cerca proprio una cosa: cosa fare oggi a Olbia. Pubblicare è gratis per tutti i locali.</p>
+    </header>
+
+    <main class="wrap">
+      <section class="plans" aria-label="Cosa puoi fare">
+        <a class="plan js-plan" data-plan="gratis" href="mailto:info@kairosolbia.it?subject=Kairos%20-%20pubblicare%20le%20serate">
+          <span class="info"><span class="name">Pubblicare è gratis</span><span class="what">Metti tutte le tue serate e ricevi le prenotazioni dei tavoli.</span></span>
+        </a>
+        <a class="plan top js-plan" data-plan="piano" href="mailto:info@kairosolbia.it?subject=Kairos%20-%20offerta%20per%20i%20locali">
+          <span class="info"><span class="name">Vuoi di più?</span><span class="what">Scrivici e ti mandiamo l'offerta per i locali.</span>
+            <span class="punti" role="list"><span role="listitem">Le tue serate in evidenza, in cima all'app</span><span role="listitem">Pagina Numeri: gradimento, giorni e generi migliori</span><span role="listitem">Profilo del locale con foto e badge</span><span role="listitem">Vendita dei biglietti</span></span><span class="soon" data-i18n="soon">Presto disponibile – scrivici a info@kairosolbia.it</span></span>
+        </a>
+      </section>
+
+      <section class="box" aria-labelledby="come">
+        <h2 id="come">Come funziona</h2>
+        <ol class="steps">
+          <li><span>Scrivici a <a href="mailto:info@kairosolbia.it?subject=Kairos%20-%20pubblicare%20le%20serate">info@kairosolbia.it</a> per pubblicare la tua serata: è gratis.</span></li>
+          <li><span>Nella mail scrivi il <strong>nome del locale</strong>, l'<strong>evento con l'orario</strong> e la <strong>data</strong> (o le date).</span></li>
+          <li><span>Se hai una locandina o un link al tuo post, mandali a <a href="mailto:info@kairosolbia.it?subject=Kairos%20-%20locandina%20evento">info@kairosolbia.it</a>.</span></li>
+          <li><span>Controlliamo l'evento e lo pubblichiamo, di solito in giornata. Ti scriviamo quando è online.</span></li>
+        </ol>
+      </section>
+
+      <p class="note">Non promettiamo un numero di clienti. Le serate in evidenza pagate hanno la scritta «Sponsorizzata». Quelle scelte da noi hanno «Consigliata da Kairos». Se un evento non è adatto (contenuti non appropriati o non a Olbia) non lo pubblichiamo e ti restituiamo il pagamento.</p>
+      <p class="note">Domande? Scrivi a <a href="mailto:info@kairosolbia.it?subject=Kairos%20-%20domanda%20di%20un%20locale">info@kairosolbia.it</a>.</p>
+      <a class="back" href="./">← Torna agli eventi di oggi</a>
+    </main>
+
+    <footer class="foot">
+      <p class="small legal-links" id="legal-links"><a href="privacy.html">Privacy</a> · <a href="note-legali.html">Note legali</a></p>
+      <p class="small by">un progetto di <a href="https://www.nudgeautomations.com" rel="noopener">nudge<b>.</b></a></p>
+    </footer>
+  </div>
+  <script>
+    // La pagina è in italiano; per chi usa Kairos in inglese si traducono l'avviso «Presto disponibile» e i link legali.
+    (function () {
+      var en = false;
+      try { var s = localStorage.getItem("kairos-lang"); en = s ? s === "en" : !/^it/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "it"); } catch (e) {}
+      if (!en) return;
+      document.querySelectorAll("[data-i18n=soon]").forEach(function (n) { n.textContent = "Coming soon – write to info@kairosolbia.it"; });
+      var l = document.querySelectorAll("#legal-links a");
+      l[0].href = "privacy.html?lang=en"; l[1].href = "note-legali.html?lang=en"; l[1].textContent = "Legal notice";
+    })();
+    document.querySelectorAll(".js-plan").forEach(function (a) {
+      a.addEventListener("click", function () {
+        try {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: "clic/locali/" + a.getAttribute("data-plan"), title: "Pacchetto " + a.getAttribute("data-plan"), event: true });
+          }
+        } catch (e) {}
+      });
+    });
+  </script>
+  <script data-goatcounter="https://kairosolbia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

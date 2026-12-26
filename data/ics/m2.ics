@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8955184201607203154@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20261227T130000Z
+DTEND:20261227T150000Z
+SUMMARY:I B4roni Rampanti
+LOCATION:Senso Unico Olbia\, Viale Aldo Moro 130\, Olbia
+DESCRIPTION:✨ Grazie! ✨ Un dicembre di musica\, pranzi e festa per i 
+ 10 anni di Senso Unico. Grazie a tutti voi che avete partecipato\, agli 
+ artisti che ci hanno regalato la loro musica e a chi ha autorizzato e re
+ so possibili gli…\n\nhttps://www.instagram.com/p/DhYk7u0jkqP/\n\nDa Ka
+ iros: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:I B4roni Rampanti
+END:VALARM
+END:VEVENT
+END:VCALENDAR

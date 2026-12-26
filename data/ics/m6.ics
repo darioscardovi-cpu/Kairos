@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7877090203491428511@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20261228T170000Z
+DTEND:20261228T190000Z
+SUMMARY:Himys
+LOCATION:H.I.M.Y.S.\, Via Romana\, 44\, 07026 Olbia SS\, Olbia
+DESCRIPTION:Comunicazione a tutti i passeggeri. Niente cinture\, atterria
+ mo sul morbido.\n\nhttps://www.instagram.com/p/DhNhgwSo_ej/\n\nDa Kairos
+ : https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Himys
+END:VALARM
+END:VEVENT
+END:VCALENDAR

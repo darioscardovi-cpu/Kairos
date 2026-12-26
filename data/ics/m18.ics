@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:9094415522180326034@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20270115T200000Z
+DTEND:20270115T220000Z
+SUMMARY:Geografie Mistiche - Mario Tozzi ed Enzo Favata
+LOCATION:Cine/Teatro Olbia
+DESCRIPTION:Un viaggio tra scienza\, musica\, miti e misteri della storia
+  dell’umanità. È questo il filo conduttore di “Geografie Mistiche
+ ” \, lo spettacolo che vedrà protagonisti Mario Tozzi ed Enzo Favata 
+ \, in programma giovedì 15 gennaio alle ore 21 al Cine/Teatro Olbia .\n
+ \nhttps://www.galluraoggi.it/eventi-gallura/geografie-mistiche-mario-toz
+ zi-enzo-favata-olbia-23-dicembre-2026/\n\nDa Kairos: https://kairosolbia
+ .it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Geografie Mistiche - Mario Tozzi ed Enzo Favata
+END:VALARM
+END:VEVENT
+END:VCALENDAR

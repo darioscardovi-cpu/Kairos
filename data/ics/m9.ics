@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3004227803744327828@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Capodanno 2027 Numen
+LOCATION:Numen Experience\, SS 125 Orientale Sarda\, 46\, 07026 Olbia OT\
+ , Olbia
+DESCRIPTION:Una notte da vivere\, emozioni da condividere e brindisi da r
+ icordare. ✨ Il nuovo anno merita di iniziare nel modo giusto. 31.12 
+ — New Year’s Eve at NUMEN. Sushi\, cocktails & music. 🥂❤\n\nhtt
+ ps://www.instagram.com/p/DhSTkRaISBc/\n\nDa Kairos: https://kairosolbia.
+ it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Capodanno 2027 Numen
+END:VALARM
+END:VEVENT
+END:VCALENDAR

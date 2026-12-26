@@ -1,0 +1,39 @@
+/* Kairos · filtri.css (26/12): i riquadri Categoria e Genere e la finestra dal basso (filtri.js). */
+html { --filtri: 1; }
+nav.filters.fz { display: block; position: relative; z-index: 6; overflow: visible; -webkit-mask-image: none; mask-image: none; padding: 12px 20px 8px; }
+.fz-riga { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.fz-riga.una { grid-template-columns: minmax(0, 1fr); }
+.fz-p { display: flex; min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); }
+.fz-p.su { border-color: var(--text); }
+.fz-p.on { background: var(--text); border-color: var(--text); color: var(--bg); }
+.fz button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fz-b { flex: 1; min-width: 0; min-height: 52px; padding: 6px 12px 6px 14px !important; display: flex; align-items: center; gap: 8px; text-align: left; border-radius: 16px; }
+.fz-v { flex: 1; min-width: 0; font: 700 16px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; }
+.fz-v small { display: block; margin-bottom: 2px; font: 500 12px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; color: var(--muted); }
+.fz-p.on small { color: inherit; opacity: .75; }
+.fz-s { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fz-giu, .fz-ic { flex: none; display: flex; }
+.su .fz-giu { transform: rotate(180deg); }
+.fz-x { flex: none; width: 44px; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 16px; }
+html.fz-ferma { overflow: hidden; }
+.fz-velo { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .55); animation: fz-velo .18s ease-out; }
+.fz-foglio { width: 100%; max-width: 560px; max-height: 82vh; overflow-y: auto; overscroll-behavior: contain; padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px)); border-radius: 26px 26px 0 0; background: var(--card); color: var(--text); position: relative; animation: fz-su .24s cubic-bezier(.2, .8, .2, 1); transition: transform .16s ease-out; }
+.fz-foglio::before { content: ""; position: absolute; top: 9px; left: 50%; width: 42px; height: 5px; margin-left: -21px; border-radius: 9px; background: var(--muted); opacity: .5; }
+html[data-tema="chiaro"] .fz-foglio { background: #fff; }
+@keyframes fz-velo { from { opacity: 0; } }
+@keyframes fz-su { from { transform: translateY(60%); } }
+.fz-velo.fermo, .fz-velo.fermo .fz-foglio { animation: none; }
+.fz-testa { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.fz-testa h2 { margin: 0; font: 800 22px/1.15 "Kairos Inter", Inter, system-ui, sans-serif; }
+.fz-foglio button { font: inherit; color: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fz-chiudi { width: 44px; height: 44px; margin-right: -10px; display: flex; align-items: center; justify-content: center; background: none; border-radius: 50%; }
+.fz-griglia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.fz-o { min-height: 60px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; border-radius: 16px; background: var(--card-2) !important; text-align: left; }
+.fz-foglio .fz-n { flex: 1; min-width: 0; font: 700 15px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; }
+.fz-foglio .fz-q { font: 500 15px/1 "Kairos Inter", Inter, system-ui, sans-serif; color: var(--muted); }
+.fz-foglio .fz-o[aria-pressed="true"] { background: var(--text) !important; color: var(--bg); }
+.fz-foglio .fz-o[aria-pressed="true"] .fz-q { color: inherit; opacity: .75; }
+.fz-foglio .fz-o:disabled { opacity: .4; cursor: default; }
+@media (min-width: 700px) { .fz-riga { max-width: 460px; } }
+@media (prefers-reduced-motion: reduce) { .fz-velo, .fz-foglio { animation: none; } }
+@media (max-width: 350px) { .fz-o { padding: 8px 10px; gap: 7px; } .fz-foglio .fz-n { font-size: 14px; } }

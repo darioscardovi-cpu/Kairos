@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Note legali · Kairos</title>
+  <meta name="description" content="Chi gestisce Kairos, da dove vengono gli eventi, immagini e mappe.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="favicon.ico?v=6" sizes="any">
+  <link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=102">
+  <script src="tema.js?v=1"></script>
+  <style>
+    .lg { padding: 8px 20px 32px; display: flex; flex-direction: column; gap: 14px; max-width: 640px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+    .lg-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lg-lang { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .lg h1 { margin: 6px 0 0; font-size: 26px; }
+    .lg h2 { margin: 10px 0 0; font-size: 17px; }
+    .lg p, .lg li { margin: 0; font-size: 15px; line-height: 1.55; color: #D0D0D0; }
+    .lg ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .lg a { color: var(--accent-testo); }
+    .lg .lg-upd { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .lg .lg-back { font-size: 14px; font-weight: 700; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="lg">
+      <div class="lg-top">
+        <a class="brand" href="./" aria-label="Kairos"><span class="k-icon" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path fill="#F5F5F5" d="M108.4 370.592H174.96V315.232L203.92 279.712L258.32 370.592H334.48L246.8 234.592L330 132.192H253.04L205.68 193.472C195.44 206.752 185.2 219.872 174.96 233.152V132.192H108.4Z"/><circle class="k-dot" cx="394.2" cy="338.4" r="43.5" fill="#F26B3A"/></svg></span></a>
+        <a class="lg-lang" id="lg-switch" href="?lang=en">English</a>
+      </div>
+      <article lang="it" id="lg-it">
+        <h1>Note legali</h1>
+        <p>Kairos – kairosolbia.it è gestito da Dario Scardovi, Olbia (SS). Email: <a href="mailto:info@kairosolbia.it">info@kairosolbia.it</a>.</p>
+        <h2>Eventi</h2>
+        <p>Gli eventi provengono da fonti pubbliche e dai locali: verifica sempre data e orario con l'organizzatore.</p>
+        <h2>Immagini</h2>
+        <p>Le immagini appartengono ai locali e agli organizzatori e sono mostrate per segnalare l'evento. Sei il titolare dei diritti o sei ritratto? Scrivi a <a href="mailto:info@kairosolbia.it">info@kairosolbia.it</a>: le rimuoviamo subito.</p>
+        <h2>Mappe</h2>
+        <p>Mappe © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+        <p><a href="privacy.html">Privacy</a></p>
+        <p class="lg-upd">Ultimo aggiornamento: 9 dicembre 2026</p>
+        <a class="lg-back" href="./">← Torna agli eventi</a>
+      </article>
+      <article lang="en" id="lg-en" hidden>
+        <h1>Legal notice</h1>
+        <p>Kairos – kairosolbia.it is run by Dario Scardovi, Olbia (SS), Italy. Email: <a href="mailto:info@kairosolbia.it">info@kairosolbia.it</a>.</p>
+        <h2>Events</h2>
+        <p>Events come from public sources and from the venues: always check date and time with the organiser.</p>
+        <h2>Images</h2>
+        <p>Images belong to the venues and organisers and are shown to announce the event. Do you own the rights or appear in one? Write to <a href="mailto:info@kairosolbia.it">info@kairosolbia.it</a>: we will remove it right away.</p>
+        <h2>Maps</h2>
+        <p>Maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+        <p><a href="privacy.html?lang=en">Privacy</a></p>
+        <p class="lg-upd">Last updated: 9 December 2026</p>
+        <a class="lg-back" href="./">← Back to events</a>
+      </article>
+    </main>
+  </div>
+  <script>
+  (function () {
+    "use strict";
+    // Lingua: ?lang=en|it, poi quella scelta in Kairos (kairos-lang), poi quella del telefono.
+    var en = false;
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      var saved = localStorage.getItem("kairos-lang");
+      if (q === "en" || q === "it") en = q === "en";
+      else if (saved === "en" || saved === "it") en = saved === "en";
+      else en = !/^it/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "it");
+    } catch (err) { /* niente memoria del browser: italiano */ }
+    document.getElementById("lg-it").hidden = en;
+    document.getElementById("lg-en").hidden = !en;
+    document.documentElement.lang = en ? "en" : "it";
+    document.title = en ? 'Legal notice' + " · Kairos" : 'Note legali' + " · Kairos";
+    var sw = document.getElementById("lg-switch");
+    sw.textContent = en ? "Italiano" : "English";
+    sw.href = "?lang=" + (en ? "it" : "en");
+  })();
+  </script>
+  <script data-goatcounter="https://kairosolbia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

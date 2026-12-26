@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:3584691506055523356@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Cena di San Silvestro
+LOCATION:Tetto Rosso\, Via della Tramontana 5\, Pittulongu
+DESCRIPTION:L’ultimo brindisi dell’anno\, insieme. ✨ Il 31 dicembre
+  vi aspettiamo al Tetto Rosso per la cena di San Silvestro. Un menù che
+  intreccia sapori di mare e di terra\, da gustare con la compagnia giust
+ a\, aspettando il nuovo…\n\nhttps://www.instagram.com/p/Dg9q6hoiP_b/\n
+ \nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Cena di San Silvestro
+END:VALARM
+END:VEVENT
+END:VCALENDAR

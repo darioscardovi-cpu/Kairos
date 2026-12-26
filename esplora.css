@@ -1,0 +1,15 @@
+/* Kairos · esplora.css (25/12): «Esplora Olbia e dintorni», la riga in fondo alla Home che apre le pagine per zona e genere.
+   È un <details> scritto in index.html: funziona senza JavaScript e i link restano nella pagina per Google e per le AI.
+   Senza questo file la riga si apre lo stesso, con lo stile semplice del browser. */
+.esplora { margin: 4px 0 2px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.esplora summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border-radius: 16px; cursor: pointer; color: var(--text); font-size: 16px; font-weight: 700; line-height: 1.25; -webkit-tap-highlight-color: transparent; }
+.esplora summary::-webkit-details-marker { display: none; }
+.esplora summary svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.esplora-pin { color: #F26B3A; }
+html[data-tema="chiaro"] .esplora-pin { color: #B5461C; }
+.esplora-fr { margin-left: auto; color: var(--muted); transition: transform .2s; }
+.esplora[open] .esplora-fr { transform: rotate(180deg); }
+.esplora-link { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 14px 16px; }
+.esplora-link a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
+.esplora summary:focus-visible, .esplora-link a:focus-visible { outline: 2px solid #F26B3A; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .esplora-fr { transition: none; } }

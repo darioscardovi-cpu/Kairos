@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6412730831298191711@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20261226T203000Z
+DTEND:20261226T223000Z
+SUMMARY:Carlo Addis & La Sua Band
+LOCATION:Planet Cafè Olbia\, Olbia
+DESCRIPTION:🎄🔥 AFTER CHRISTMAS – PLANET CAFÈ! 🔥🎄 Il Natale
+  è passato\, ma la festa continua! ❤️🎶 📅 SABATO 26 DICEMBRE 
+ 🎤 Live Music by CARLO ADDIS & LA SUA BAND 🎧 Special Guest DJ DE LA
+ ITH 🕤 Start ore 21:30 🎟️ INGRESSO LIBERO! Una…\n\nhttps://www.
+ instagram.com/p/DhTF42sR3Ur/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Carlo Addis & La Sua Band
+END:VALARM
+END:VEVENT
+END:VCALENDAR

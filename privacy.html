@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy · Kairos</title>
+  <meta name="description" content="Come Kairos tratta i tuoi dati: prenotazioni, gruppi, statistiche senza cookie.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="favicon.ico?v=6" sizes="any">
+  <link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=102">
+  <script src="tema.js?v=1"></script>
+  <style>
+    .lg { padding: 8px 20px 32px; display: flex; flex-direction: column; gap: 14px; max-width: 640px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+    .lg-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lg-lang { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .lg h1 { margin: 6px 0 0; font-size: 26px; }
+    .lg h2 { margin: 10px 0 0; font-size: 17px; }
+    .lg p, .lg li { margin: 0; font-size: 15px; line-height: 1.55; color: #D0D0D0; }
+    .lg ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .lg a { color: var(--accent-testo); }
+    .lg .lg-upd { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .lg .lg-back { font-size: 14px; font-weight: 700; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="lg">
+      <div class="lg-top">
+        <a class="brand" href="./" aria-label="Kairos"><span class="k-icon" aria-hidden="true"><svg viewBox="0 0 512 512" focusable="false"><path fill="#F5F5F5" d="M108.4 370.592H174.96V315.232L203.92 279.712L258.32 370.592H334.48L246.8 234.592L330 132.192H253.04L205.68 193.472C195.44 206.752 185.2 219.872 174.96 233.152V132.192H108.4Z"/><circle class="k-dot" cx="394.2" cy="338.4" r="43.5" fill="#F26B3A"/></svg></span></a>
+        <a class="lg-lang" id="lg-switch" href="?lang=en">English</a>
+      </div>
+      <article lang="it" id="lg-it">
+        <h1>Privacy</h1>
+        <p>Come Kairos tratta i tuoi dati, in breve.</p>
+        <h2>Chi tratta i tuoi dati</h2>
+        <p>Dario Scardovi, Olbia (SS), <a href="mailto:info@kairosolbia.it">info@kairosolbia.it</a> («Kairos»). Il locale a cui mandi una prenotazione diventa a sua volta titolare dei tuoi dati per gestire la prenotazione.</p>
+        <h2>Prenotazioni: quali dati</h2>
+        <p>Nome, telefono, numero di persone, serata, orario e la nota che scrivi. Poi la risposta del locale e se sei arrivato.</p>
+        <h2>Perché</h2>
+        <ul>
+          <li>Inoltrare la richiesta al locale e permettergli di confermarla. Base: la tua richiesta.</li>
+          <li>Prevenire prenotazioni false, bloccando i numeri segnalati. Base: interesse legittimo.</li>
+        </ul>
+        <h2>Chi li vede</h2>
+        <p>Il locale che hai scelto e Kairos. Inoltre i fornitori tecnici che fanno funzionare il servizio: Supabase (database, nell'Unione europea, Irlanda), Railway e n8n (invio dei messaggi), GitHub Pages (sito), GoatCounter (statistiche senza cookie), Google (fogli con le correzioni alle serate, letti all'apertura), Gmail e WhatsApp (avvisi al locale e a te), con garanzie adeguate in caso di trasferimento fuori UE.</p>
+        <h2>Per quanto tempo</h2>
+        <p>12 mesi, poi vengono cancellati.</p>
+        <h2>«Le mie serate» e i gruppi «Ci andiamo?»</h2>
+        <ul>
+          <li>«Vicino a me», in «Dove» e sulla mappa: la posizione si usa solo se tocchi il tasto e dai il permesso. Serve a mettere per prime le serate più vicine, il calcolo si fa sul tuo telefono: Kairos non la riceve e non la conserva.</li>
+          <li>Le serate che salvi restano solo sul tuo telefono (memoria del browser). Se accetti il promemoria, Kairos riceve titolo, giorno, ora e luogo della serata salvata, insieme all'indirizzo tecnico per la notifica, senza nome né numero; li cancella due giorni dopo la serata. Se togli il cuore, il promemoria si cancella subito.</li>
+          <li>«Com'era?»: il giorno dopo una serata salvata, l'app ti chiede com'era (da 1 a 5 stelle, o «Non ci sono andato»). Il tuo gusto resta solo sul tuo telefono: serve a proporti le serate in «Per te», e lo puoi azzerare quando vuoi. Kairos riceve solo la serata e il voto, senza nome né numero, con un codice a caso che serve a non contare due volte la stessa risposta. I locali vedono solo somme di più risposte, mai una risposta sola. Le risposte si cancellano dopo 24 mesi.</li>
+          <li>Nei gruppi «Ci andiamo?» Kairos riceve il nome che scrivi, la tua risposta (Ci sono / Forse / No), i dati della serata e un codice a caso del tuo telefono. Il gruppo lo vede solo chi ha il link; i locali vedono solo i totali. Si cancella tre settimane dopo la serata.</li>
+          <li>Se attivi le notifiche, Kairos riceve dal browser l'indirizzo tecnico per mandartele; lo usa solo per quell'avviso.</li>
+        </ul>
+        <h2>Statistiche</h2>
+        <p>Usiamo GoatCounter: niente cookie e niente dati personali, solo conteggi aggregati (per esempio quante volte è stata aperta una serata). Se l'app dà un errore sul tuo telefono, salviamo su Supabase cosa si è rotto, il tipo di telefono e di browser (per esempio «iPhone, Safari»), la versione dell'app e l'ora, e quanto ci ha messo la pagina ad aprirsi: niente nome, niente numero, niente indirizzo IP. Serve solo a correggere l'app e si cancella dopo 30 giorni.</p>
+        <h2>Numeri segnalati</h2>
+        <p>Se un locale segnala una prenotazione come falsa, il numero di telefono viene bloccato per 12 mesi.</p>
+        <h2>I tuoi diritti</h2>
+        <p>Puoi chiedere accesso, rettifica e cancellazione dei tuoi dati e opporti al trattamento; puoi anche presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>). Scrivi a <a href="mailto:info@kairosolbia.it">info@kairosolbia.it</a>.</p>
+        <p><a href="note-legali.html">Note legali</a></p>
+        <p class="lg-upd">Ultimo aggiornamento: 26 dicembre 2026</p>
+        <a class="lg-back" href="./">← Torna agli eventi</a>
+      </article>
+      <article lang="en" id="lg-en" hidden>
+        <h1>Privacy</h1>
+        <p>How Kairos handles your data, in short.</p>
+        <h2>Who handles your data</h2>
+        <p>Dario Scardovi, Olbia (SS), Italy, <a href="mailto:info@kairosolbia.it">info@kairosolbia.it</a> ("Kairos"). The venue you send a booking to also becomes a controller of your data, to manage your booking.</p>
+        <h2>Bookings: which data</h2>
+        <p>Name, phone, number of people, night, time and the note you write. Then the venue's answer and whether you arrived.</p>
+        <h2>Why</h2>
+        <ul>
+          <li>To pass your request to the venue and let it confirm. Basis: your request.</li>
+          <li>To prevent fake bookings, by blocking reported numbers. Basis: legitimate interest.</li>
+        </ul>
+        <h2>Who sees them</h2>
+        <p>The venue you chose and Kairos. Also the technical providers that run the service: Supabase (database, in the European Union, Ireland), Railway and n8n (sending messages), GitHub Pages (website), GoatCounter (cookie-free statistics), Google (sheets with event corrections, read when the app opens), Gmail and WhatsApp (notices to the venue and to you), with adequate safeguards in case of transfer outside the EU.</p>
+        <h2>How long</h2>
+        <p>12 months, then they are deleted.</p>
+        <h2>"My nights" and "Who's in?" groups</h2>
+        <ul>
+          <li>The nights you save stay only on your phone (browser storage). If you accept the reminder, Kairos receives the title, day, time and place of the saved night, together with the technical address for the notification, with no name or number; they are deleted two days after the night. If you remove the heart, the reminder is deleted at once.</li>
+          <li>"How was it?": the day after a saved night, the app asks how it was (1 to 5 stars, or "I didn't go"). Your taste stays only on your phone: it is used to suggest nights in "For you", and you can reset it at any time. Kairos only receives the night and the rating, with no name or number, plus a random code used only to avoid counting the same answer twice. Venues only see totals of several answers, never a single answer. Answers are deleted after 24 months.</li>
+          <li>"Near me", in "Where" and on the map: your position is used only if you tap the button and give permission. It puts the closest nights first and is worked out on your phone: Kairos does not receive it or keep it.</li>
+          <li>In "Who's in?" groups Kairos receives the name you write, your answer (I'm in / Maybe / Out), the details of the night and a random code from your phone. Only people with the link can see the group; venues only see totals. It is deleted three weeks after the night.</li>
+          <li>If you turn on notifications, your browser gives Kairos a technical address to send them to; it is used only for that notice.</li>
+        </ul>
+        <h2>Statistics</h2>
+        <p>We use GoatCounter: no cookies and no personal data, only aggregate counts (for example how many times a night was opened). If the app has an error on your phone, we save in Supabase what broke, the type of phone and browser (for example "iPhone, Safari"), the app version and the time, and how long the page took to open: no name, no number, no IP address. It is used only to fix the app and is deleted after 30 days.</p>
+        <h2>Reported numbers</h2>
+        <p>If a venue reports a booking as fake, the phone number is blocked for 12 months.</p>
+        <h2>Your rights</h2>
+        <p>You can ask for access to, correction and deletion of your data and object to its use; you can also complain to the Italian data protection authority, the Garante (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>). Write to <a href="mailto:info@kairosolbia.it">info@kairosolbia.it</a>.</p>
+        <p><a href="note-legali.html?lang=en">Legal notice</a></p>
+        <p class="lg-upd">Last updated: 26 December 2026</p>
+        <a class="lg-back" href="./">← Back to events</a>
+      </article>
+    </main>
+  </div>
+  <script>
+  (function () {
+    "use strict";
+    // Lingua: ?lang=en|it, poi quella scelta in Kairos (kairos-lang), poi quella del telefono.
+    var en = false;
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      var saved = localStorage.getItem("kairos-lang");
+      if (q === "en" || q === "it") en = q === "en";
+      else if (saved === "en" || saved === "it") en = saved === "en";
+      else en = !/^it/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "it");
+    } catch (err) { /* niente memoria del browser: italiano */ }
+    document.getElementById("lg-it").hidden = en;
+    document.getElementById("lg-en").hidden = !en;
+    document.documentElement.lang = en ? "en" : "it";
+    document.title = en ? 'Privacy' + " · Kairos" : 'Privacy' + " · Kairos";
+    var sw = document.getElementById("lg-switch");
+    sw.textContent = en ? "Italiano" : "English";
+    sw.href = "?lang=" + (en ? "it" : "en");
+  })();
+  </script>
+  <script data-goatcounter="https://kairosolbia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

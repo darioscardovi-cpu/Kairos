@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4301035470501869410@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20270114T160000Z
+DTEND:20270114T180000Z
+SUMMARY:Tè Letterario: libri e idee con Annie Ernaux ed Emanuele Trevi
+LOCATION:Biblioteca Civica Simpliciana\, Olbia
+DESCRIPTION:Giovedì 14 gennaio 2027 alle 17\, un nuovo incontro del prog
+ etto “Sul filo del discorso”\, promosso dall’Associazione Amici de
+ lla Biblioteca Simpliciana. Al centro dell’appuntamento le opere di An
+ nie Ernaux ed Emanuele Trevi. Un libro\, una tazza di tè e tante idee d
+ a condividere. È\n\nhttps://www.galluraoggi.it/eventi-gallura/olbia-te-
+ letterario-appuntamento-15-dicembre-2026/\n\nDa Kairos: https://kairosol
+ bia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Tè Letterario: libri e idee con Annie Ernaux ed Emanuele Tre
+ vi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

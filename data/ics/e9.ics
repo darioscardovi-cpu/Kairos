@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7867494951471867109@kairosolbia.it
+DTSTAMP:20261226T180832Z
+DTSTART:20261226T220000Z
+DTEND:20261227T000000Z
+SUMMARY:Nanni Gaias & I Groovidi
+LOCATION:Devil Kiss Rock Club\, Via Luigi Galvani 56\, Olbia
+DESCRIPTION:Sabato 26 Dicembre dalle ore 23:00 Live set con: • @nanniga
+ ias & I Groovidi • • @fallingdrome •\n\nhttps://www.instagram.com/
+ p/DhSeDsOM4iY/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Nanni Gaias & I Groovidi
+END:VALARM
+END:VEVENT
+END:VCALENDAR

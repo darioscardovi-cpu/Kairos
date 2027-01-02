@@ -1,0 +1,18 @@
+/* «Condividi» accanto a ogni giorno (giorno.js, 23/12). Il titolo del giorno resta in cima mentre si scorre. */
+.mo-day-sec .mo-day-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 3; margin: 0 20px 4px; padding: 12px 0 8px; background: var(--bg); border-top: 3px solid var(--text); }
+.mo-day-sec .mo-day-head h2 { position: static; margin: 0; padding: 0; min-width: 0; }
+/* Il numero grande del giorno (27/12). Il tasto Condividi qui è solo l'icona. */
+.mo-day-sec + .mo-day-sec { margin-top: 26px; }
+.mo-day-sec .mo-day-head h2.gn { display: flex; align-items: center; gap: 14px; }
+.gn-n { flex: none; font: 900 60px/.86 "Kairos Display", "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.gn-t { min-width: 0; }
+.gn-t b { display: block; font: 800 23px/1.15 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: -.02em; }
+.gn-t small { display: block; font: 500 15px/1.4 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: 0; color: var(--muted); }
+.mo-day-head .mo-share { width: 44px; margin-right: -10px; padding: 0; justify-content: center; font-size: 0; }
+.mo-day-head .mo-share svg { width: 21px; height: 21px; }
+.mo-share { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--text); font: 700 14px/1 "Kairos Inter", Inter, system-ui, sans-serif; cursor: pointer; }
+.mo-share svg { color: var(--accent-testo); }
+html[data-tema="chiaro"] .mo-share svg { color: #B5461C; }
+/* Home, giorni dopo oggi: il numero di serate a sinistra, il tasto a destra. */
+.next-share { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -10px -12px -8px 0; }
+.next-share small { font-size: 12px; font-weight: 600; color: var(--muted); }

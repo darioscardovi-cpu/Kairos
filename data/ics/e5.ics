@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:5087477244236991655@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270102T200000Z
+DTEND:20270102T220000Z
+SUMMARY:75 Live Band
+LOCATION:Nordest Olbia\, Viale Aldo Moro 183\, 07026 Olbia\, Olbia
+DESCRIPTION:​Si riparte subito con il piede giusto: sabato 2 gennaio da
+ lle ore 21:00\, sul palco del Nord Est arrivano i 75 Live Band. 🎶✨ 
+ ​Una serata di musica dal vivo ad alta energia\, atmosfera curata e st
+ ile Quiet Luxury per…\n\nhttps://www.instagram.com/p/DhnAsH7RJvb/\n\nD
+ a Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:75 Live Band
+END:VALARM
+END:VEVENT
+END:VCALENDAR

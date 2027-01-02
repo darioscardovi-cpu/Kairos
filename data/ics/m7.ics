@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:8603873509221805522@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Rovelli Dinner Show
+LOCATION:Art Academy Olbia\, Via delle Terme 1\, Olbia
+DESCRIPTION:ROVELLI DINNER SHOW 🎸 GIOVEDÌ 07 GENNAIO Prenota il tuo t
+ avolo al 📲 3929985724 Art Academy Ristorantino | Churrascaria | Cockt
+ ail Bar Info 📲 3929985724 📍Via delle Terme 1\, Olbia\n\nhttps://ww
+ w.instagram.com/p/DhsC9CzNtyn/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Rovelli Dinner Show
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:6556823049679885242@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270102T220000Z
+DTEND:20270103T000000Z
+SUMMARY:Jolly Roger
+LOCATION:Devil Kiss Rock Club\, Via Luigi Galvani 56\, Olbia
+DESCRIPTION:Sabato 2 Gennaio 2027 dalle ore 23:00 Live Set con: • @joll
+ y_roger_olbia •\n\nhttps://www.instagram.com/p/DhixkzEIegC/\n\nDa Kair
+ os: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Jolly Roger
+END:VALARM
+END:VEVENT
+END:VCALENDAR

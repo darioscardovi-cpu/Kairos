@@ -1,0 +1,181 @@
+{
+ "locali": {
+  "_bebopclub": {
+   "file": "_bebopclub-673bea7e.webp",
+   "hash": "673bea7e",
+   "indirizzo": "Via Roma 11",
+   "lat": 40.920586,
+   "lon": 9.498902,
+   "nome": "Bebop Club",
+   "paese": "Olbia",
+   "quartiere": "Centro storico",
+   "stato": "ok"
+  },
+  "archivio_mariocervo": {
+   "file": null,
+   "hash": "2504260b",
+   "indirizzo": "Via Grazia Deledda 26",
+   "lat": null,
+   "lon": null,
+   "nome": "Archivio Mario Cervo",
+   "paese": "Olbia",
+   "quartiere": "",
+   "stato": "incerto"
+  },
+  "art_academy_olbia": {
+   "file": "art_academy_olbia-6a8ed2aa.webp",
+   "hash": "6a8ed2aa",
+   "indirizzo": "Via delle Terme 1",
+   "lat": 40.923924,
+   "lon": 9.503367,
+   "nome": "Art Academy Olbia",
+   "paese": "Olbia",
+   "quartiere": "Centro storico",
+   "stato": "ok"
+  },
+  "avenue_friends_olbia": {
+   "file": "avenue_friends_olbia-acbac28f.webp",
+   "hash": "acbac28f",
+   "indirizzo": "Viale Aldo Moro 203",
+   "lat": 40.937115,
+   "lon": 9.49794,
+   "nome": "Avenue Friends Olbia",
+   "paese": "Olbia",
+   "quartiere": "Quartiere Ospedale",
+   "stato": "ok"
+  },
+  "caffegregorio": {
+   "file": "caffegregorio-1f6b5f32.webp",
+   "hash": "1f6b5f32",
+   "indirizzo": "Via Principe Umberto",
+   "lat": 40.922688,
+   "lon": 9.504688,
+   "nome": "Caffè Gregorio",
+   "paese": "Olbia",
+   "quartiere": "",
+   "stato": "a_mano"
+  },
+  "coquito_olbia": {
+   "file": "coquito_olbia-d9c14b24.webp",
+   "hash": "d9c14b24",
+   "indirizzo": "Via Porto Romano 1",
+   "lat": 40.925843,
+   "lon": 9.500979,
+   "nome": "Coquito Olbia",
+   "paese": "Olbia",
+   "quartiere": "Centro storico",
+   "stato": "ok"
+  },
+  "devilkissrockclub": {
+   "file": "devilkissrockclub-d13341c2.webp",
+   "hash": "d13341c2",
+   "indirizzo": "Via Luigi Galvani 56",
+   "lat": 40.929579,
+   "lon": 9.498471,
+   "nome": "Devil Kiss Rock Club",
+   "paese": "Olbia",
+   "quartiere": "San Simplicio",
+   "stato": "ok"
+  },
+  "h.i.m.y.s": {
+   "file": "h-i-m-y-s-91b11a12.webp",
+   "hash": "91b11a12",
+   "indirizzo": "Via Romana 44",
+   "lat": 40.923349,
+   "lon": 9.5021,
+   "nome": "H.I.M.Y.S.",
+   "paese": "Olbia",
+   "quartiere": "Centro storico",
+   "stato": "ok"
+  },
+  "harrysolbia": {
+   "file": "harrysolbia-0ee1b4b1.webp",
+   "hash": "0ee1b4b1",
+   "indirizzo": "Viale Aldo Moro 82",
+   "lat": 40.93412,
+   "lon": 9.498926,
+   "nome": "Harry's",
+   "paese": "Olbia",
+   "quartiere": "Quartiere Ospedale",
+   "stato": "ok"
+  },
+  "nordestolbia": {
+   "file": "nordestolbia-3c452334.webp",
+   "hash": "3c452334",
+   "indirizzo": "Viale Aldo Moro 183",
+   "lat": 40.936653,
+   "lon": 9.498048,
+   "nome": "Nordest Olbia",
+   "paese": "Olbia",
+   "quartiere": "Quartiere Ospedale",
+   "stato": "ok"
+  },
+  "numen_experience": {
+   "file": "numen_experience-5909e780.webp",
+   "hash": "5909e780",
+   "indirizzo": "SS 125 Orientale Sarda 46",
+   "lat": 40.907563,
+   "lon": 9.526938,
+   "nome": "Numen Experience",
+   "paese": "Olbia",
+   "quartiere": "",
+   "stato": "a_mano"
+  },
+  "pasciadiscoolbia": {
+   "file": "pasciadiscoolbia-c4f7117d.webp",
+   "hash": "c4f7117d",
+   "indirizzo": "Via Catello Piro 2",
+   "lat": 40.923545,
+   "lon": 9.503386,
+   "nome": "Pascia Disco",
+   "paese": "Olbia",
+   "quartiere": "Centro storico",
+   "stato": "ok"
+  },
+  "pineta.portorotondo": {
+   "file": "pineta-portorotondo-6a1b681d.webp",
+   "hash": "6a1b681d",
+   "indirizzo": "Viale Rudalza 1",
+   "lat": 40.999563,
+   "lon": 9.532063,
+   "nome": "Pineta",
+   "paese": "Porto Rotondo",
+   "quartiere": "Porto Rotondo",
+   "stato": "a_mano"
+  },
+  "sensounicolbia": {
+   "file": "sensounicolbia-fb405400.webp",
+   "hash": "fb405400",
+   "indirizzo": "Viale Aldo Moro 130",
+   "lat": 40.935827,
+   "lon": 9.49852,
+   "nome": "Senso Unico Olbia",
+   "paese": "Olbia",
+   "quartiere": "Quartiere Ospedale",
+   "stato": "ok"
+  },
+  "tr_tetto_rosso": {
+   "file": "tr_tetto_rosso-b078544d.webp",
+   "hash": "b078544d",
+   "indirizzo": "Via della Tramontana 5",
+   "lat": 40.940188,
+   "lon": 9.567188,
+   "nome": "Tetto Rosso",
+   "paese": "Pittulongu",
+   "quartiere": "Pittulongu",
+   "stato": "a_mano"
+  },
+  "velvetolbia": {
+   "file": "numen_experience-5909e780.webp",
+   "hash": "5909e780",
+   "indirizzo": "SS 125 Orientale Sarda 46",
+   "lat": 40.907563,
+   "lon": 9.526938,
+   "nome": "Velvet by Numen",
+   "paese": "Olbia",
+   "quartiere": "",
+   "stato": "a_mano"
+  }
+ },
+ "v": 1
+}

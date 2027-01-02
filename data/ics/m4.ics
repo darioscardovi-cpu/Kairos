@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:91653050195323958@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270105T210000Z
+DTEND:20270105T230000Z
+SUMMARY:The Seventyfive Band
+LOCATION:Caffè Gregorio\, V. Principe Umberto\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Come suol dire.....last but not least....\n\nhttps://www.inst
+ agram.com/p/DhldIChC-_U/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:The Seventyfive Band
+END:VALARM
+END:VEVENT
+END:VCALENDAR

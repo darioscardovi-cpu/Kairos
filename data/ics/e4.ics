@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:630881106518402687@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270102T193000Z
+DTEND:20270102T213000Z
+SUMMARY:SIP & VIBE EN?GMA
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Anno nuovo\, buoni propositi. Ma non esageriamo 🍸 Il primo
+  sabato del 2027\, alla maniera del Coquito. SIP & VIBE | EN?GMA 📅 Sa
+ bato 2 gennaio 🕣 Dalle 20:30\n\nhttps://www.instagram.com/p/DhgnM8RRL
+ LT/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:SIP & VIBE EN?GMA
+END:VALARM
+END:VEVENT
+END:VCALENDAR

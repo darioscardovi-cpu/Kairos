@@ -1,0 +1,141 @@
+/* Kairos · club.css (25/12): serate come locandine (vedi club.js). Vale solo con html.club, che mette club.js:
+   senza uno dei due file resta la grafica di prima. Colori delle copertine per momento della serata.
+   Font: Gasoek One (SIL OFL 1.1, fonts/Gasoek-LICENSE.txt), con accenti e segni per i nomi delle serate. */
+@font-face { font-family: "Kairos Nomi"; src: url("fonts/Gasoek-Nomi.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root { --k-club: 1; --k-ap: #FF8A3D; --k-ni: #6FB2FF; --k-cl: #D184FF; --k-da: #FFC83D; --k-cu: #4FE0C8; }
+html[data-tema="chiaro"] { --k-ap: #B5461C; --k-ni: #1F5FCC; --k-cl: #8E24AA; --k-da: #8A5A00; --k-cu: #0B7268; }
+
+/* ---- Copertina: la locandina vera, o il nome della serata su colore ---- */
+/* Dal 26/12 (L2B): scura di sera e chiara di giorno, con una luce e le onde del colore del momento. */
+.k-cop { --onda: var(--k-ni); --luce: rgba(124,107,255,.46); --luce2: rgba(111,178,255,.3); --fondo: #161616;
+  position: relative; display: block; overflow: hidden; container-type: inline-size; aspect-ratio: 4 / 5; border-radius: 18px; color: var(--text);
+  background: radial-gradient(110% 75% at 100% 100%, var(--luce), transparent 78%), radial-gradient(80% 50% at 0 100%, var(--luce2), transparent 75%), var(--fondo); }
+html[data-tema="chiaro"] .k-cop { --fondo: #F1F1EF; }
+.k-cop.s-club { --onda: var(--k-cl); --luce: rgba(255,92,200,.42); --luce2: rgba(209,132,255,.3); }
+.k-cop.s-aperitivo { --onda: var(--k-ap); --luce: rgba(255,77,94,.42); --luce2: rgba(255,138,61,.3); }
+.k-cop.s-day { --onda: var(--k-da); --luce: rgba(255,154,61,.42); --luce2: rgba(255,200,61,.3); }
+.k-cop.s-cultura { --onda: var(--k-cu); --luce: rgba(56,187,245,.42); --luce2: rgba(79,224,200,.3); }
+.k-cop::before { content: ""; position: absolute; inset: 0; background: var(--onda);
+  -webkit-mask: url("img/onde-copertina.svg?v=2") 0 0 / 100% 100% no-repeat; mask: url("img/onde-copertina.svg?v=2") 0 0 / 100% 100% no-repeat; }
+.k-cop.vera::before { content: none; }
+/* In evidenza il testo sta su un velo scuro: copertina sempre scura. */
+html .k-hx > .k-cop { --fondo: #161616; color: #F5F5F5; }
+html[data-tema="chiaro"] .k-hx { --k-ap: #FF8A3D; --k-ni: #6FB2FF; --k-cl: #D184FF; --k-da: #FFC83D; --k-cu: #4FE0C8; }
+.k-cop.vera { background: #1C1C1C; }
+.k-cop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.k-nome { position: absolute; left: 7%; right: 5%; top: 50px; font: 400 26px/.95 "Kairos Nomi", "Kairos Display", Inter, system-ui, sans-serif; text-transform: uppercase; overflow-wrap: break-word; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; padding: .06em 0 .14em; }
+@supports (width: 1cqw) { .k-nome { top: max(46px, 17cqw); font-size: calc(var(--f) * 1cqw); } }
+/* iPhone fermi a iOS 15: la copertina non sa quanto è larga, si va con lo schermo. */
+@supports not (width: 1cqw) {
+  .k-nome { font-size: min(calc(var(--f) * .42vw), 58px); }
+  .club .k-tile:only-child .k-nome, .k-hx .k-nome, .k-sheet > .k-cop .k-nome { font-size: min(calc(var(--f) * .8vw), 110px); }
+}
+.k-cop.vera .k-nome, .k-cop.vera .k-bol { display: none; }
+.k-bol { position: absolute; left: 10px; top: 10px; max-width: calc(100% - 20px); padding: 0 10px; border-radius: 99px; background: #2C2C2C; color: #F5F5F5; font: 700 12px/26px "Kairos Inter", Inter, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- Griglia: le prime serate del giorno ---- */
+.club .k-griglia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+.club .card.ev.k-ev { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.club .card.ev.k-ev .ev-chev { display: none; }
+.club .card.ev.k-tile { flex-direction: column; align-items: stretch; gap: 10px; }
+.club .k-tile:only-child { grid-column: 1 / -1; }
+.club .k-tile:only-child .k-cop { aspect-ratio: 16 / 11; }
+.club .k-tile:only-child .k-cop::before { top: 50%; } /* larga: le onde restano sotto il nome */
+.club .k-tile .tags, .club .k-tile .k-cuore { display: none; }
+.club .k-tile .body { flex: none; gap: 3px; }
+/* Il nome si legge già sulla copertina: sotto non si ripete, ma resta per chi usa il lettore di schermo. */
+.club .card.ev.k-tile .k-cop.intero:not(.vera) ~ .body h3, .club .k-hx > .k-cop.intero:not(.vera) ~ .hx-in h2 { position: absolute; inset: 0; display: block; margin: 0; font-size: 0; line-height: 0; }
+.club .card.ev.k-tile .k-cop.intero:not(.vera) ~ .body h3 .ev-open, .club .k-hx > .k-cop.intero:not(.vera) ~ .hx-in h2 .ev-open { position: absolute; inset: 0; width: 100%; height: 100%; font-size: 0; }
+.club .card.ev.k-tile h3 { font: 400 16px/1.08 "Kairos Nomi", "Kairos Display", Inter, system-ui, sans-serif; letter-spacing: 0; text-transform: uppercase; overflow-wrap: break-word; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.club .card.ev.k-tile .where { white-space: normal; font-size: 13.500px; line-height: 1.35; }
+.club .card.ev.k-ev .ev-open::after { border-radius: 14px; }
+.club .card.ev.k-tile:active, .club .card.ev.k-riga:active { background: none; opacity: .8; }
+
+/* ---- Lista: le altre serate. Nome bianco, piccolo; il colore del momento va al locale (Dario, 26/12) ---- */
+.club .card.ev.k-riga { gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); }
+.club .k-riga .k-cop { display: none; }
+.club .k-riga .k-cop.vera { display: block; order: 2; flex: none; width: 60px; border-radius: 10px; }
+.club .k-riga .body { gap: 6px; }
+.club .card.ev.k-riga h3 { font: 400 18px/1.08 "Kairos Nomi", "Kairos Display", Inter, system-ui, sans-serif; font-size: max(14px, min(18px, calc(var(--w) * 1vw))); overflow-wrap: break-word; overflow-wrap: anywhere; letter-spacing: 0; text-transform: uppercase; color: var(--text); }
+.club .k-ev h3 .ev-open { text-transform: inherit; }
+.club .k-ev .k-dove { color: var(--k-ni); }
+.club .k-ev.s-club .k-dove { color: var(--k-cl); }
+.club .k-ev.s-aperitivo .k-dove { color: var(--k-ap); }
+.club .k-ev.s-day .k-dove { color: var(--k-da); }
+.club .k-ev.s-cultura .k-dove { color: var(--k-cu); }
+.club .card.ev.k-riga .where { font-size: 14px; font-weight: 600; white-space: normal; line-height: 1.35; }
+.club .k-cuore { order: 3; position: relative; z-index: 2; flex: none; width: 44px; height: 44px; margin-right: -10px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--text); cursor: pointer; }
+.club .k-cuore svg { width: 24px; height: 24px; }
+.club .k-cuore[aria-pressed="true"] { color: #FF5A6E; }
+html[data-tema="chiaro"].club .k-cuore[aria-pressed="true"] { color: #E0334A; }
+.club .k-cuore:focus-visible { outline: 2px solid var(--accent); border-radius: 50%; }
+.club .k-griglia + .k-righe { margin-top: 14px; }
+.club .mo-list .k-righe:first-child > :first-child, .club .next-day .next-share + .k-riga { border-top: 0; }
+.club .next-day { gap: 0; }
+.club .next-note { margin: 6px 0; }
+.club .k-oggi { margin: 4px 0 2px; font: 800 26px/1.15 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: -.03em; }
+.club .mo-day-sec h2, .club .next-head { font: 800 24px/1.15 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: -.03em; }
+.club .mo-day-sec .mo-list { padding-top: 6px; }
+
+.club .k-riga .tag.genre, .club .k-riga .tag.cena { border: 0; padding: 0; background: none; }
+
+/* ---- Filtri in una riga sola ---- */
+.club .filters.mood { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 12px 20px 8px; }
+.club .filters.mood::-webkit-scrollbar { display: none; }
+.club .mood .mood-h, .club .wk-days-h { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.club .mood .mood-grid, .club .mood .mood-genres { display: contents; }
+.club .mood .mood-grid .mood-t:nth-child(n), .club .mood .mood-genres .chip, .club .mood .k-tutte { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--text); font: 700 14px/1 "Kairos Inter", Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+.club .mood .mood-i { display: none; }
+.club .mood .mood-l { font: inherit; }
+.club .mood .mood-n, .club .mood .chip .n { font: 600 13px/1 "Kairos Inter", Inter, system-ui, sans-serif; color: var(--muted); }
+.club .mood button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.club .mood button[aria-pressed="true"] :is(.mood-n, .n, .mood-l, .g-ico) { color: inherit; }
+
+/* ---- Weekend: i giorni ---- */
+.club .wk-days { display: flex; gap: 10px; padding: 14px 20px 0; }
+.club .wk-day, .club .wk-day[aria-pressed="true"] { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: auto 1fr; justify-items: start; align-items: baseline; align-content: center; gap: 2px 6px; min-height: 64px; padding: 10px 14px; border: 1px solid var(--line); text-align: left; }
+.club .wk-day-w { font-size: 17px; font-weight: 800; letter-spacing: -.02em; text-transform: capitalize; color: inherit; }
+.club .wk-day-n { font: 800 17px/1.2 "Kairos Inter", Inter, system-ui, sans-serif; letter-spacing: -.02em; }
+.club .wk-day-c { grid-column: 1 / -1; }
+.club .wk-day-p { display: none; }
+.club .wk-day[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.club .wk-day[aria-pressed="true"] :is(.wk-day-w, .wk-day-c) { color: inherit; }
+.club .wk-days + .mo-filters { padding-top: 12px; }
+.club .month-view .wk-share { width: calc(100% - 40px); margin: 22px 20px 0; }
+
+/* ---- In evidenza: la copertina a tutta larghezza ---- */
+.club .hx.k-hx { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(118vw, 460px); border: 0; border-radius: 24px; overflow: hidden; background: #0A0A0A; }
+.club .k-hx > .k-cop { position: absolute; inset: 0; z-index: 0; aspect-ratio: auto; border-radius: 0; }
+.club .k-hx > .k-cop .k-bol { display: none; }
+.club .k-hx .hx-bg, .club .k-hx .hx-ph { display: none; }
+.club .k-hx .hx-in { position: static; display: block; padding: 90px 18px 8px; z-index: 1; background: linear-gradient(transparent, rgba(10,10,10,.82) 50%, rgba(10,10,10,.92)); }
+.club .k-hx .hx-in, .club .k-hx .hx-foot { position: relative; }
+.club .k-hx .hx-foot { z-index: 1; padding: 6px 18px 18px; background: rgba(10,10,10,.92); pointer-events: none; }
+.club .k-hx .hx-foot button, .club .k-hx .hx-foot a { pointer-events: auto; }
+.club .k-hx .hx-bd { gap: 5px; }
+.club .k-hx .hx-in, .club .k-hx .hx-bd { position: static; }
+.club .k-hx .hx-in > *, .club .k-hx .hx-in { isolation: auto; }
+.club .k-hx .hx-badge { position: absolute; left: 14px; top: 14px; z-index: 2; }
+.club .k-hx h2 { font-size: 26px; line-height: 1.08; }
+.club .k-hx .hx-where { color: #E5E5E5; }
+
+.club .natale { margin-top: 14px; }
+
+/* «Domani · Domenica 27 dicembre» su una riga, senza il punto da solo a fine riga. */
+.club .next-head { font-size: clamp(16px, 5.4vw, 22px); }
+
+/* ---- Pannello della serata: la copertina in alto, il tasto sempre in vista ---- */
+.club .ev-sheet.k-sheet { padding-top: 0; }
+.club .k-sheet .ev-grab { position: absolute; top: 0; left: 0; right: 0; z-index: 3; pointer-events: none; }
+.club .k-sheet .ev-grab .bk-handle { background: rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.club .k-sheet > .k-cop { --alt: min(104vw, 46vh, 460px); flex: none; aspect-ratio: auto; height: var(--alt); border-radius: 20px 20px 0 0; }
+.club .k-sheet > .k-cop.vera { cursor: zoom-in; }
+.club .k-sheet > .k-cop .k-bol { display: none; }
+/* Una sola serata: copertina larga e bassa, il nome sale un po' e resta staccato dal bordo. */
+@supports (width: 1cqw) { .club .k-tile:only-child .k-nome { top: 44px; font-size: calc(var(--f) * .92cqw); } }
+/* Schermi bassi o larghi: il nome segue anche l'altezza, così non esce dalla copertina. */
+@supports (width: 1cqw) { .club .k-sheet > .k-cop .k-nome { top: min(max(46px, 17cqw), calc(var(--alt) * .22)); font-size: calc(var(--f) * min(1cqw, var(--alt) / 70)); } }
+.club .k-sheet .ev-title { padding-right: 0; font-size: 30px; line-height: 1.06; letter-spacing: -.03em; }
+.club .k-sheet .ev-bd > .grp-box, .club .k-sheet .ev-bd > .ev-book { position: sticky; bottom: 0; z-index: 4; }
+.club .k-sheet .ev-bd > .grp-box { margin: 0 -20px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--card) 14px); }

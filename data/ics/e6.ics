@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:676106494518742496@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270102T200000Z
+DTEND:20270102T220000Z
+SUMMARY:Mr Leo Farina DJ
+LOCATION:Caffè Gregorio\, V. Principe Umberto\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Come suol dire.....last but not least....\n\nhttps://www.inst
+ agram.com/p/DhldIChC-_U/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Mr Leo Farina DJ
+END:VALARM
+END:VEVENT
+END:VCALENDAR

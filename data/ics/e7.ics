@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7489688339138939107@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270102T203000Z
+DTEND:20270102T223000Z
+SUMMARY:Rebecca Ginatempo & Paolo Corda con Paolo Carta Mantiglia
+LOCATION:Bebop Club\, Via Roma 11\, Olbia
+DESCRIPTION:Questa settimana al Bebop🎷 -Sabato 2 Gennaio: @rebeccagina
+ tempo & @paul_depaul con @carta.mantiglia -Martedì 5 Gennaio: @giovanni
+ delfonso -Sabato 9 Gennaio: Alden Duet ( @denisegueye_didi & @alainpatti
+ toni ) Scorri per…\n\nhttps://www.instagram.com/p/DhsKnmHDMxK/\n\nDa K
+ airos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Rebecca Ginatempo & Paolo Corda con Paolo Carta Mantiglia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

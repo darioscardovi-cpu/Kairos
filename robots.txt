@@ -1,0 +1,33 @@
+# Kairos Olbia · https://kairosolbia.it
+# I motori di ricerca e gli assistenti AI possono leggere Kairos per citarlo
+# e mandare le persone qui. L'addestramento delle AI sui nostri contenuti resta chiuso.
+User-agent: *
+Allow: /
+Disallow: /gestione.html
+Disallow: /prenotazione.html
+Disallow: /rispondi.html
+
+# Assistenti AI che cercano e citano le fonti nelle risposte: sì.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /gestione.html
+Disallow: /prenotazione.html
+Disallow: /rispondi.html
+
+# Addestramento delle AI sui nostri contenuti: no.
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Bytespider
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+Disallow: /
+
+Sitemap: https://kairosolbia.it/sitemap.xml

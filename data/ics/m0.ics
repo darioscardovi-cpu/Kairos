@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2640005104066254288@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270103T190000Z
+DTEND:20270103T210000Z
+SUMMARY:Carlo Addis Band
+LOCATION:Caffè Gregorio\, V. Principe Umberto\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Annetto che và.... Carletto che viene....\n\nhttps://www.ins
+ tagram.com/p/DhsD_hOo6Rk/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Carlo Addis Band
+END:VALARM
+END:VEVENT
+END:VCALENDAR

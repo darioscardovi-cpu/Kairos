@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:4779438779703011270@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270102T210000Z
+DTEND:20270102T230000Z
+SUMMARY:Karaoke con Andrea Sanna
+LOCATION:Planet Cafè Olbia\, Olbia
+DESCRIPTION:🎤✨ LA NOTTE SI ACCENDE AL PLANET CAFÈ! 🎶🔥 Prepara
+ ti a una serata tutta da cantare con Andrea Sanna e il suo Karaoke! 🎤
+  📅 Sabato 2 gennaio 🕙 Dalle ore 22:00 📍 PLANET CAFÈ – Viale 
+ Aldo Moro\, Olbia Prendi il microfono…\n\nhttps://www.instagram.com/p/
+ DhnDyy_K-tM/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Karaoke con Andrea Sanna
+END:VALARM
+END:VEVENT
+END:VCALENDAR

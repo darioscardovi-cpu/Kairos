@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2021879512692400990@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Napoléon\, il fantasma dell’Imperatore a teatro
+LOCATION:Cine/Teatro Olbia
+DESCRIPTION:La storia incontra il teatro e la dimensione fantastica in 
+ “Napoléon\, Il Fantasma dell’Imperatore” \, lo spettacolo in prog
+ ramma giovedì 29 gennaio al Cine/Teatro Olbia \, nell’ambito della st
+ agione teatrale promossa da CeDAC.\n\nhttps://www.galluraoggi.it/eventi-
+ gallura/napoleon-il-fantasma-dellimperatore-arriva-a-olbia-appuntamento-
+ a-teatro/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Napoléon\, il fantasma dell’Imperatore a teatro
+END:VALARM
+END:VEVENT
+END:VCALENDAR

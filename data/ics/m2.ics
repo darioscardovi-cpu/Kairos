@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:7802557385443391317@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270105T193000Z
+DTEND:20270105T213000Z
+SUMMARY:Sol y Luna | Fabio Even
+LOCATION:Coquito Olbia\, Via Porto Romano\, 1\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Le feste stanno per finire. Noi non abbiamo ancora finito 
+ 🍸 SOL y LUNA | FABIO EVEN 📅 Martedì 5 gennaio 🕣 Dalle 20:30\n\
+ nhttps://www.instagram.com/p/DhgnZezxHWo/\n\nDa Kairos: https://kairosol
+ bia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Sol y Luna | Fabio Even
+END:VALARM
+END:VEVENT
+END:VCALENDAR

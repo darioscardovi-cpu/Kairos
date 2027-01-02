@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kairos Olbia//IT
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:251256727465981579@kairosolbia.it
+DTSTAMP:20270102T111106Z
+DTSTART:20270106T190000Z
+DTEND:20270106T210000Z
+SUMMARY:The Epiphany Night
+LOCATION:Caffè Gregorio\, V. Principe Umberto\, 07026 Olbia OT\, Olbia
+DESCRIPTION:Come suol dire.....last but not least....\n\nhttps://www.inst
+ agram.com/p/DhldIChC-_U/\n\nDa Kairos: https://kairosolbia.it/
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:The Epiphany Night
+END:VALARM
+END:VEVENT
+END:VCALENDAR
